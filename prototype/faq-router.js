@@ -50,23 +50,29 @@
     if (!words.length) return null;
 
     const candidates = entries.map(entry => {
-      const question = normalize(entry.question[language]);
-      const keywords = (Array.isArray(entry.keywords)
-        ? entry.keywords : entry.keywords[language] || []).map(normalize);
-      const questionWords = new Set(topicWords(question));
-      const keywordWords = new Set(keywords.flatMap(topicWords));
-      let score = 0;
-      for (const word of words) {
-        if (questionWords.has(word)) score += 4;
-        else if (keywordWords.has(word)) score += 3;
-        else if (word.length >= 5 && [...questionWords, ...keywordWords]
-          .some(candidate => candidate.length >= 5 && editDistance(word, candidate) <= 1)) {
-          score += 1;
-        } else {
-          return null;
+      const keywords = Array.isArray(entry.keywords)
+        ? entry.keywords : entry.keywords[language] || [];
+      // Match against one complete curated phrase. Combining words from separate
+      // phrases made "self-testing" tie with "positive self-test".
+      const phrases = [entry.question[language], ...keywords];
+      const scores = phrases.map(phrase => {
+        const phraseWords = topicWords(phrase);
+        if (!phraseWords.length) return null;
+        let score = 0;
+        const matched = new Set();
+        for (const word of words) {
+          const exact = phraseWords.find(candidate => candidate === word);
+          const close = exact || phraseWords.find(candidate =>
+            word.length >= 5 && candidate.length >= 5 && editDistance(word, candidate) <= 1);
+          if (!close) return null;
+          matched.add(close);
+          score += exact ? 4 : 1;
         }
-      }
-      return { entry, score };
+        // A phrase with an unmentioned qualifier is a weaker match. For example,
+        // "positive self-test" should not win for a question about self-testing.
+        return score - 2 * (phraseWords.length - matched.size);
+      }).filter(score => score !== null);
+      return scores.length ? { entry, score: Math.max(...scores) } : null;
     }).filter(Boolean).sort((left, right) => right.score - left.score);
 
     // A tie means the question does not distinguish between two curated answers.
