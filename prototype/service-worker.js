@@ -1,5 +1,5 @@
-const CACHE_NAME = "hts-navigator-shell-v4";
-const APP_FILES = ["/", "/faq-data.js", "/faq-router.js", "/manifest.webmanifest", "/icon.svg"];
+const CACHE_NAME = "hts-navigator-shell-v6";
+const APP_FILES = ["/", "/styles.css", "/faq-data.js", "/faq-router.js", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));

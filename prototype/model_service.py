@@ -27,6 +27,17 @@ class ModelService:
         self.model_dir = self.root / "model"
         self.features = self._json("feature_columns.json")
         self.categories = self._json("categorical_features.json")
+        positive_class = self._json("positive_class.json")
+        self.positive_index = int(positive_class["index"])
+        if positive_class["label"] != "Positive" or self.positive_index != 1:
+            raise ValueError("Unexpected positive-class contract")
+        deployment_contract = self._json("deployment/deployment_conformance.json")
+        if (
+            deployment_contract["status"] != "passed"
+            or deployment_contract["artifact_path"] != "model/deployment/catboost.joblib"
+            or deployment_contract["feature_count"] != len(self.features)
+        ):
+            raise ValueError("Unexpected deployment model contract")
         band_config = json.loads(
             Path(__file__).with_name("exploratory_thresholds.json").read_text()
         )
@@ -37,7 +48,7 @@ class ModelService:
             "highest": float(thresholds["T3"]),
         }
         self.band_source = band_config["source"]
-        self.version = "catboost-deployment-v1"
+        self.version = deployment_contract["artifact_version"]
         self.guideline_version = "pending_official_source_review"
         self.model = None
         self.preprocessor = None
@@ -47,6 +58,10 @@ class ModelService:
             self.model = joblib.load(self.model_dir / "deployment" / "catboost.joblib")
             self.preprocessor = joblib.load(self.model_dir / "preprocessor.joblib")
             self.calibrator = joblib.load(self.model_dir / "probability_calibrator.joblib")
+            if list(self.model.classes_) != [0, 1]:
+                raise RuntimeError("Unexpected model class order")
+            if not self.model.feature_names_:
+                raise RuntimeError("Deployment model has no feature names")
         except Exception as exc:
             self.load_error = f"{type(exc).__name__}: {exc}"
 
@@ -55,7 +70,7 @@ class ModelService:
 
     def health(self) -> dict[str, Any]:
         return {
-            "ready": self.model is not None and self.preprocessor is not None and self.calibrator is not None,
+            "ready": self.load_error is None and self.model is not None and self.preprocessor is not None and self.calibrator is not None,
             "model": "catboost",
             "model_version": self.version,
             "guideline_version": self.guideline_version,
@@ -94,6 +109,8 @@ class ModelService:
             for value in values.values()
         ):
             raise ValueError("Answer at least one screening question to receive an estimate")
+        if values["Sex"] == "__missing__":
+            raise ValueError("Sex must be F or M to calculate a model score")
         return values
 
     def predict(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -108,7 +125,9 @@ class ModelService:
             raise RuntimeError("Model runtime is not ready: " + self.load_error)
         frame = pd.DataFrame([values], columns=self.features)
         transformed = self.preprocessor.transform(frame)
-        raw = self.model.predict_proba(transformed)[:, 1]
+        if list(transformed.columns) != list(self.model.feature_names_):
+            raise RuntimeError("Preprocessor output does not match the model feature order")
+        raw = self.model.predict_proba(transformed)[:, self.positive_index]
         calibrated = self.calibrator.predict_proba(raw)[:, 1]
         probability = float(calibrated[0])
         if not math.isfinite(probability) or not 0 <= probability <= 1:

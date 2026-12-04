@@ -23,6 +23,7 @@ STATIC_FILES = {
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/faq-data.js": ("faq-data.js", "application/javascript; charset=utf-8"),
     "/faq-router.js": ("faq-router.js", "application/javascript; charset=utf-8"),
+    "/styles.css": ("styles.css", "text/css; charset=utf-8"),
     "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
     "/service-worker.js": ("service-worker.js", "application/javascript; charset=utf-8"),
     "/icon.svg": ("icon.svg", "image/svg+xml"),

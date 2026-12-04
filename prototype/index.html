@@ -3,118 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b7189">
+  <meta name="theme-color" content="#0c3544">
   <meta name="description" content="HIV testing and prevention information from HTS Navigator.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
   <title>HTS Navigator | Testing and prevention information</title>
-  <style>
-    :root{font-family:system-ui,sans-serif;color:#18324b;background:#f4f8fb}
-    body{margin:0}
-    .wrap{max-width:980px;margin:auto;padding:20px}
-    .card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 30px #18324b14;margin:16px 0}
-    h1{margin:0 0 6px;color:#0b5c75;font-size:clamp(1.7rem,5vw,2.4rem)}
-    h2{color:#0b5c75}
-    p{line-height:1.55}
-    .topbar,.tabs,.language-picker,.composer,.feedback,.related{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .topbar{justify-content:space-between}
-    .language-picker button,.tab{margin:0;background:#fff;color:#18324b;border:1px solid #cbd8e2;padding:9px 13px}
-    button{border:0;border-radius:11px;background:#0b7189;color:#fff;padding:11px 16px;font-weight:700;cursor:pointer}
-    button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e8aa2b;outline-offset:2px}
-    .language-picker button.active,.tab.active{background:#0b7189;color:#fff}
-    .tabs{margin:14px 0}
-    .view{display:none}
-    .view.active{display:block}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-    label{display:block;font-weight:600;font-size:.94rem}
-    select,input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px;border:1px solid #cbd8e2;border-radius:10px;background:#fff;color:inherit}
-    .muted{color:#607587;font-size:.92rem}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .notice{padding:13px;border-radius:10px;background:#edf6ff;border:1px solid #bfd8ed;margin:12px 0}
-    .result{border-left:5px solid #0b7189;background:#edf6ff;padding:15px;border-radius:10px}
-    .score-number{font-size:clamp(2rem,7vw,3rem);font-weight:750;line-height:1.1;margin:.25em 0}
-    .score-number small{font-size:1rem;font-weight:500}
-    .chat{min-height:120px;max-height:360px;overflow:auto;border:1px solid #d8e3ea;border-radius:12px;padding:14px;background:#f8fbfc}
-    .bubble{padding:10px 13px;border-radius:14px;margin:9px 0;line-height:1.5}
-    .bot{background:#e7f3f4}
-    .user{background:#0b7189;color:#fff;margin-left:auto;max-width:85%}
-    .composer input{flex:1;min-width:180px}
-    .facility{border:1px solid #d8e3ea;border-radius:12px;padding:14px;margin-top:12px}
-    a{color:#0b5c75;font-weight:650}
-    .feedback{margin-top:12px}
-    .feedback button,.related button{background:#fff;color:#18324b;border:1px solid #cbd8e2;padding:8px 12px}
-    .feedback-status,.pwa-status{min-height:1.3em}
-    .error{color:#8f2d2d}
-    footer{padding:10px 2px 24px}
-    @media(max-width:520px){.wrap{padding:12px}.card{padding:17px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{height:100%}}
-  </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="card">
+  <header class="card hero">
     <div class="topbar">
-      <div class="muted">HTS Navigator</div>
+      <div class="brand"><img src="/icon.svg" alt="" width="36" height="36"><span>HTS Navigator</span></div>
       <div class="language-picker" aria-label="Language">
         <button type="button" class="active" data-language="en" aria-pressed="true">English</button>
         <button type="button" data-language="sw" aria-pressed="false">Kiswahili</button>
       </div>
     </div>
-    <h1 data-i18n="heroTitle">HIV testing and prevention information</h1>
-    <p data-i18n="heroText">Find clear information about testing and prevention, explore service searches, or complete an optional model-based screening.</p>
+    <p class="eyebrow" data-i18n="heroEyebrow">Clear information · Your choice</p>
+    <h1 data-i18n="heroTitle">HIV testing, explained simply</h1>
+    <p class="lede" data-i18n="heroText">Explore short answers, an optional model score, and places to look for testing services.</p>
   </header>
 
   <nav class="tabs" aria-label="Main navigation">
-    <button type="button" class="tab active" data-view="faqView" data-i18n="navFaq">Ask a question</button>
-    <button type="button" class="tab" data-view="riskView" data-i18n="navRisk">Risk screening</button>
-    <button type="button" class="tab" data-view="facilityView" data-i18n="navFacilities">Find services</button>
-    <button type="button" class="tab" data-view="privacyView" data-i18n="navPrivacy">Privacy</button>
+    <button type="button" class="tab active" data-view="faqView" aria-pressed="true"><span class="tab-kicker">01</span><span data-i18n="navFaq">Ask a question</span></button>
+    <button type="button" class="tab" data-view="riskView" aria-pressed="false"><span class="tab-kicker">02</span><span data-i18n="navRisk">Experimental estimate</span></button>
+    <button type="button" class="tab" data-view="facilityView" aria-pressed="false"><span class="tab-kicker">03</span><span data-i18n="navFacilities">Find services</span></button>
+    <button type="button" class="tab" data-view="privacyView" aria-pressed="false"><span class="tab-kicker">04</span><span data-i18n="navPrivacy">Privacy</span></button>
   </nav>
 
   <section id="faqView" class="view active card">
-    <h2 data-i18n="faqTitle">HTS questions</h2>
-    <p class="muted" data-i18n="faqIntro">Search general information about HIV testing, self-testing, PEP, PrEP, and follow-up.</p>
-    <div id="chat" class="chat" aria-live="polite"></div>
+    <h2 data-i18n="faqTitle">Answers to common questions</h2>
+    <p class="section-intro" data-i18n="faqIntro">Ask about HIV testing, self-testing, PEP, PrEP, or what to do after a test result.</p>
     <form id="faqForm" class="composer">
       <label class="sr-only" for="faqQuery" data-i18n="faqPlaceholder">Type a question</label>
       <input id="faqQuery" type="search" autocomplete="off" data-i18n-placeholder="faqPlaceholder" placeholder="Type a question">
       <button type="submit" data-i18n="searchButton">Search</button>
     </form>
+    <div class="quick-questions"><span class="muted" data-i18n="suggestedTitle">Try a question</span><div id="quickQuestions" class="related"></div></div>
+    <div id="chat" class="chat" aria-live="polite"></div>
     <p class="muted" data-i18n="faqDraftNotice">Draft FAQ content. Official source citations and clinical review are pending.</p>
   </section>
 
   <section id="riskView" class="view">
     <form id="riskForm" class="card">
       <h2 data-i18n="riskTitle">Explore a model score</h2>
-      <p class="notice" data-i18n="riskNotice">This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV.</p>
+      <p class="notice form-lead" data-i18n="riskNotice">This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV.</p>
       <p id="modelStatus" class="notice" hidden aria-live="polite"></p>
-      <p class="muted" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. Skipped answers are treated as unknown.</p>
-      <div class="grid">
+      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. This model needs an F or M answer for Sex to calculate a score.</p>
+      <fieldset class="question-group">
+        <legend data-i18n="aboutYouTitle">About you and testing</legend>
+        <div class="grid">
         <label><span data-i18n="ageLabel">Age group</span><select name="AgeCategory"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="&lt;15" data-i18n="under15">Under 15</option><option value="15-24">15–24</option><option value="25+">25+</option></select></label>
-        <label><span data-i18n="sexLabel">Sex</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="F">F</option><option value="M">M</option></select></label>
+        <label><span data-i18n="sexLabel">Sex recorded for this model (F or M)</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say (no model score)</option><option value="F" data-i18n="female">Female (F)</option><option value="M" data-i18n="male">Male (M)</option></select></label>
         <label><span data-i18n="testedLabel">Have you ever tested for HIV?</span><select name="EverTestedForHiv"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="Yes" data-i18n="yes">Yes</option><option value="No" data-i18n="no">No</option></select></label>
         <label><span data-i18n="monthsLabel">Months since your last test</span><input name="MonthsSinceLastTest" type="number" min="0" step="1" data-i18n-placeholder="monthsPlaceholder" placeholder="Leave blank if unknown"></label>
+        </div>
+      </fieldset>
+      <fieldset class="question-group">
+        <legend data-i18n="preventionTitle">Relationships and prevention</legend>
+        <div class="grid">
         <label><span data-i18n="partnerLabel">Partner's HIV status, if known</span><select name="PartnerHIVStatus"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="Unknown" data-i18n="unknown">Unknown</option><option value="Negative" data-i18n="negative">Negative</option><option value="Positive" data-i18n="positive">Positive</option></select></label>
         <label><span data-i18n="newPartnerLabel">New sexual partner?</span><select name="NewPartner"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="activeLabel">Currently sexually active?</span><select name="SexuallyActive"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="condomLabel">Has a condom broken or slipped?</span><select name="CondomBurst"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="stiLabel">Current or suspected STI?</span><select name="CurrentlyHasSTI"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="prepLabel">Currently taking PrEP?</span><select name="CurrentlyOnPrep"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-      </div>
-      <h3 data-i18n="supportTitle">Would you like information about any of these situations?</h3>
-      <div class="grid">
+        </div>
+      </fieldset>
+      <fieldset class="question-group support-group">
+        <legend data-i18n="supportTitle">Would you like information about any of these situations?</legend>
+        <p class="muted" data-i18n="supportIntro">These answers can show helpful information even if you do not get a model score.</p>
+        <div class="grid">
         <label><span data-i18n="exposureLabel">Possible exposure in the past 72 hours</span><select name="recent_possible_exposure"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="reactiveLabel">Reactive HIV test result</span><select name="reactive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="inconclusiveLabel">Inconclusive HIV test result</span><select name="inconclusive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="violenceLabel">Support after sexual or gender-based violence</span><select name="sexual_assault_or_gbv"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-      </div>
-      <button type="submit" data-i18n="estimateButton">See my estimate</button>
+        </div>
+      </fieldset>
+      <button type="submit" data-i18n="estimateButton">See my model score</button>
     </form>
     <section id="riskOutput" class="card" hidden aria-live="polite"></section>
   </section>
 
   <section id="facilityView" class="view card">
-    <h2 data-i18n="facilityTitle">Find HIV testing and prevention services</h2>
-    <p data-i18n="facilityIntro">Enter a county or town in Kenya to search Google Maps.</p>
+    <h2 data-i18n="facilityTitle">Look for testing and prevention services</h2>
+    <p class="section-intro" data-i18n="facilityIntro">Enter a county or town in Kenya to prepare a Google Maps search for nearby options.</p>
     <form id="facilityForm" class="composer">
       <label class="sr-only" for="facilityQuery" data-i18n="facilityPlaceholder">County or town</label>
       <input id="facilityQuery" type="search" autocomplete="off" data-i18n-placeholder="facilityPlaceholder" placeholder="County or town">
@@ -126,13 +100,16 @@
 
   <section id="privacyView" class="view card">
     <h2 data-i18n="privacyTitle">Your privacy</h2>
-    <p data-i18n="privacyRisk">If you submit the risk screening, your answers are sent to this prototype's server for one-time scoring. The app code does not save the answers.</p>
-    <p data-i18n="privacyFaq">FAQ searches stay in your browser. Optional feedback sends only the FAQ entry ID and helpful/not-helpful choice; aggregate counts are kept in server memory and cleared when it stops.</p>
-    <p data-i18n="privacyExternal">If you open Google Maps, your search is handled under Google's privacy practices. An online host may have separate request logs.</p>
+    <p class="section-intro" data-i18n="privacyIntro">You decide what to share. Here is how each part of this prototype handles information.</p>
+    <div class="privacy-list">
+      <p data-i18n="privacyRisk">If you submit the model questions, your answers are sent to this prototype's server for one-time scoring. The app code does not save them.</p>
+      <p data-i18n="privacyFaq">FAQ searches stay in your browser. Optional feedback sends only the FAQ entry ID and helpful/not-helpful choice; aggregate counts are kept in server memory and cleared when it stops.</p>
+      <p data-i18n="privacyExternal">If you open Google Maps, your search is handled under Google's privacy practices. An online host may have separate request logs.</p>
+    </div>
   </section>
 
   <footer>
-    <p class="notice" data-i18n="reviewNotice">Prototype status: model validation, official guideline citations, Kiswahili review, and verified facility data are still needed before public deployment.</p>
+    <p class="notice" data-i18n="reviewNotice">This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.</p>
     <p id="pwaStatus" class="muted pwa-status" aria-live="polite"></p>
   </footer>
 </main>
@@ -141,34 +118,39 @@
 <script>
 const translations = {
   en: {
-    heroTitle: "HIV testing and prevention information",
-    heroText: "Find clear information about testing and prevention, explore service searches, or view an optional experimental model estimate.",
+    heroEyebrow: "Clear information · Your choice",
+    heroTitle: "HIV testing, explained simply",
+    heroText: "Explore short answers, an optional model score, and places to look for testing services.",
     navFaq: "Ask a question", navRisk: "Experimental estimate", navFacilities: "Find services", navPrivacy: "Privacy",
-    faqTitle: "HTS questions", faqIntro: "Search general information about HIV testing, self-testing, PEP, PrEP, and follow-up.",
+    faqTitle: "Answers to common questions", faqIntro: "Ask about HIV testing, self-testing, PEP, PrEP, or what to do after a test result.",
     faqPlaceholder: "Type a question", searchButton: "Search", faqDraftNotice: "Draft FAQ content. Official source citations and clinical review are pending.",
-    greeting: "Hello. I can help with common questions about testing and prevention. What would you like to know?",
+    suggestedTitle: "Try a question", greetingTitle: "What would you like to know?",
+    greeting: "Choose a suggested question above or type your own. Answers come from a small draft FAQ collection.",
+    noMatchTitle: "No close answer found",
     noMatch: "I could not find a close match in this draft FAQ. Try another word or contact a health professional.",
     sourcePending: "Draft answer; official 2026 guideline citation pending.", related: "Related questions",
     helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks. Your anonymous feedback was recorded.",
     feedbackError: "Feedback could not be sent right now.",
     riskTitle: "Explore a model score",
     riskNotice: "This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV. You can seek testing and care whatever the score says.",
-    riskPrivacy: "Answer only what you feel comfortable sharing. Skipped answers are treated as unknown.",
+    riskPrivacy: "Answer only what you feel comfortable sharing. Other skipped answers are handled as unknown. This model needs an F or M answer for Sex to calculate a score; support information is available without it.",
+    aboutYouTitle: "About you and testing", preventionTitle: "Relationships and prevention",
     modelUnavailableNotice: "The model score is unavailable on this server right now. You can still use the support questions below.",
-    ageLabel: "Age group", sexLabel: "Sex", testedLabel: "Have you ever tested for HIV?",
+    ageLabel: "Age group", sexLabel: "Sex recorded for this model (F or M)", testedLabel: "Have you ever tested for HIV?",
     monthsLabel: "Months since your last test", monthsPlaceholder: "Leave blank if unknown",
     partnerLabel: "Partner's HIV status, if known", newPartnerLabel: "New sexual partner?",
     activeLabel: "Currently sexually active?", condomLabel: "Has a condom broken or slipped?",
     stiLabel: "Current or suspected STI?", prepLabel: "Currently taking PrEP?",
-    preferNot: "Prefer not to say",     under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
+    preferNot: "Prefer not to say", preferNotSex: "Prefer not to say (no model score)", female: "Female (F)", male: "Male (M)", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
     supportTitle: "Would you like information about any of these situations?",
+    supportIntro: "These answers can show helpful information even if you do not get a model score.",
     exposureLabel: "Possible exposure in the past 72 hours", reactiveLabel: "Reactive HIV test result",
     inconclusiveLabel: "Inconclusive HIV test result", violenceLabel: "Support after sexual or gender-based violence",
     skip: "Skip this question", estimateButton: "See my model score", preparing: "Calculating your model score…",
     resultTitle: "Your experimental model score", scoreScale: "out of 100", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
     answeredCount: "Model questions answered", groupExplanation: "The four group names compare model scores. They do not describe your chance of having HIV, and their cutoffs are not clinically validated.",
     lowPosition: "First of four score ranges", mediumPosition: "Second of four score ranges", highPosition: "Third of four score ranges", highestPosition: "Fourth of four score ranges",
-    riskNoAnswers: "Answer at least one screening question to receive an estimate, or continue using the other app sections.",
+    riskNoAnswers: "Choose an answer to see a score, or select a support topic above. You can also use the other sections without answering.",
     supportOnlyTitle: "Helpful next steps",
     supportOnlyIntro: "You can get information about these topics without answering the model questions.",
     resultDisclaimer: "This number is a model output for recorded test results, not your chance of having HIV. It is not a test result and cannot tell whether you have HIV now or will get HIV later. An HIV test is the way to know your status. Testing is available whatever this score says.",
@@ -178,48 +160,55 @@ const translations = {
     action_sexual_assault_or_gbv: "You can ask a health professional or local support service about care and support options. You can decide what support feels right for you.",
     modelVersion: "Model version", guidelineVersion: "Guideline source status",
     estimateError: "The model score is unavailable right now. You can still use the support information below or ask a health professional about testing.",
-    facilityTitle: "Find HIV testing and prevention services",
-    facilityIntro: "Enter a county or town in Kenya to search Google Maps.",
+    sexRequired: "This model cannot calculate a score when Sex is skipped because it only supports F and M. You can still use the support information below.",
+    facilityTitle: "Look for testing and prevention services",
+    facilityIntro: "Enter a county or town in Kenya to prepare a Google Maps search for nearby options.",
     facilityPlaceholder: "County or town", facilityButton: "Search services",
     facilityNotice: "A verified facility directory is not connected yet. Map results are external search suggestions, not confirmed facilities or service availability.",
     enterLocation: "Enter a county or town to search.", mapLink: "Search Google Maps for services in",
     privacyTitle: "Your privacy",
+    privacyIntro: "You decide what to share. Here is how each part of this prototype handles information.",
     privacyRisk: "If you request a model estimate, your screening answers are sent to this prototype's server for one-time scoring. The app code does not save them. If you only request support information, that choice stays in your browser.",
     privacyFaq: "FAQ searches stay in your browser. Optional feedback sends only the FAQ entry ID and helpful/not-helpful choice; aggregate counts are kept in server memory and cleared when it stops.",
     privacyExternal: "If you open Google Maps, your search is handled under Google's privacy practices. An online host may have separate request logs.",
-    reviewNotice: "Prototype status: model validation, official guideline citations, Kiswahili review, and verified facility data are still needed before public deployment.",
+    reviewNotice: "This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.",
     pwaError: "Offline install features could not be enabled in this browser."
   },
   sw: {
-    heroTitle: "Taarifa kuhusu upimaji na kinga dhidi ya VVU",
-    heroText: "Pata taarifa kuhusu upimaji na kinga, tafuta huduma, au ona makadirio ya hiari ya modeli ya majaribio.",
+    heroEyebrow: "Taarifa zilizo wazi · Chaguo lako",
+    heroTitle: "Taarifa rahisi kuhusu upimaji wa VVU",
+    heroText: "Soma majibu mafupi, chunguza alama ya hiari ya modeli, na tafuta maeneo ya huduma za upimaji.",
     navFaq: "Uliza swali", navRisk: "Makadirio ya majaribio", navFacilities: "Tafuta huduma", navPrivacy: "Faragha",
-    faqTitle: "Maswali kuhusu huduma za upimaji", faqIntro: "Tafuta taarifa kuhusu vipimo vya VVU, upimaji binafsi, PEP, PrEP na hatua za ufuatiliaji.",
+    faqTitle: "Majibu kwa maswali ya kawaida", faqIntro: "Uliza kuhusu upimaji wa VVU, kujipima, PEP, PrEP, au hatua baada ya kupata majibu ya kipimo.",
     faqPlaceholder: "Andika swali", searchButton: "Tafuta", faqDraftNotice: "Majibu haya ni rasimu. Rejeleo rasmi na mapitio ya kitaalamu bado yanahitajika.",
-    greeting: "Habari. Ninaweza kusaidia kwa maswali ya kawaida kuhusu upimaji na kinga. Ungependa kujua nini?",
+    suggestedTitle: "Jaribu swali", greetingTitle: "Ungependa kujua nini?",
+    greeting: "Chagua swali lililopendekezwa hapo juu au andika lako. Majibu yanatoka kwenye mkusanyiko mdogo wa maswali unaoendelea kuhakikiwa.",
+    noMatchTitle: "Hakuna jibu linalofanana",
     noMatch: "Sijaona jibu linalofanana katika majibu haya ya rasimu. Jaribu neno jingine au wasiliana na mhudumu wa afya.",
     sourcePending: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", related: "Maswali yanayohusiana",
     helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante. Maoni yako yasiyotambulisha yamepokelewa.",
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
     riskTitle: "Chunguza alama ya modeli",
     riskNotice: "Alama hii ya majaribio inatokana na mifumo ya majibu ya vipimo vya VVU yaliyorekodiwa. Haiwezi kukuambia hali yako ya VVU au uwezekano wako wa kupata VVU. Unaweza kupata upimaji na huduma bila kujali alama hii.",
-    riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Maswali unayoruka yatachukuliwa kuwa hayajajulikana.",
+    riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Maswali mengine unayoruka huchukuliwa kuwa hayajajulikana. Modeli hii inahitaji jibu la F au M kwa swali la jinsia ili kutoa alama; taarifa za usaidizi zinapatikana bila jibu hilo.",
+    aboutYouTitle: "Kukuhusu na upimaji", preventionTitle: "Mahusiano na kinga",
     modelUnavailableNotice: "Alama ya modeli haipatikani kwenye seva hii kwa sasa. Bado unaweza kutumia maswali ya usaidizi hapa chini.",
-    ageLabel: "Kikundi cha umri", sexLabel: "Jinsia", testedLabel: "Je, umewahi kupima VVU?",
+    ageLabel: "Kikundi cha umri", sexLabel: "Jinsia ilivyorekodiwa kwenye modeli hii (F au M)", testedLabel: "Je, umewahi kupima VVU?",
     monthsLabel: "Miezi tangu ulipopima mara ya mwisho", monthsPlaceholder: "Acha wazi kama hujui",
     partnerLabel: "Hali ya VVU ya mwenzi, ikiwa inajulikana", newPartnerLabel: "Mwenzi mpya wa ngono?",
     activeLabel: "Je, unashiriki ngono kwa sasa?", condomLabel: "Je, kondomu imepasuka au kuteleza?",
     stiLabel: "Maambukizi ya zinaa ya sasa au yanayoshukiwa?", prepLabel: "Je, unatumia PrEP kwa sasa?",
-    preferNot: "Ningependa kutosema", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
+    preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema (hakuna alama ya modeli)", female: "Mwanamke (F)", male: "Mwanaume (M)", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
     unknown: "Haijulikani", negative: "Hasi", positive: "Chanya",
     supportTitle: "Je, ungependa taarifa kuhusu hali yoyote kati ya hizi?",
+    supportIntro: "Majibu haya yanaweza kuonyesha taarifa za kusaidia hata bila alama ya modeli.",
     exposureLabel: "Uwezekano wa kupata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Majibu tendaji ya kipimo cha VVU",
     inconclusiveLabel: "Majibu yasiyo wazi ya kipimo cha VVU", violenceLabel: "Usaidizi baada ya ukatili wa kingono au kijinsia",
     skip: "Ruka swali hili", estimateButton: "Ona alama ya modeli", preparing: "Tunahesabu alama ya modeli…",
     resultTitle: "Alama yako ya modeli ya majaribio", scoreScale: "kati ya 100", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
     answeredCount: "Maswali ya modeli yaliyojibiwa", groupExplanation: "Majina ya makundi haya manne yanalinganisha alama za modeli. Hayaelezi uwezekano wako wa kuwa na VVU, na viwango vyake havijathibitishwa kliniki.",
     lowPosition: "Kiwango cha kwanza kati ya vinne", mediumPosition: "Kiwango cha pili kati ya vinne", highPosition: "Kiwango cha tatu kati ya vinne", highestPosition: "Kiwango cha nne kati ya vinne",
-    riskNoAnswers: "Jibu angalau swali moja ili kupata makadirio, au endelea kutumia sehemu nyingine za programu.",
+    riskNoAnswers: "Chagua jibu ili kuona alama, au chagua mada ya usaidizi hapo juu. Unaweza pia kutumia sehemu nyingine bila kujibu.",
     supportOnlyTitle: "Hatua zinazoweza kusaidia",
     supportOnlyIntro: "Unaweza kupata taarifa kuhusu mada hizi bila kujibu maswali ya modeli.",
     resultDisclaimer: "Nambari hii ni matokeo ya modeli kuhusu majibu ya vipimo yaliyorekodiwa, si uwezekano wako wa kuwa na VVU. Si matokeo ya kipimo na haiwezi kueleza kama una VVU sasa au utapata VVU baadaye. Kipimo cha VVU ndicho njia ya kujua hali yako. Upimaji unapatikana bila kujali alama hii.",
@@ -229,16 +218,18 @@ const translations = {
     action_sexual_assault_or_gbv: "Unaweza kuuliza mhudumu wa afya au huduma ya usaidizi kuhusu huduma na chaguo za usaidizi. Unaweza kuamua ni usaidizi gani unaokufaa.",
     modelVersion: "Toleo la modeli", guidelineVersion: "Hali ya chanzo cha mwongozo",
     estimateError: "Alama ya modeli haipatikani kwa sasa. Bado unaweza kusoma taarifa za usaidizi hapa chini au kuuliza mhudumu wa afya kuhusu upimaji.",
-    facilityTitle: "Tafuta huduma za upimaji na kinga dhidi ya VVU",
-    facilityIntro: "Andika kaunti au mji nchini Kenya ili kutafuta kwenye Google Maps.",
+    sexRequired: "Modeli hii haiwezi kutoa alama ukiruka swali la jinsia kwa sababu inatumia F na M pekee. Bado unaweza kutumia taarifa za usaidizi hapa chini.",
+    facilityTitle: "Tafuta huduma za upimaji na kinga",
+    facilityIntro: "Andika kaunti au mji nchini Kenya ili kuandaa utafutaji wa Google Maps wa huduma zilizo karibu.",
     facilityPlaceholder: "Kaunti au mji", facilityButton: "Tafuta huduma",
     facilityNotice: "Orodha iliyothibitishwa ya vituo bado haijaunganishwa. Matokeo ya ramani ni mapendekezo ya utafutaji wa nje, si vituo au huduma zilizothibitishwa.",
     enterLocation: "Andika kaunti au mji ili kutafuta.", mapLink: "Tafuta huduma kwenye Google Maps katika",
     privacyTitle: "Faragha yako",
+    privacyIntro: "Wewe huamua taarifa unazoshiriki. Hivi ndivyo kila sehemu ya mfano huu inavyoshughulikia taarifa.",
     privacyRisk: "Ukiomba makadirio ya modeli, majibu yako hutumwa kwa seva ya mfano huu ili kupata makadirio ya mara moja. Programu haiyahifadhi. Ukiomba taarifa za usaidizi pekee, chaguo hilo hubaki kwenye kivinjari chako.",
     privacyFaq: "Utafutaji wa maswali unabaki kwenye kivinjari chako. Maoni ya hiari hutuma tu kitambulisho cha swali na chaguo la kusaidia/kutosaidia; jumla huhifadhiwa kwenye kumbukumbu ya seva na kufutwa seva inapozimwa.",
     privacyExternal: "Ukifungua Google Maps, utafutaji wako hufuata sera za faragha za Google. Tovuti inayohifadhi nakala ya mtandaoni inaweza kuwa na kumbukumbu zake za maombi.",
-    reviewNotice: "Hali ya mfano: modeli, rejeleo rasmi la mwongozo, tafsiri ya Kiswahili na data iliyothibitishwa ya vituo vinahitaji mapitio kabla ya matumizi ya umma.",
+    reviewNotice: "Huu ni mfano wa majaribio. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
     pwaError: "Vipengele vya kutumia programu bila mtandao havikuweza kuwashwa kwenye kivinjari hiki."
   }
 };
@@ -249,6 +240,7 @@ let lastFaqUnmatched = false;
 let lastModelResult = null;
 let lastSupportCodes = null;
 let lastRiskErrorCodes = null;
+let lastRiskErrorKey = "estimateError";
 let riskRequestId = 0;
 let modelUnavailable = false;
 const faqData = window.HTS_FAQ || [];
@@ -271,12 +263,13 @@ function setLanguage(nextLanguage) {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+  renderQuickQuestions();
   if (lastFaq) renderFaqAnswer(lastFaq);
   else if (lastFaqUnmatched) renderNoMatch();
   else renderGreeting();
   if (lastModelResult) renderRiskResult(lastModelResult);
   else if (lastSupportCodes) renderSupportOnly(lastSupportCodes);
-  else if (lastRiskErrorCodes) renderEstimateUnavailable(lastRiskErrorCodes);
+  else if (lastRiskErrorCodes) renderEstimateUnavailable(lastRiskErrorCodes, lastRiskErrorKey);
   renderModelStatus();
 }
 
@@ -304,19 +297,45 @@ document.querySelectorAll("[data-language]").forEach(button => {
 document.querySelectorAll("[data-view]").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
-    document.getElementById(button.dataset.view).classList.add("active");
-    document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const selectedView = document.getElementById(button.dataset.view);
+    selectedView.classList.add("active");
+    document.querySelectorAll(".tab").forEach(tab => {
+      const active = tab === button;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", String(active));
+    });
+    selectedView.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
 function renderGreeting() {
-  document.getElementById("chat").innerHTML = `<div class="bubble bot">${text("greeting")}</div>`;
+  document.getElementById("chat").innerHTML = `<div class="empty-state"><div class="empty-symbol" aria-hidden="true">?</div>
+    <h3>${text("greetingTitle")}</h3><p>${text("greeting")}</p></div>`;
 }
 
 function renderNoMatch() {
-  document.getElementById("chat").innerHTML = `<div class="bubble bot">${text("noMatch")}</div>`;
+  document.getElementById("chat").innerHTML = `<div class="empty-state"><div class="empty-symbol" aria-hidden="true">!</div>
+    <h3>${text("noMatchTitle")}</h3><p>${text("noMatch")}</p></div>`;
 }
+
+function renderQuickQuestions() {
+  const ids = ["testing_window", "pep", "prep", "self_test"];
+  document.getElementById("quickQuestions").innerHTML = ids
+    .map(id => faqData.find(entry => entry.id === id))
+    .filter(Boolean)
+    .map(entry => `<button type="button" data-faq-id="${escapeHTML(entry.id)}">${escapeHTML(entry.question[language])}</button>`)
+    .join("");
+}
+
+document.getElementById("quickQuestions").addEventListener("click", event => {
+  const button = event.target.closest("[data-faq-id]");
+  if (!button) return;
+  const entry = faqData.find(item => item.id === button.dataset.faqId);
+  if (entry) {
+    document.getElementById("faqQuery").value = entry.question[language];
+    renderFaqAnswer(entry);
+  }
+});
 
 function findFaq(query) {
   return window.HTS_FAQ_ROUTER.findFaq(query, faqData, language);
@@ -426,8 +445,8 @@ function renderSupportOnly(codes) {
   riskOutput.hidden = false;
 }
 
-function renderEstimateUnavailable(codes) {
-  riskOutput.innerHTML = `<div class="result"><p class="error">${text("estimateError")}</p>
+function renderEstimateUnavailable(codes, errorKey = "estimateError") {
+  riskOutput.innerHTML = `<div class="result"><p class="error">${text(errorKey)}</p>
     ${supportActionsHTML(codes)}</div>`;
   riskOutput.hidden = false;
 }
@@ -437,6 +456,7 @@ riskForm.addEventListener("input", () => {
   lastModelResult = null;
   lastSupportCodes = null;
   lastRiskErrorCodes = null;
+  lastRiskErrorKey = "estimateError";
   riskOutput.hidden = true;
 });
 
@@ -477,8 +497,19 @@ riskForm.addEventListener("submit", async event => {
     submitButton.textContent = text("estimateButton");
     return;
   }
+  if (payload.Sex === "__missing__") {
+    lastModelResult = null;
+    lastSupportCodes = null;
+    lastRiskErrorCodes = safetyCodes;
+    lastRiskErrorKey = "sexRequired";
+    renderEstimateUnavailable(safetyCodes, lastRiskErrorKey);
+    submitButton.disabled = false;
+    submitButton.textContent = text("estimateButton");
+    return;
+  }
   lastSupportCodes = null;
   lastRiskErrorCodes = null;
+  lastRiskErrorKey = "estimateError";
   riskOutput.innerHTML = `<p>${text("preparing")}</p>${supportActionsHTML(safetyCodes)}`;
   try {
     const response = await fetch("/api/v1/predict-risk", {
