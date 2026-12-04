@@ -32,6 +32,8 @@
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .notice{padding:13px;border-radius:10px;background:#edf6ff;border:1px solid #bfd8ed;margin:12px 0}
     .result{border-left:5px solid #0b7189;background:#edf6ff;padding:15px;border-radius:10px}
+    .score-number{font-size:clamp(2rem,7vw,3rem);font-weight:750;line-height:1.1;margin:.25em 0}
+    .score-number small{font-size:1rem;font-weight:500}
     .chat{min-height:120px;max-height:360px;overflow:auto;border:1px solid #d8e3ea;border-radius:12px;padding:14px;background:#f8fbfc}
     .bubble{padding:10px 13px;border-radius:14px;margin:9px 0;line-height:1.5}
     .bot{background:#e7f3f4}
@@ -82,8 +84,9 @@
 
   <section id="riskView" class="view">
     <form id="riskForm" class="card">
-      <h2 data-i18n="riskTitle">Optional HIV risk screening</h2>
-      <p class="notice" data-i18n="riskNotice">This model estimate is experimental and not clinically validated. It is not an HIV test or diagnosis, and it does not change access to testing or care.</p>
+      <h2 data-i18n="riskTitle">Explore a model score</h2>
+      <p class="notice" data-i18n="riskNotice">This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV.</p>
+      <p id="modelStatus" class="notice" hidden aria-live="polite"></p>
       <p class="muted" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. Skipped answers are treated as unknown.</p>
       <div class="grid">
         <label><span data-i18n="ageLabel">Age group</span><select name="AgeCategory"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="&lt;15" data-i18n="under15">Under 15</option><option value="15-24">15–24</option><option value="25+">25+</option></select></label>
@@ -148,9 +151,10 @@ const translations = {
     sourcePending: "Draft answer; official 2026 guideline citation pending.", related: "Related questions",
     helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks. Your anonymous feedback was recorded.",
     feedbackError: "Feedback could not be sent right now.",
-    riskTitle: "Optional experimental model estimate",
-    riskNotice: "This early-stage model was trained to classify recorded positive and negative HIV test results from questionnaire answers. The four categories are exploratory ranges applied to its score, not categories produced or clinically validated by the model. This has not been validated to estimate future HIV acquisition or determine your current HIV status. It is not a test or diagnosis, and it does not change access to testing or care.",
+    riskTitle: "Explore a model score",
+    riskNotice: "This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV. You can seek testing and care whatever the score says.",
     riskPrivacy: "Answer only what you feel comfortable sharing. Skipped answers are treated as unknown.",
+    modelUnavailableNotice: "The model score is unavailable on this server right now. You can still use the support questions below.",
     ageLabel: "Age group", sexLabel: "Sex", testedLabel: "Have you ever tested for HIV?",
     monthsLabel: "Months since your last test", monthsPlaceholder: "Leave blank if unknown",
     partnerLabel: "Partner's HIV status, if known", newPartnerLabel: "New sexual partner?",
@@ -160,18 +164,20 @@ const translations = {
     supportTitle: "Would you like information about any of these situations?",
     exposureLabel: "Possible exposure in the past 72 hours", reactiveLabel: "Reactive HIV test result",
     inconclusiveLabel: "Inconclusive HIV test result", violenceLabel: "Support after sexual or gender-based violence",
-    skip: "Skip this question", estimateButton: "See my estimate", preparing: "Preparing your estimate…",
-    resultTitle: "Exploratory model category", low: "Low", medium: "Medium", high: "High", highest: "Highest",
+    skip: "Skip this question", estimateButton: "See my model score", preparing: "Calculating your model score…",
+    resultTitle: "Your experimental model score", scoreScale: "out of 100", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
+    answeredCount: "Model questions answered", groupExplanation: "The four group names compare model scores. They do not describe your chance of having HIV, and their cutoffs are not clinically validated.",
+    lowPosition: "First of four score ranges", mediumPosition: "Second of four score ranges", highPosition: "Third of four score ranges", highestPosition: "Fourth of four score ranges",
     riskNoAnswers: "Answer at least one screening question to receive an estimate, or continue using the other app sections.",
     supportOnlyTitle: "Helpful next steps",
     supportOnlyIntro: "You can get information about these topics without answering the model questions.",
-    resultDisclaimer: "This broad category is an exploratory range applied to the model's score; the range thresholds are not clinically validated. The model was trained on recorded positive and negative test results, and has not been validated to estimate future HIV acquisition or determine your current HIV status. This is not a test result and cannot confirm or rule out HIV. Testing is available to everyone, regardless of category.",
-    nextSteps: "Helpful next steps", action_recent_possible_exposure: "If a possible exposure was within the past 72 hours, contact a health professional as soon as you can to ask whether PEP may be right for you. PEP works best when started promptly.",
+    resultDisclaimer: "This number is a model output for recorded test results, not your chance of having HIV. It is not a test result and cannot tell whether you have HIV now or will get HIV later. An HIV test is the way to know your status. Testing is available whatever this score says.",
+    nextSteps: "Support options, regardless of score", action_recent_possible_exposure: "If a possible exposure was within the past 72 hours, contact a health professional as soon as you can to ask whether PEP may be right for you. PEP works best when started promptly.",
     action_reactive_hiv_test: "A reactive result needs follow-up testing; it does not by itself confirm HIV. A trained provider can explain the next steps.",
     action_inconclusive_hiv_test: "An inconclusive result does not give a clear answer. A health professional can explain the result and arrange the recommended follow-up test.",
     action_sexual_assault_or_gbv: "You can ask a health professional or local support service about care and support options. You can decide what support feels right for you.",
     modelVersion: "Model version", guidelineVersion: "Guideline source status",
-    estimateError: "Sorry, we could not prepare an estimate just now. Please try again later or use the other app sections.",
+    estimateError: "The model score is unavailable right now. You can still use the support information below or ask a health professional about testing.",
     facilityTitle: "Find HIV testing and prevention services",
     facilityIntro: "Enter a county or town in Kenya to search Google Maps.",
     facilityPlaceholder: "County or town", facilityButton: "Search services",
@@ -195,9 +201,10 @@ const translations = {
     sourcePending: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", related: "Maswali yanayohusiana",
     helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante. Maoni yako yasiyotambulisha yamepokelewa.",
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
-    riskTitle: "Makadirio ya hiari ya modeli ya majaribio",
-    riskNotice: "Modeli hii ya awali ilifunzwa kutambua majibu chanya na hasi ya vipimo vya VVU yaliyorekodiwa, kwa kutumia majibu ya dodoso. Makundi haya manne ni viwango vya majaribio vinavyotumika kwa alama ya modeli; modeli yenyewe haikutoa wala kuthibitisha makundi haya kliniki. Haijathibitishwa kukadiria uwezekano wa kupata VVU baadaye au kubaini hali yako ya sasa ya VVU. Si kipimo wala utambuzi, na haiathiri upatikanaji wa upimaji au huduma.",
+    riskTitle: "Chunguza alama ya modeli",
+    riskNotice: "Alama hii ya majaribio inatokana na mifumo ya majibu ya vipimo vya VVU yaliyorekodiwa. Haiwezi kukuambia hali yako ya VVU au uwezekano wako wa kupata VVU. Unaweza kupata upimaji na huduma bila kujali alama hii.",
     riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Maswali unayoruka yatachukuliwa kuwa hayajajulikana.",
+    modelUnavailableNotice: "Alama ya modeli haipatikani kwenye seva hii kwa sasa. Bado unaweza kutumia maswali ya usaidizi hapa chini.",
     ageLabel: "Kikundi cha umri", sexLabel: "Jinsia", testedLabel: "Je, umewahi kupima VVU?",
     monthsLabel: "Miezi tangu ulipopima mara ya mwisho", monthsPlaceholder: "Acha wazi kama hujui",
     partnerLabel: "Hali ya VVU ya mwenzi, ikiwa inajulikana", newPartnerLabel: "Mwenzi mpya wa ngono?",
@@ -208,18 +215,20 @@ const translations = {
     supportTitle: "Je, ungependa taarifa kuhusu hali yoyote kati ya hizi?",
     exposureLabel: "Uwezekano wa kupata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Majibu tendaji ya kipimo cha VVU",
     inconclusiveLabel: "Majibu yasiyo wazi ya kipimo cha VVU", violenceLabel: "Usaidizi baada ya ukatili wa kingono au kijinsia",
-    skip: "Ruka swali hili", estimateButton: "Ona makadirio yangu", preparing: "Tunatayarisha makadirio…",
-    resultTitle: "Kundi la modeli la majaribio", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
+    skip: "Ruka swali hili", estimateButton: "Ona alama ya modeli", preparing: "Tunahesabu alama ya modeli…",
+    resultTitle: "Alama yako ya modeli ya majaribio", scoreScale: "kati ya 100", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
+    answeredCount: "Maswali ya modeli yaliyojibiwa", groupExplanation: "Majina ya makundi haya manne yanalinganisha alama za modeli. Hayaelezi uwezekano wako wa kuwa na VVU, na viwango vyake havijathibitishwa kliniki.",
+    lowPosition: "Kiwango cha kwanza kati ya vinne", mediumPosition: "Kiwango cha pili kati ya vinne", highPosition: "Kiwango cha tatu kati ya vinne", highestPosition: "Kiwango cha nne kati ya vinne",
     riskNoAnswers: "Jibu angalau swali moja ili kupata makadirio, au endelea kutumia sehemu nyingine za programu.",
     supportOnlyTitle: "Hatua zinazoweza kusaidia",
     supportOnlyIntro: "Unaweza kupata taarifa kuhusu mada hizi bila kujibu maswali ya modeli.",
-    resultDisclaimer: "Kundi hili ni kiwango cha majaribio kinachotumika kwa alama ya modeli; viwango hivi havijathibitishwa kliniki. Modeli ilifunzwa kwa majibu chanya na hasi ya vipimo yaliyorekodiwa, na haijathibitishwa kukadiria uwezekano wa kupata VVU baadaye au kubaini hali yako ya sasa ya VVU. Haya si matokeo ya kipimo na hayawezi kuthibitisha wala kuondoa uwezekano wa VVU. Upimaji unapatikana kwa kila mtu bila kujali kundi.",
-    nextSteps: "Hatua zinazoweza kusaidia", action_recent_possible_exposure: "Ikiwa uwezekano wa kupata VVU ulikuwa ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka iwezekanavyo ili kuuliza kama PEP inaweza kukufaa. PEP hufanya kazi vizuri zaidi ikianzishwa mapema.",
+    resultDisclaimer: "Nambari hii ni matokeo ya modeli kuhusu majibu ya vipimo yaliyorekodiwa, si uwezekano wako wa kuwa na VVU. Si matokeo ya kipimo na haiwezi kueleza kama una VVU sasa au utapata VVU baadaye. Kipimo cha VVU ndicho njia ya kujua hali yako. Upimaji unapatikana bila kujali alama hii.",
+    nextSteps: "Chaguo za usaidizi, bila kujali alama", action_recent_possible_exposure: "Ikiwa uwezekano wa kupata VVU ulikuwa ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka iwezekanavyo ili kuuliza kama PEP inaweza kukufaa. PEP hufanya kazi vizuri zaidi ikianzishwa mapema.",
     action_reactive_hiv_test: "Majibu tendaji yanahitaji kipimo cha ufuatiliaji; yenyewe hayathibitishi VVU. Mhudumu aliyefunzwa anaweza kueleza hatua zinazofuata.",
     action_inconclusive_hiv_test: "Majibu yasiyo wazi hayatoi jibu la uhakika. Mhudumu wa afya anaweza kueleza majibu na kupanga kipimo cha ufuatiliaji kinachopendekezwa.",
     action_sexual_assault_or_gbv: "Unaweza kuuliza mhudumu wa afya au huduma ya usaidizi kuhusu huduma na chaguo za usaidizi. Unaweza kuamua ni usaidizi gani unaokufaa.",
     modelVersion: "Toleo la modeli", guidelineVersion: "Hali ya chanzo cha mwongozo",
-    estimateError: "Samahani, hatukuweza kuandaa makadirio kwa sasa. Jaribu tena baadaye au tumia sehemu nyingine za programu.",
+    estimateError: "Alama ya modeli haipatikani kwa sasa. Bado unaweza kusoma taarifa za usaidizi hapa chini au kuuliza mhudumu wa afya kuhusu upimaji.",
     facilityTitle: "Tafuta huduma za upimaji na kinga dhidi ya VVU",
     facilityIntro: "Andika kaunti au mji nchini Kenya ili kutafuta kwenye Google Maps.",
     facilityPlaceholder: "Kaunti au mji", facilityButton: "Tafuta huduma",
@@ -239,6 +248,9 @@ let lastFaq = null;
 let lastFaqUnmatched = false;
 let lastModelResult = null;
 let lastSupportCodes = null;
+let lastRiskErrorCodes = null;
+let riskRequestId = 0;
+let modelUnavailable = false;
 const faqData = window.HTS_FAQ || [];
 const text = key => translations[language][key] || key;
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
@@ -264,6 +276,25 @@ function setLanguage(nextLanguage) {
   else renderGreeting();
   if (lastModelResult) renderRiskResult(lastModelResult);
   else if (lastSupportCodes) renderSupportOnly(lastSupportCodes);
+  else if (lastRiskErrorCodes) renderEstimateUnavailable(lastRiskErrorCodes);
+  renderModelStatus();
+}
+
+function renderModelStatus() {
+  const status = document.getElementById("modelStatus");
+  status.hidden = !modelUnavailable;
+  if (modelUnavailable) status.textContent = text("modelUnavailableNotice");
+}
+
+async function checkModelAvailability() {
+  try {
+    const response = await fetch("/api/health");
+    const health = await response.json();
+    modelUnavailable = !response.ok || !health.ready;
+  } catch (error) {
+    modelUnavailable = true;
+  }
+  renderModelStatus();
 }
 
 document.querySelectorAll("[data-language]").forEach(button => {
@@ -359,17 +390,19 @@ const riskOutput = document.getElementById("riskOutput");
 
 function renderRiskResult(result) {
   const bands = { Low: "low", Medium: "medium", High: "high", Highest: "highest" };
-  const band = text(bands[result.risk_band] || "medium");
-  const actions = (result.safety_action_codes || [])
-    .map(code => translations[language][`action_${code}`])
-    .filter(Boolean);
-  const actionHTML = actions.length
-    ? `<h3>${text("nextSteps")}</h3><ul>${actions.map(action => `<li>${action}</li>`).join("")}</ul>`
-    : "";
+  const score = Number(result.model_score);
+  if (!Number.isFinite(score) || score < 0 || score > 100 || !bands[result.risk_band]) {
+    throw new Error("Invalid model score response");
+  }
+  const band = text(bands[result.risk_band]);
   riskOutput.innerHTML = `<div class="result">
-    <h2>${text("resultTitle")}: ${band}</h2>
+    <h2>${text("resultTitle")}</h2>
+    <p class="score-number">${score.toFixed(2)} <small>${text("scoreScale")}</small></p>
+    <p><strong>${text("scoreGroup")}: ${band}</strong> — ${text(`${bands[result.risk_band]}Position`)}</p>
+    <p>${text("groupExplanation")}</p>
+    <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <p>${text("resultDisclaimer")}</p>
-    ${actionHTML}
+    ${supportActionsHTML(result.safety_action_codes || [])}
     <details><summary>${text("modelVersion")}: ${escapeHTML(result.model_version)}</summary>
       <p class="muted">${text("guidelineVersion")}: ${escapeHTML(result.guideline_version)}</p>
     </details>
@@ -377,13 +410,35 @@ function renderRiskResult(result) {
   riskOutput.hidden = false;
 }
 
+function supportActionsHTML(codes) {
+  const actions = codes
+    .map(code => translations[language][`action_${code}`])
+    .filter(Boolean);
+  return actions.length
+    ? `<h3>${text("nextSteps")}</h3><ul>${actions.map(action => `<li>${action}</li>`).join("")}</ul>`
+    : "";
+}
+
 function renderSupportOnly(codes) {
-  const actions = codes.map(code => translations[language][`action_${code}`]).filter(Boolean);
   riskOutput.innerHTML = `<div class="result"><h2>${text("supportOnlyTitle")}</h2>
-    <p>${text("supportOnlyIntro")}</p><ul>${actions.map(action => `<li>${action}</li>`).join("")}</ul>
+    <p>${text("supportOnlyIntro")}</p>${supportActionsHTML(codes)}
   </div>`;
   riskOutput.hidden = false;
 }
+
+function renderEstimateUnavailable(codes) {
+  riskOutput.innerHTML = `<div class="result"><p class="error">${text("estimateError")}</p>
+    ${supportActionsHTML(codes)}</div>`;
+  riskOutput.hidden = false;
+}
+
+riskForm.addEventListener("input", () => {
+  riskRequestId += 1;
+  lastModelResult = null;
+  lastSupportCodes = null;
+  lastRiskErrorCodes = null;
+  riskOutput.hidden = true;
+});
 
 riskForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -406,8 +461,10 @@ riskForm.addEventListener("submit", async event => {
     "recent_possible_exposure", "reactive_hiv_test",
     "inconclusive_hiv_test", "sexual_assault_or_gbv"
   ].filter(name => payload[name] === "Yes");
+  const requestId = ++riskRequestId;
   if (!hasModelAnswer) {
     lastModelResult = null;
+    lastRiskErrorCodes = null;
     if (safetyCodes.length) {
       lastSupportCodes = safetyCodes;
       renderSupportOnly(safetyCodes);
@@ -421,6 +478,8 @@ riskForm.addEventListener("submit", async event => {
     return;
   }
   lastSupportCodes = null;
+  lastRiskErrorCodes = null;
+  riskOutput.innerHTML = `<p>${text("preparing")}</p>${supportActionsHTML(safetyCodes)}`;
   try {
     const response = await fetch("/api/v1/predict-risk", {
       method: "POST",
@@ -428,12 +487,23 @@ riskForm.addEventListener("submit", async event => {
       body: JSON.stringify(payload)
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Prediction unavailable");
-    lastModelResult = result;
+    if (requestId !== riskRequestId) return;
+    if (!response.ok) {
+      if (response.status === 503) {
+        modelUnavailable = true;
+        renderModelStatus();
+      }
+      throw new Error(result.error || "Prediction unavailable");
+    }
     renderRiskResult(result);
+    lastModelResult = result;
+    modelUnavailable = false;
+    renderModelStatus();
   } catch (error) {
-    riskOutput.innerHTML = `<p class="error">${text("estimateError")}</p>`;
-    riskOutput.hidden = false;
+    if (requestId !== riskRequestId) return;
+    lastModelResult = null;
+    lastRiskErrorCodes = safetyCodes;
+    renderEstimateUnavailable(safetyCodes);
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = text("estimateButton");
@@ -458,6 +528,7 @@ document.getElementById("facilityForm").addEventListener("submit", event => {
 });
 
 setLanguage("en");
+checkModelAvailability();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/service-worker.js").catch(() => {

@@ -16,7 +16,7 @@ The server exposes:
 python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
-python prototype/server.py
+python server.py
 ```
 
 Open `http://localhost:8000`.
@@ -27,12 +27,12 @@ If port 8000 is unavailable or blocked, set `PORT` before starting the server, f
 
 ```powershell
 $env:PORT="8080"
-python prototype/server.py
+python server.py
 ```
 
 The prediction API uses the package's ten-feature schema, frozen preprocessing, CatBoost deployment artifact, and probability calibrator. The calibrator applies its sigmoid to the log-odds of the model's positive-class probability. The model target is `FinalTestResult` (positive class: `Positive`), so the output reflects patterns associated with recorded positive test results; the package does not establish a future HIV-acquisition prediction or time horizon.
 
-The API applies the prototype's four exploratory score ranges, configured in `exploratory_thresholds.json`, to the calibrated positive-class probability: Low `<0.0175`, Medium `0.0175–<0.0292`, High `0.0292–<0.0470`, and Highest `>=0.0470`. The ranges are based on cross-fitted validation probability quartiles; they are application-defined, not categories emitted by the trained model, and are not clinically validated. The package's separate validation-selected binary operating cutoff is `0.031`; the four-band UI does not use that cutoff. The response exposes only the category and its exploratory status, not the numeric probability or binary class. Do not use the category to diagnose HIV, estimate future acquisition, restrict testing, or determine care.
+The API applies the prototype's four exploratory score ranges, configured in `exploratory_thresholds.json`, to the calibrated positive-class probability: Low `<0.0175`, Medium `0.0175–<0.0292`, High `0.0292–<0.0470`, and Highest `>=0.0470`. The ranges are based on cross-fitted validation probability quartiles; they are application-defined, not categories emitted by the trained model, and are not clinically validated. The package's separate validation-selected binary operating cutoff is `0.031`; the four-band UI does not use that cutoff. The response includes `model_score`, which is the calibrated positive-class probability multiplied by 100, as well as the score range and number of model questions answered. The UI rounds the score to two decimal places; the range always uses the unrounded value. The response does not expose a binary class. The score is not a validated estimate of an individual's HIV status or future acquisition risk. Do not use the score or category to diagnose HIV, restrict testing, or determine care.
 
 The package reports locked-test precision of about 5.2%, recall of about 69.9%, and ROC-AUC of about 0.680. Its technical release certification is not a clinical recommendation or evidence that these categories are suitable for public decision-making.
 

@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 import joblib
+import numpy as np
 
 from model_service import ModelService, _band_for_probability
 
@@ -54,6 +55,37 @@ class ScreeningInputTests(unittest.TestCase):
             self.service.validate({"MonthsSinceLastTest": 0})["MonthsSinceLastTest"],
             0,
         )
+
+
+class PredictionResponseTests(unittest.TestCase):
+    def test_score_and_band_use_the_same_calibrated_probability(self):
+        class IdentityPreprocessor:
+            def transform(self, frame):
+                return frame
+
+        class FixedProbability:
+            def predict_proba(self, _):
+                return np.array([[0.9708, 0.0292]])
+
+        service = ModelService(PROJECT_ROOT / "model_package")
+        service.preprocessor = IdentityPreprocessor()
+        service.model = FixedProbability()
+        service.calibrator = FixedProbability()
+        service.load_error = None
+
+        result = service.predict({
+            "AgeCategory": "25+",
+            "Sex": "F",
+            "recent_possible_exposure": "Yes",
+        })
+
+        self.assertEqual(result["risk_band"], "High")
+        self.assertAlmostEqual(result["model_score"], 2.92)
+        self.assertEqual(result["model_score_scale"], 100)
+        self.assertEqual(result["answered_feature_count"], 2)
+        self.assertEqual(result["feature_count"], 10)
+        self.assertEqual(result["safety_action_codes"], ["recent_possible_exposure"])
+        self.assertNotIn("positive_class_probability", result)
 
 
 class ProbabilityCalibratorTests(unittest.TestCase):

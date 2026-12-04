@@ -114,6 +114,10 @@ class ModelService:
         if not math.isfinite(probability) or not 0 <= probability <= 1:
             raise RuntimeError("Model returned an invalid calibrated probability")
         band = _band_for_probability(probability, self.band_thresholds)
+        answered_count = sum(
+            not pd.isna(value) and value != "__missing__"
+            for value in values.values()
+        )
         safety_actions = []
         if safety["recent_possible_exposure"]:
             safety_actions.append(
@@ -133,6 +137,10 @@ class ModelService:
             )
         return {
             "risk_band": band,
+            "model_score": probability * 100,
+            "model_score_scale": 100,
+            "answered_feature_count": answered_count,
+            "feature_count": len(self.features),
             "risk_band_status": "exploratory_not_clinically_validated",
             "risk_band_method": self.band_source,
             "prediction_target": "positive_recorded_test_result",
