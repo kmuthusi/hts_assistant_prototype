@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Keep serialized model artifacts and the source job package outside Git.
+prototype/model_package/*
+!prototype/model_package/model/
+prototype/model_package/model/*
+!prototype/model_package/model/feature_columns.json
+!prototype/model_package/model/categorical_features.json
+!prototype/model_package/model/positive_class.json
+!prototype/model_package/model/deployment/
+prototype/model_package/model/deployment/*
+!prototype/model_package/model/deployment/deployment_conformance.json

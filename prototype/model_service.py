@@ -1,0 +1,147 @@
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import joblib
+import pandas as pd
+
+
+def _band_for_probability(probability: float, thresholds: dict[str, float]) -> str:
+    if probability < thresholds["medium"]:
+        return "Low"
+    if probability < thresholds["high"]:
+        return "Medium"
+    if probability < thresholds["highest"]:
+        return "High"
+    return "Highest"
+
+
+class ModelService:
+    """Loads and scores the supplied CatBoost deployment package."""
+
+    def __init__(self, package_dir: str | Path):
+        self.root = Path(package_dir)
+        self.model_dir = self.root / "model"
+        self.features = self._json("feature_columns.json")
+        self.categories = self._json("categorical_features.json")
+        band_config = json.loads(
+            Path(__file__).with_name("exploratory_thresholds.json").read_text()
+        )
+        thresholds = band_config["thresholds"]
+        self.band_thresholds = {
+            "medium": float(thresholds["T1"]),
+            "high": float(thresholds["T2"]),
+            "highest": float(thresholds["T3"]),
+        }
+        self.band_source = band_config["source"]
+        self.version = "catboost-deployment-v1"
+        self.guideline_version = "pending_official_source_review"
+        self.model = None
+        self.preprocessor = None
+        self.calibrator = None
+        self.load_error = None
+        try:
+            self.model = joblib.load(self.model_dir / "deployment" / "catboost.joblib")
+            self.preprocessor = joblib.load(self.model_dir / "preprocessor.joblib")
+            self.calibrator = joblib.load(self.model_dir / "probability_calibrator.joblib")
+        except Exception as exc:
+            self.load_error = f"{type(exc).__name__}: {exc}"
+
+    def _json(self, name: str):
+        return json.loads((self.model_dir / name).read_text())
+
+    def health(self) -> dict[str, Any]:
+        return {
+            "ready": self.model is not None and self.preprocessor is not None and self.calibrator is not None,
+            "model": "catboost",
+            "model_version": self.version,
+            "guideline_version": self.guideline_version,
+            "feature_count": len(self.features),
+            "load_error": self.load_error,
+        }
+
+    def validate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        values = {}
+        for feature in self.features:
+            value = payload.get(feature)
+            if feature == "MonthsSinceLastTest":
+                if value is None or value == "":
+                    value = float("nan")
+                else:
+                    if isinstance(value, bool):
+                        raise ValueError("MonthsSinceLastTest must be numeric or blank")
+                    try:
+                        value = float(value)
+                    except (TypeError, ValueError, OverflowError):
+                        raise ValueError("MonthsSinceLastTest must be numeric or blank")
+                    if not math.isfinite(value) or value < 0:
+                        raise ValueError("MonthsSinceLastTest must be a finite non-negative number")
+            else:
+                if value is None or value == "":
+                    value = "__missing__"
+                if (
+                    feature in self.categories
+                    and value not in self.categories[feature]
+                    and not (feature == "Sex" and value == "__missing__")
+                ):
+                    raise ValueError(f"Invalid value for {feature}")
+            values[feature] = value
+        if not any(
+            not pd.isna(value) and value != "__missing__"
+            for value in values.values()
+        ):
+            raise ValueError("Answer at least one screening question to receive an estimate")
+        return values
+
+    def predict(self, payload: dict[str, Any]) -> dict[str, Any]:
+        safety = {
+            "recent_possible_exposure": payload.get("recent_possible_exposure") == "Yes",
+            "reactive_hiv_test": payload.get("reactive_hiv_test") == "Yes",
+            "inconclusive_hiv_test": payload.get("inconclusive_hiv_test") == "Yes",
+            "sexual_assault_or_gbv": payload.get("sexual_assault_or_gbv") == "Yes",
+        }
+        values = self.validate(payload)
+        if self.load_error:
+            raise RuntimeError("Model runtime is not ready: " + self.load_error)
+        frame = pd.DataFrame([values], columns=self.features)
+        transformed = self.preprocessor.transform(frame)
+        raw = self.model.predict_proba(transformed)[:, 1]
+        calibrated = self.calibrator.predict_proba(raw)[:, 1]
+        probability = float(calibrated[0])
+        if not math.isfinite(probability) or not 0 <= probability <= 1:
+            raise RuntimeError("Model returned an invalid calibrated probability")
+        band = _band_for_probability(probability, self.band_thresholds)
+        safety_actions = []
+        if safety["recent_possible_exposure"]:
+            safety_actions.append(
+                "If a possible exposure was within the past 72 hours, contact a health professional as soon as you can to ask whether PEP may be right for you. PEP works best when started promptly."
+            )
+        if safety["reactive_hiv_test"]:
+            safety_actions.append(
+                "A reactive result needs follow-up testing; it does not by itself confirm HIV. A trained provider can explain the next steps."
+            )
+        if safety["inconclusive_hiv_test"]:
+            safety_actions.append(
+                "An inconclusive result does not give a clear answer. A health professional can explain the result and arrange the recommended follow-up test."
+            )
+        if safety["sexual_assault_or_gbv"]:
+            safety_actions.append(
+                "You can ask a health professional or local support service about care and support options. You can decide what support feels right for you."
+            )
+        return {
+            "risk_band": band,
+            "risk_band_status": "exploratory_not_clinically_validated",
+            "risk_band_method": self.band_source,
+            "prediction_target": "positive_recorded_test_result",
+            "universal_guidance": "HIV testing is available to anyone who wants to know their status, whatever this estimate says.",
+            "safety_actions": safety_actions,
+            "safety_action_codes": [
+                key for key, selected in safety.items() if selected
+            ],
+            "model_version": self.version,
+            "guideline_version": self.guideline_version,
+            "message": "This experimental category reflects patterns associated with recorded test results in the model's training data. It is not a diagnostic result or a validated estimate of future HIV acquisition.",
+        }

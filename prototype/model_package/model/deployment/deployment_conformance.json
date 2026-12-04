@@ -1,0 +1,22 @@
+{
+  "version": "deployment-refit-verification.v1",
+  "status": "passed",
+  "reason": "The saved deployment artifact reloaded and scored a schema-valid non-test probe.",
+  "checked_roles": [
+    "train",
+    "validation"
+  ],
+  "excluded_roles": [
+    "test"
+  ],
+  "probe_rows": 1,
+  "artifact_path": "model/deployment/catboost.joblib",
+  "artifact_version": "deployment-refit-v1-catboost",
+  "feature_count": 10,
+  "preprocessing_mode": "frozen_service_preprocessor",
+  "lineage_checked": [
+    "preprocessing",
+    "calibration",
+    "threshold"
+  ]
+}

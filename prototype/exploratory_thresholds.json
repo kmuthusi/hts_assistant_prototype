@@ -1,0 +1,16 @@
+{
+  "status": "exploratory_not_clinically_validated",
+  "source": "cross-fitted validation probability quartiles",
+  "thresholds": {
+    "T1": 0.0175,
+    "T2": 0.0292,
+    "T3": 0.047
+  },
+  "bands": {
+    "Low": "p < 0.0175",
+    "Medium": "0.0175 <= p < 0.0292",
+    "High": "0.0292 <= p < 0.047",
+    "Highest": "p >= 0.047"
+  },
+  "clinical_use": "Do not use to restrict HIV testing or determine urgent care."
+}

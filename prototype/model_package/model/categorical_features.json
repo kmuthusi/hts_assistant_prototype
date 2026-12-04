@@ -1,0 +1,48 @@
+{
+  "EverTestedForHiv": [
+    "Yes",
+    "No",
+    "__missing__"
+  ],
+  "SexuallyActive": [
+    "__missing__",
+    "Yes",
+    "No"
+  ],
+  "CurrentlyHasSTI": [
+    "__missing__",
+    "No",
+    "Yes"
+  ],
+  "Sex": [
+    "M",
+    "F"
+  ],
+  "AgeCategory": [
+    "25+",
+    "15-24",
+    "<15",
+    "__missing__"
+  ],
+  "PartnerHIVStatus": [
+    "__missing__",
+    "Negative",
+    "Unknown",
+    "Positive"
+  ],
+  "NewPartner": [
+    "__missing__",
+    "No",
+    "Yes"
+  ],
+  "CondomBurst": [
+    "__missing__",
+    "No",
+    "Yes"
+  ],
+  "CurrentlyOnPrep": [
+    "__missing__",
+    "No",
+    "Yes"
+  ]
+}
