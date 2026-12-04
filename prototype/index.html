@@ -27,7 +27,7 @@
 
   <nav class="tabs" aria-label="Main navigation">
     <button type="button" class="tab active" data-view="faqView" aria-pressed="true"><span class="tab-kicker">01</span><span data-i18n="navFaq">Ask a question</span></button>
-    <button type="button" class="tab" data-view="riskView" aria-pressed="false"><span class="tab-kicker">02</span><span data-i18n="navRisk">HIV risk category</span></button>
+    <button type="button" class="tab" data-view="riskView" aria-pressed="false"><span class="tab-kicker">02</span><span data-i18n="navRisk">Explore HIV risk factors</span></button>
     <button type="button" class="tab" data-view="facilityView" aria-pressed="false"><span class="tab-kicker">03</span><span data-i18n="navFacilities">Find services</span></button>
     <button type="button" class="tab" data-view="privacyView" aria-pressed="false"><span class="tab-kicker">04</span><span data-i18n="navPrivacy">Privacy</span></button>
   </nav>
@@ -46,8 +46,8 @@
 
   <section id="riskView" class="view">
     <form id="riskForm" class="card">
-      <h2 data-i18n="riskTitle">Explore an HIV risk category</h2>
-      <p class="notice form-lead" data-i18n="riskNotice">This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV.</p>
+      <h2 data-i18n="riskTitle">Explore your HIV risk factors</h2>
+      <p class="notice form-lead" data-i18n="riskNotice">These questions cover testing and prevention. The experimental score compares your answers with patterns in past HIV test records. It cannot tell you whether you have HIV or your chance of getting HIV.</p>
       <p id="modelStatus" class="notice" hidden aria-live="polite"></p>
       <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. This model needs an F or M answer for Sex to calculate a score.</p>
       <fieldset class="question-group">
@@ -101,7 +101,7 @@
     <h2 data-i18n="privacyTitle">Your privacy</h2>
     <p class="section-intro" data-i18n="privacyIntro">You choose what to share. Here is what this site does with your information.</p>
     <div class="privacy-list">
-      <p data-i18n="privacyRisk">If you ask for an HIV risk category, your answers go to this site's server to calculate a score. This app does not save those answers. If you only read support information, your choices stay in your browser.</p>
+      <p data-i18n="privacyRisk">If you request a score in Explore HIV risk factors, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.</p>
       <p data-i18n="privacyFaq">Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.</p>
       <p data-i18n="privacyExternal">If you open Google Maps, your location search goes to Google and is handled under its privacy policy. The service hosting this site may also keep standard access logs.</p>
     </div>
@@ -120,7 +120,7 @@ const translations = {
     heroEyebrow: "Clear information · Your choice",
     heroTitle: "HIV testing, explained simply",
     heroText: "Explore short answers, an optional model score, and places to look for testing services.",
-    navFaq: "Ask a question", navRisk: "HIV risk category", navFacilities: "Find services", navPrivacy: "Privacy",
+    navFaq: "Ask a question", navRisk: "Explore HIV risk factors", navFacilities: "Find services", navPrivacy: "Privacy",
     faqTitle: "Answers to common questions", faqIntro: "Ask about HIV testing, self-testing, PEP, PrEP, or what to do after a test result.",
     faqPlaceholder: "Type a question", searchButton: "Search", faqDraftNotice: "Answers summarize Kenya's 2026 guidance. Clinical and Kiswahili review are still needed.",
     greetingTitle: "What would you like to know?",
@@ -130,8 +130,8 @@ const translations = {
     related: "Related questions",
     helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks. Your anonymous feedback was recorded.",
     feedbackError: "Feedback could not be sent right now.",
-    riskTitle: "Explore an HIV risk category",
-    riskNotice: "This experimental score comes from patterns in recorded HIV test results. It cannot tell you your HIV status or your chance of getting HIV. You can seek testing and care whatever the score says.",
+    riskTitle: "Explore your HIV risk factors",
+    riskNotice: "These questions cover testing and prevention. The experimental score compares your answers with patterns in past HIV test records. It cannot tell you whether you have HIV or your chance of getting HIV. You can seek testing and care whatever the score says.",
     riskPrivacy: "Answer only what you feel comfortable sharing. Other skipped answers are handled as unknown. This model needs an F or M answer for Sex to calculate a score; support information is available without it.",
     aboutYouTitle: "About you and testing", preventionTitle: "Relationships and prevention",
     modelUnavailableNotice: "The model score is unavailable on this server right now. You can still use the support questions below.",
@@ -167,7 +167,7 @@ const translations = {
     enterLocation: "Enter a county or town to search.", mapLink: "Search Google Maps for services in",
     privacyTitle: "Your privacy",
     privacyIntro: "You choose what to share. Here is what this site does with your information.",
-    privacyRisk: "If you ask for an HIV risk category, your answers go to this site's server to calculate a score. This app does not save those answers. If you only read support information, your choices stay in your browser.",
+    privacyRisk: "If you request a score in Explore HIV risk factors, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.",
     privacyFaq: "Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.",
     privacyExternal: "If you open Google Maps, your location search goes to Google and is handled under its privacy policy. The service hosting this site may also keep standard access logs.",
     reviewNotice: "This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.",
@@ -177,7 +177,7 @@ const translations = {
     heroEyebrow: "Taarifa zilizo wazi · Chaguo lako",
     heroTitle: "Taarifa rahisi kuhusu upimaji wa VVU",
     heroText: "Soma majibu mafupi, chunguza alama ya hiari ya modeli, na tafuta maeneo ya huduma za upimaji.",
-    navFaq: "Uliza swali", navRisk: "Kundi la hatari ya VVU", navFacilities: "Tafuta huduma", navPrivacy: "Faragha",
+    navFaq: "Uliza swali", navRisk: "Chunguza hatari ya VVU", navFacilities: "Tafuta huduma", navPrivacy: "Faragha",
     faqTitle: "Majibu kwa maswali ya kawaida", faqIntro: "Uliza kuhusu upimaji wa VVU, kujipima, PEP, PrEP, au hatua baada ya kupata majibu ya kipimo.",
     faqPlaceholder: "Andika swali", searchButton: "Tafuta", faqDraftNotice: "Majibu yanafupisha mwongozo wa Kenya wa 2026. Mapitio ya kitabibu na Kiswahili bado yanahitajika.",
     greetingTitle: "Ungependa kujua nini?",
@@ -187,8 +187,8 @@ const translations = {
     related: "Maswali yanayohusiana",
     helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante. Maoni yako yasiyotambulisha yamepokelewa.",
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
-    riskTitle: "Chunguza kundi la hatari ya VVU",
-    riskNotice: "Alama hii ya majaribio inatokana na mifumo ya majibu ya vipimo vya VVU yaliyorekodiwa. Haiwezi kukuambia hali yako ya VVU au uwezekano wako wa kupata VVU. Unaweza kupata upimaji na huduma bila kujali alama hii.",
+    riskTitle: "Chunguza mambo yanayohusiana na hatari ya VVU",
+    riskNotice: "Maswali haya yanahusu upimaji na kinga. Alama ya majaribio inalinganisha majibu yako na mifumo ya matokeo ya vipimo vya VVU yaliyorekodiwa awali. Haiwezi kukuambia kama una VVU au uwezekano wako wa kupata VVU. Unaweza kupata upimaji na huduma bila kujali alama hii.",
     riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Maswali mengine unayoruka huchukuliwa kuwa hayajajulikana. Modeli hii inahitaji jibu la F au M kwa swali la jinsia ili kutoa alama; taarifa za usaidizi zinapatikana bila jibu hilo.",
     aboutYouTitle: "Kukuhusu na upimaji", preventionTitle: "Mahusiano na kinga",
     modelUnavailableNotice: "Alama ya modeli haipatikani kwenye seva hii kwa sasa. Bado unaweza kutumia maswali ya usaidizi hapa chini.",
@@ -225,7 +225,7 @@ const translations = {
     enterLocation: "Andika kaunti au mji ili kutafuta.", mapLink: "Tafuta huduma kwenye Google Maps katika",
     privacyTitle: "Faragha yako",
     privacyIntro: "Unaamua taarifa unazoshiriki. Hivi ndivyo tovuti hii inavyotumia taarifa zako.",
-    privacyRisk: "Ukiomba kundi la hatari ya VVU, majibu yako hutumwa kwa seva ya tovuti hii ili kukokotoa alama. Programu hii haihifadhi majibu hayo. Ukisoma tu taarifa za usaidizi, chaguo zako hubaki kwenye kivinjari chako.",
+    privacyRisk: "Ukiomba alama katika sehemu ya kuchunguza hatari ya VVU, majibu yako hutumwa kwa seva ya tovuti hii ili kukokotoa alama. Programu hii haihifadhi majibu hayo. Ukisoma tu taarifa za usaidizi, chaguo zako hubaki kwenye kivinjari chako.",
     privacyFaq: "Maswali unayoandika hubaki kwenye kivinjari chako. Ukichagua Limesaidia au Halijasaidia, tunatuma tu jibu ulilotathmini na chaguo lako. Jumla za maoni huhifadhiwa kwa muda kwenye seva na kufutwa inapoanzishwa upya.",
     privacyExternal: "Ukifungua Google Maps, utafutaji wako wa eneo hutumwa kwa Google na kushughulikiwa kwa mujibu wa sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza pia kuweka kumbukumbu za kawaida za matumizi.",
     reviewNotice: "Huu ni mfano wa majaribio. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
