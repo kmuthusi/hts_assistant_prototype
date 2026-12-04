@@ -1,4 +1,4 @@
-const CACHE_NAME = "hts-navigator-shell-v8";
+const CACHE_NAME = "hts-navigator-shell-v9";
 const APP_FILES = ["/", "/styles.css", "/faq-data.js", "/faq-router.js", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", event => {
