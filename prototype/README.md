@@ -16,16 +16,18 @@ The server exposes:
 python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
-python server.py
+python prototype/server.py
 ```
 
 Open `http://localhost:8000`.
+
+FAQ searches are matched locally against the six curated questions. The router requires a distinguishing topic match and returns the draft no-match message for broad or ambiguous questions, including “what is HIV?” because this draft has no general HIV overview answer. Run its routing checks with `node tests/faq-router.test.js` when Node.js is available.
 
 If port 8000 is unavailable or blocked, set `PORT` before starting the server, for example:
 
 ```powershell
 $env:PORT="8080"
-python server.py
+python prototype/server.py
 ```
 
 The prediction API uses the package's ten-feature schema, frozen preprocessing, CatBoost deployment artifact, and probability calibrator. The calibrator applies its sigmoid to the log-odds of the model's positive-class probability. The model target is `FinalTestResult` (positive class: `Positive`), so the output reflects patterns associated with recorded positive test results; the package does not establish a future HIV-acquisition prediction or time horizon.

@@ -134,6 +134,7 @@
   </footer>
 </main>
 <script src="/faq-data.js"></script>
+<script src="/faq-router.js"></script>
 <script>
 const translations = {
   en: {
@@ -235,6 +236,7 @@ const translations = {
 
 let language = "en";
 let lastFaq = null;
+let lastFaqUnmatched = false;
 let lastModelResult = null;
 let lastSupportCodes = null;
 const faqData = window.HTS_FAQ || [];
@@ -258,6 +260,7 @@ function setLanguage(nextLanguage) {
     button.setAttribute("aria-pressed", String(active));
   });
   if (lastFaq) renderFaqAnswer(lastFaq);
+  else if (lastFaqUnmatched) renderNoMatch();
   else renderGreeting();
   if (lastModelResult) renderRiskResult(lastModelResult);
   else if (lastSupportCodes) renderSupportOnly(lastSupportCodes);
@@ -280,56 +283,17 @@ function renderGreeting() {
   document.getElementById("chat").innerHTML = `<div class="bubble bot">${text("greeting")}</div>`;
 }
 
-function normalize(value) {
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
-}
-
-function editDistance(left, right) {
-  const row = Array.from({ length: right.length + 1 }, (_, index) => index);
-  for (let i = 1; i <= left.length; i++) {
-    let diagonal = row[0];
-    row[0] = i;
-    for (let j = 1; j <= right.length; j++) {
-      const previous = row[j];
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (left[i - 1] === right[j - 1] ? 0 : 1));
-      diagonal = previous;
-    }
-  }
-  return row[right.length];
+function renderNoMatch() {
+  document.getElementById("chat").innerHTML = `<div class="bubble bot">${text("noMatch")}</div>`;
 }
 
 function findFaq(query) {
-  const normalizedQuery = normalize(query);
-  if (!normalizedQuery) return null;
-  let best = null;
-  let bestScore = 0;
-  for (const entry of faqData) {
-    const searchable = normalize([
-      entry.question[language],
-      ...(Array.isArray(entry.keywords) ? entry.keywords : entry.keywords[language] || [])
-    ].join(" "));
-    if (searchable.includes(normalizedQuery)) return entry;
-    const searchableWords = searchable.split(" ");
-    const queryWords = normalizedQuery.split(" ");
-    let score = 0;
-    for (const queryWord of queryWords) {
-      const exact = searchableWords.includes(queryWord);
-      const near = !exact && queryWord.length >= 4 &&
-        searchableWords.some(word => word.length >= 4 && editDistance(queryWord, word) <= 1);
-      if (exact) score += 2;
-      else if (near) score += 2;
-    }
-    if (score > bestScore) {
-      best = entry;
-      bestScore = score;
-    }
-  }
-  return bestScore >= 2 ? best : null;
+  return window.HTS_FAQ_ROUTER.findFaq(query, faqData, language);
 }
 
 function renderFaqAnswer(entry) {
   lastFaq = entry;
+  lastFaqUnmatched = false;
   const answer = entry.answer[language];
   const source = entry.source.url
     ? `<a href="${escapeHTML(entry.source.url)}" target="_blank" rel="noopener">${escapeHTML(entry.source[language])}</a>`
@@ -385,7 +349,8 @@ document.getElementById("faqForm").addEventListener("submit", event => {
   if (entry) renderFaqAnswer(entry);
   else {
     lastFaq = null;
-    document.getElementById("chat").innerHTML = `<div class="bubble bot">${text("noMatch")}</div>`;
+    lastFaqUnmatched = true;
+    renderNoMatch();
   }
 });
 
