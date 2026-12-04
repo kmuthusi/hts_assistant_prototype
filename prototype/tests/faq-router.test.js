@@ -21,6 +21,18 @@
     ["self test", "en", "self_test"],
     ["test at home", "en", "self_test"],
     ["inconclusive result", "en", "inconclusive_test"],
+    ["What if my test is inconclusive?", "en", "inconclusive_test"],
+    ["Where can I get tested?", "en", "where_test"],
+    ["Is HIV testing confidential?", "en", "voluntary_private"],
+    ["Can I be forced to test?", "en", "voluntary_private"],
+    ["How often should I test?", "en", "routine_retesting"],
+    ["I'm pregnant, when do I test?", "en", "pregnancy_testing"],
+    ["Can a 14 year old get tested?", "en", "adolescent_testing"],
+    ["How do they test a baby?", "en", "infant_testing"],
+    ["Can my partner be tested?", "en", "partner_testing"],
+    ["When do I test on PEP?", "en", "pep_testing"],
+    ["When do I test on PrEP?", "en", "prep_testing"],
+    ["Can I test with a urine sample?", "en", null],
     ["side effects of PrEP", "en", null],
     ["PEP ni nini?", "sw", "pep"],
     ["ndani ya saa 72", "sw", "pep"],
@@ -40,7 +52,14 @@
         throw new Error(`${language}: ${query}: expected ${expected}, got ${actual}`);
       }
     }
-    return cases.length;
+    for (const entry of global.HTS_FAQ) {
+      for (const language of ["en", "sw"]) {
+        const result = global.HTS_FAQ_ROUTER.findFaq(entry.question[language], global.HTS_FAQ, language);
+        if (result?.id !== entry.id) throw new Error(`Question did not route to ${entry.id} (${language})`);
+      }
+      if (!entry.source.url.includes("#page=")) throw new Error(`Missing guideline page for ${entry.id}`);
+    }
+    return cases.length + global.HTS_FAQ.length * 2;
   }
 
   global.runHtsFaqRouterTests = run;

@@ -11,12 +11,11 @@ from model_service import ModelService
 ROOT = Path(__file__).parent
 service = ModelService(ROOT / "model_package")
 feedback = FeedbackAnalytics({
-    "testing_window",
-    "pep",
-    "prep",
-    "reactive_test",
-    "inconclusive_test",
-    "self_test",
+    "testing_window", "pep", "prep", "reactive_test", "inconclusive_test",
+    "self_test", "voluntary_private", "where_test", "testing_process",
+    "negative_test", "positive_test", "pregnancy_testing", "infant_testing",
+    "adolescent_testing", "partner_testing", "routine_retesting",
+    "prep_testing", "pep_testing",
 })
 STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),

@@ -1,3 +1,12 @@
+const HTS_GUIDELINE = "https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf";
+function guideline(page) {
+  return { en: `Kenya integrated HIV guidelines (2026), PDF p. ${page}`,
+    sw: `Mwongozo jumuishi wa VVU wa Kenya (2026), ukurasa wa PDF ${page}`,
+    url: `${HTS_GUIDELINE}#page=${page}` };
+}
+function faq(id, question, answer, keywords, related, page) {
+  return { id, question, answer, keywords, related, source: guideline(page) };
+}
 window.HTS_FAQ = [
   {
     id: "testing_window",
@@ -6,12 +15,12 @@ window.HTS_FAQ = [
       sw: "Ninapaswa kupima VVU lini?"
     },
     answer: {
-      en: "The window period is the time between a possible exposure and when a test can detect HIV. A health professional can help you choose a test and decide whether repeat testing would be useful.",
-      sw: "Kipindi cha dirisha ni muda kati ya uwezekano wa kupata VVU na wakati kipimo kinaweza kugundua VVU. Mhudumu wa afya anaweza kukusaidia kuchagua kipimo na kujua kama unahitaji kupima tena."
+      en: "If you may have been exposed recently, get tested now and tell the provider when it happened. For a recent high-risk exposure, the guideline recommends another test after four weeks and further follow-up under the national schedule. An early test can miss infection. If exposure was within 72 hours, seek urgent advice about PEP.",
+      sw: "Ikiwa huenda ulipata VVU hivi karibuni, pima sasa na umwambie mhudumu ilitokea lini. Kwa tukio la hatari kubwa la karibuni, mwongozo unapendekeza kupima tena baada ya wiki nne na kufuata ratiba ya kitaifa. Kipimo cha mapema kinaweza kukosa maambukizi. Ikiwa ni ndani ya saa 72, tafuta ushauri wa haraka kuhusu PEP."
     },
-    keywords: ["window period", "test timing", "when to test", "kipindi cha dirisha", "muda wa kupima"],
+    keywords: ["window period", "test timing", "when to test", "test after exposure", "lini kupima VVU", "kipindi cha dirisha", "muda wa kupima"],
     related: ["pep", "self_test"],
-    source: { en: "Draft answer; official 2026 guideline citation pending.", sw: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", url: "" }
+    source: guideline(38)
   },
   {
     id: "pep",
@@ -25,7 +34,7 @@ window.HTS_FAQ = [
     },
     keywords: ["post exposure prophylaxis", "after exposure", "recent exposure", "exposed within 72 hours", "dawa ya pep", "baada ya kupata VVU", "ndani ya saa 72"],
     related: ["testing_window", "prep"],
-    source: { en: "Draft answer; official 2026 guideline citation pending.", sw: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", url: "" }
+    source: guideline(48)
   },
   {
     id: "prep",
@@ -39,7 +48,7 @@ window.HTS_FAQ = [
     },
     keywords: ["pre exposure prophylaxis", "prevention medicine", "kinga ya VVU"],
     related: ["pep", "testing_window"],
-    source: { en: "Draft answer; official 2026 guideline citation pending.", sw: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", url: "" }
+    source: guideline(51)
   },
   {
     id: "reactive_test",
@@ -53,7 +62,7 @@ window.HTS_FAQ = [
     },
     keywords: ["reactive result", "positive self test", "majibu tendaji"],
     related: ["inconclusive_test", "testing_window"],
-    source: { en: "Draft answer; official 2026 guideline citation pending.", sw: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", url: "" }
+    source: guideline(36)
   },
   {
     id: "inconclusive_test",
@@ -62,12 +71,12 @@ window.HTS_FAQ = [
       sw: "Majibu yasiyo wazi ya kipimo cha VVU yanamaanisha nini?"
     },
     answer: {
-      en: "An inconclusive result does not give a clear answer. A health professional can explain the result and arrange the recommended follow-up test.",
-      sw: "Majibu yasiyo wazi hayatoi jibu la uhakika. Mhudumu wa afya anaweza kueleza majibu na kupanga kipimo cha ufuatiliaji kinachopendekezwa."
+      en: "An inconclusive result is neither a confirmed positive nor a confirmed negative result. The general-population testing algorithm calls for repeat testing after 14 days. Arrange follow-up with a provider; pregnancy and infant testing can follow different pathways.",
+      sw: "Majibu yasiyo wazi hayathibitishi kuwa na VVU wala kutokuwa navyo. Utaratibu wa upimaji kwa watu wa jumla unapendekeza kupima tena baada ya siku 14. Panga ufuatiliaji na mhudumu; upimaji wa wajawazito na watoto wachanga unaweza kuwa tofauti."
     },
     keywords: ["unclear result", "inconclusive", "indeterminate", "majibu yasiyo wazi"],
     related: ["reactive_test", "testing_window"],
-    source: { en: "Draft answer; official 2026 guideline citation pending.", sw: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", url: "" }
+    source: guideline(46)
   },
   {
     id: "self_test",
@@ -81,6 +90,44 @@ window.HTS_FAQ = [
     },
     keywords: ["home test", "self test", "self-testing", "kupima nyumbani", "kipimo binafsi"],
     related: ["reactive_test", "testing_window"],
-    source: { en: "Draft answer; official 2026 guideline citation pending.", sw: "Jibu la rasimu; rejeleo la mwongozo rasmi wa 2026 linasubiri kuhakikiwa.", url: "" }
-  }
+    source: guideline(36)
+  },
+  faq("voluntary_private", {en:"Is HIV testing voluntary and private?",sw:"Je, kupima VVU ni kwa hiari na kwa siri?"},
+    {en:"Yes. Kenya's testing guidance calls for informed consent, confidentiality, counselling, correct results, connection to care or prevention, and a supportive setting. Ask the provider how your information will be handled before testing.",sw:"Ndiyo. Mwongozo wa Kenya unahitaji ridhaa, usiri, ushauri, majibu sahihi, kuunganishwa na huduma, na mazingira ya kuunga mkono. Muulize mhudumu taarifa zako zitatunzwa vipi kabla ya kupima."},
+    ["confidential", "private test", "consent", "voluntary testing", "can i be forced to test", "hiv test privacy", "siri", "ridhaa", "hiari"], ["testing_process", "where_test"], 35),
+  faq("where_test", {en:"Where can I get an HIV test?",sw:"Ninaweza kupima VVU wapi?"},
+    {en:"HIV testing is offered at health facilities and through community services in Kenya. Approved self-test kits are another option. Use Find services to search nearby services, then confirm availability directly with the provider.",sw:"Upimaji wa VVU unapatikana katika vituo vya afya na huduma za kijamii nchini Kenya. Vifaa vya kujipima vilivyoidhinishwa ni chaguo jingine. Tumia Tafuta huduma kutafuta huduma karibu nawe, kisha hakikisha upatikanaji wake moja kwa moja."},
+    ["where to test", "where can i get tested", "testing location", "testing centre", "testing center", "facility", "clinic", "hospital", "wapi kupima", "kituo cha kupima"], ["self_test", "testing_process"], 35),
+  faq("testing_process", {en:"What happens during an HIV test?",sw:"Nini hutokea wakati wa kupima VVU?"},
+    {en:"A provider should explain the test, ask for your consent, and discuss possible results. The national testing algorithm is used for diagnosis, with same-day results when available. Afterward, the provider explains your result and links you to prevention or care services as appropriate.",sw:"Mhudumu anapaswa kueleza kipimo, kuomba ridhaa yako, na kujadili majibu yanayowezekana. Utaratibu wa kitaifa hutumika kuthibitisha hali ya VVU, na majibu hutolewa siku hiyo inapowezekana. Baadaye mhudumu hueleza majibu na kukuunganisha na huduma zinazofaa."},
+    ["testing process", "how does testing work", "before test", "after test counselling", "counselling", "ushauri kabla ya kipimo", "upimaji hufanyikaje"], ["voluntary_private", "negative_test"], 39),
+  faq("negative_test", {en:"What does a negative HIV test mean?",sw:"Majibu hasi ya kipimo cha VVU yanamaanisha nini?"},
+    {en:"A negative result means HIV was not detected by that test. If exposure was recent, a provider may recommend repeat testing because an early infection can be missed. Ask about prevention options such as condoms or PrEP if you have ongoing exposure.",sw:"Majibu hasi yanamaanisha kipimo hicho hakikugundua VVU. Ikiwa tukio la hatari lilikuwa la karibuni, mhudumu anaweza kupendekeza kupima tena kwa sababu maambukizi ya mwanzo yanaweza kukosekana. Uliza kuhusu kinga kama kondomu au PrEP ikiwa hatari inaendelea."},
+    ["negative result", "negative test", "tested negative", "non reactive", "hasi", "majibu hasi"], ["testing_window", "prep"], 39),
+  faq("positive_test", {en:"What happens after an HIV-positive diagnosis?",sw:"Nini hutokea baada ya kuthibitishwa kuwa na VVU?"},
+    {en:"A provider confirms the diagnosis using the national testing algorithm and connects you to HIV care and treatment. The guideline recommends early treatment and support with next steps. Discuss your result privately with a trained provider.",sw:"Mhudumu huthibitisha hali ya VVU kwa utaratibu wa kitaifa na kukuunganisha na matibabu na huduma. Mwongozo unapendekeza kuanza matibabu mapema na kupata msaada wa hatua zinazofuata. Jadili majibu yako kwa faragha na mhudumu aliyefunzwa."},
+    ["positive diagnosis", "confirmed positive", "hiv positive", "diagnosed hiv", "chanya", "nina vvu"], ["reactive_test", "voluntary_private"], 46),
+  faq("pregnancy_testing", {en:"When is HIV testing offered during pregnancy and breastfeeding?",sw:"Upimaji wa VVU hutolewa lini wakati wa ujauzito na kunyonyesha?"},
+    {en:"The guideline offers testing at the first antenatal visit, repeat testing in the third trimester for those who tested negative, and testing again during labour or delivery. During breastfeeding, testing is offered at six weeks, six months, and every six months until breastfeeding ends. Your provider can explain the schedule for you.",sw:"Mwongozo unapendekeza kupima katika kliniki ya kwanza ya ujauzito, kupima tena katika miezi mitatu ya mwisho kwa waliopata majibu hasi, na kupima tena wakati wa kujifungua. Wakati wa kunyonyesha, upimaji hutolewa wiki sita, miezi sita, na kila miezi sita hadi kunyonyesha kuisha. Mhudumu anaweza kueleza ratiba yako."},
+    ["pregnant testing", "pregnancy test", "antenatal", "breastfeeding test", "retest in pregnancy", "i'm pregnant when do i test", "mjamzito", "ujauzito", "kunyonyesha"], ["infant_testing", "testing_window"], 37),
+  faq("infant_testing", {en:"How is a baby exposed to HIV tested?",sw:"Mtoto aliye katika hatari ya VVU hupimwaje?"},
+    {en:"Babies exposed to HIV need a different testing pathway from adults. The guideline uses HIV DNA PCR testing at birth or first contact within two weeks, followed by scheduled tests and infant prevention medicine as directed by a clinician. Ask a maternal or child health provider promptly for the baby's plan.",sw:"Watoto wachanga walio katika hatari ya VVU hupimwa tofauti na watu wazima. Mwongozo unatumia kipimo cha HIV DNA PCR wakati wa kuzaliwa au ndani ya wiki mbili, kisha vipimo vya ufuatiliaji na dawa za kinga kama mhudumu atakavyoelekeza. Muulize mhudumu wa afya ya mama na mtoto kuhusu mpango wa mtoto."},
+    ["baby hiv test", "how do they test a baby", "infant testing", "newborn test", "child under 18 months", "mtoto mchanga", "kipimo cha mtoto"], ["pregnancy_testing", "where_test"], 36),
+  faq("adolescent_testing", {en:"Can a teenager get an HIV test?",sw:"Je, kijana anaweza kupima VVU?"},
+    {en:"Yes. Testing is offered to adolescents when indicated. The guideline says those under 15 need written parent or guardian consent and must also agree themselves; emancipated minors may consent independently. A trained provider can explain consent and privacy for your circumstances.",sw:"Ndiyo. Vijana wanaweza kupewa huduma za upimaji inapofaa. Mwongozo unasema walio chini ya miaka 15 wanahitaji ridhaa ya maandishi ya mzazi au mlezi na pia wakubali wenyewe; vijana walio huru kisheria wanaweza kujipa ridhaa. Mhudumu aliyefunzwa anaweza kueleza ridhaa na usiri kulingana na hali yako."},
+    ["teenager test", "can a 14 year old get tested", "adolescent testing", "minor consent", "under 15 test", "child consent", "kijana kupima", "ridhaa ya kijana"], ["voluntary_private", "where_test"], 37),
+  faq("partner_testing", {en:"Should my partner or family be offered HIV testing?",sw:"Je, mwenzi au familia yangu wanapaswa kupewa upimaji wa VVU?"},
+    {en:"The guideline recommends offering testing to sexual partners, biological children, and needle-sharing contacts of people diagnosed with HIV. The service should be safe, ethical, voluntary, and confidential. A provider can help plan disclosure and testing safely.",sw:"Mwongozo unapendekeza kuwapa nafasi ya kupima wenzi wa ngono, watoto wa kuzaliwa, na watu walioshirikiana sindano na mtu aliyethibitishwa kuwa na VVU. Huduma inapaswa kuwa salama, ya hiari, na ya siri. Mhudumu anaweza kusaidia kupanga namna salama ya kutoa taarifa na kupima."},
+    ["partner testing", "can my partner be tested", "test my partner", "family testing", "contact testing", "mwenzi wangu", "kupima mwenzi", "kupima familia"], ["voluntary_private", "where_test"], 36),
+  faq("routine_retesting", {en:"How often should I retest for HIV?",sw:"Nipime VVU mara ngapi?"},
+    {en:"Retesting depends on exposure and circumstances. The guideline recommends screening at each visit for the general population, with testing every two years when there is no new exposure. Recent exposure, PrEP, PEP, and some other groups need different schedules. Ask a provider which schedule applies to you.",sw:"Kupima tena kunategemea tukio la hatari na hali yako. Mwongozo unapendekeza kuchunguzwa katika kila ziara kwa watu wa jumla na kupima kila miaka miwili ikiwa hakuna hatari mpya. Waliopata tukio la karibuni, wanaotumia PrEP au PEP, na makundi mengine wana ratiba tofauti. Muulize mhudumu ratiba inayokufaa."},
+    ["how often test", "retest interval", "routine testing", "regular hiv test", "mara ngapi kupima", "kupima tena"], ["testing_window", "prep_testing"], 38),
+  faq("prep_testing", {en:"Do I need HIV tests while taking PrEP?",sw:"Je, nahitaji vipimo vya VVU nikitumia PrEP?"},
+    {en:"Yes. HIV testing is needed before and during PrEP. The guideline schedules oral PrEP and the dapivirine ring at initiation, one month, then every three months; injectable cabotegravir every two months; and lenacapavir at initiation and every six months. Your PrEP provider will confirm the right schedule.",sw:"Ndiyo. Upimaji wa VVU unahitajika kabla na wakati wa kutumia PrEP. Mwongozo unapendekeza PrEP ya kumeza na pete ya dapivirine kuanza, mwezi mmoja, kisha kila miezi mitatu; sindano ya cabotegravir kila miezi miwili; na lenacapavir kuanza na kila miezi sita. Mhudumu wako wa PrEP atathibitisha ratiba inayokufaa."},
+    ["test while on prep", "when do i test on prep", "prep test schedule", "testing on prep", "hiv test on prep", "vipimo wakati wa prep"], ["prep", "routine_retesting"], 38),
+  faq("pep_testing", {en:"When should I test while taking PEP?",sw:"Nipime VVU lini nikitumia PEP?"},
+    {en:"The guideline recommends an HIV test when starting PEP, then repeat tests at 28 days and 12 weeks. A provider can arrange this follow-up and advise on other care after exposure.",sw:"Mwongozo unapendekeza kipimo cha VVU unapoanza PEP, kisha kupima tena baada ya siku 28 na wiki 12. Mhudumu anaweza kupanga ufuatiliaji huu na kutoa ushauri kuhusu huduma nyingine baada ya tukio la hatari."},
+    ["test while on pep", "when do i test on pep", "pep test schedule", "testing on pep", "hiv test on pep", "vipimo wakati wa pep"], ["pep", "testing_window"], 38)
 ];
+
+if (typeof module !== "undefined") module.exports = window.HTS_FAQ;

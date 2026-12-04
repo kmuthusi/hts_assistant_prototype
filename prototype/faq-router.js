@@ -2,7 +2,7 @@
 (function (global) {
   const common = new Set([
     "a", "about", "am", "an", "and", "are", "at", "can", "could", "do", "does",
-    "for", "had", "have", "how", "i", "in", "is", "it", "my", "need", "of", "on",
+    "for", "had", "have", "how", "i", "if", "in", "is", "it", "my", "need", "of", "on",
     "should", "the", "to", "what", "when", "where", "who", "why", "with",
     "was", "within", "would", "you", "your", "hiv", "vvu", "test", "testing", "kipimo",
     "kupima", "upimaji", "je", "ni", "nini", "na", "ya", "wa", "kwa",
