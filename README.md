@@ -11,9 +11,9 @@ python -m venv .venv
 .venv\Scripts\python.exe server.py
 ```
 
-Open <http://localhost:8000>. FAQ and support information remain available when the optional prediction service is unavailable. The serialized model artifacts are supplied separately and are not in this public repository.
+Open <http://localhost:8000>. FAQ and support information remain available when the optional prediction service is unavailable. The three saved files required for scoring are included under `prototype/model_package/model/`; the source job package and other training artifacts are excluded.
 
-Set `PORT` if 8000 is unavailable. To enable the optional score, install the authorized saved model package under `prototype/model_package/`. `GET /api/health` reports whether the model is ready. The model category and score are exploratory comparisons of recorded test-result patterns. They are not an HIV test result, a diagnosis, or a validated estimate of someone's current status or future chance of acquiring HIV. The service checks the model's positive-class and feature-order contracts before scoring and declines to score an unanswered Sex field that the saved model cannot represent faithfully.
+Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model is ready. The model category and score are exploratory comparisons of recorded test-result patterns. They are not an HIV test result, a diagnosis, or a validated estimate of someone's current status or future chance of acquiring HIV. The service checks the model's positive-class and feature-order contracts before scoring and declines to score an unanswered Sex field that the saved model cannot represent faithfully.
 
 ## Curated HIV testing answers
 
