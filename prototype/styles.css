@@ -95,7 +95,7 @@ footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; 
   .hero { min-height: 0; }
   .topbar { margin-bottom: 32px; }
   .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .view { scroll-margin-top: 132px; }
+  .view { scroll-margin-top: 192px; }
   .tab { min-height: 56px; padding: 10px 11px; gap: 8px; font-size: .87rem; }
   .tab-kicker { width: 25px; height: 25px; font-size: .7rem; }
   .grid { grid-template-columns: 1fr; gap: 18px; }
