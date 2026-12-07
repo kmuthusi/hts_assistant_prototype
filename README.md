@@ -26,3 +26,7 @@ FAQ searches stay in the browser. Optional feedback sends a FAQ ID and helpful/n
 ## Checks
 
 From `prototype/`, run `python -m unittest discover -s tests -v` for model-service checks. When Node.js is available, run `node tests/faq-router.test.js` for FAQ routing checks.
+
+## Commit and push
+
+From a Git checkout, run `bash scripts/git-clean-commit-push.sh "Your commit message"` in Git Bash or another Bash shell. The script removes Python cache files, stages all non-ignored changes, commits them, rebases on the current remote branch, and pushes. Review `git status` first because it stages every non-ignored change in the checkout.
