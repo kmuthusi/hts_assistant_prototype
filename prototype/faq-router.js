@@ -1,8 +1,8 @@
 /* Route questions only to an FAQ whose topic is represented in the query. */
 (function (global) {
   const common = new Set([
-    "a", "about", "am", "an", "and", "are", "at", "can", "could", "do", "does",
-    "for", "had", "have", "how", "i", "if", "in", "is", "it", "my", "need", "of", "on",
+    "a", "about", "am", "an", "and", "are", "at", "be", "can", "could", "do", "does",
+    "for", "get", "had", "have", "how", "i", "if", "in", "is", "it", "my", "need", "of", "on",
     "should", "the", "to", "what", "when", "where", "who", "why", "with",
     "was", "within", "would", "you", "your", "hiv", "vvu", "test", "testing", "kipimo",
     "kupima", "upimaji", "je", "ni", "nini", "na", "ya", "wa", "kwa",
@@ -12,6 +12,8 @@
   function normalize(value) {
     return String(value).toLowerCase().normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\bwhat's\b/g, "what is")
+      .replace(/\bi'm\b/g, "i am")
       .replace(/[^\p{L}\p{N}\s]/gu, " ")
       .replace(/\s+/g, " ").trim();
   }
@@ -70,8 +72,9 @@
         }
         // A phrase with an unmentioned qualifier is a weaker match. For example,
         // "positive self-test" should not win for a question about self-testing.
-        return score - 2 * (phraseWords.length - matched.size);
-      }).filter(score => score !== null);
+        const coverage = matched.size / phraseWords.length;
+        return coverage >= 2 / 3 ? score - 2 * (phraseWords.length - matched.size) : null;
+      }).filter(score => score !== null && score >= 4);
       return scores.length ? { entry, score: Math.max(...scores) } : null;
     }).filter(Boolean).sort((left, right) => right.score - left.score);
 

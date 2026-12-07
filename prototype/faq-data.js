@@ -8,6 +8,10 @@ function faq(id, question, answer, keywords, related, page) {
   return { id, question, answer, keywords, related, source: guideline(page) };
 }
 window.HTS_FAQ = [
+  faq("hiv_testing_basics", {en:"What is HIV testing?",sw:"Upimaji wa VVU ni nini?"},
+    {en:"HIV testing uses tests to find out whether you have HIV. In Kenya it is voluntary: a provider asks for your consent, explains your result, and connects you to prevention or care. You can get tested at a health facility or through community services.",sw:"Upimaji wa VVU hutumia vipimo kujua kama una VVU. Nchini Kenya upimaji ni wa hiari: mhudumu huomba ridhaa yako, hueleza majibu, na kukuunganisha na huduma za kinga au matibabu. Unaweza kupima katika kituo cha afya au kupitia huduma za jamii."},
+    ["HIV testing", "HIV test", "what is an HIV test", "what's an HIV test", "why should I test for HIV", "why get an HIV test", "upimaji wa VVU", "kipimo cha VVU ni nini", "kwa nini nipime VVU"],
+    ["testing_process", "where_test", "self_test"], 35),
   {
     id: "testing_window",
     question: {
@@ -18,7 +22,7 @@ window.HTS_FAQ = [
       en: "If you may have been exposed recently, get tested now and tell the provider when it happened. For a recent high-risk exposure, the guideline recommends another test after four weeks and further follow-up under the national schedule. An early test can miss infection. If exposure was within 72 hours, seek urgent advice about PEP.",
       sw: "Ikiwa huenda ulipata VVU hivi karibuni, pima sasa na umwambie mhudumu ilitokea lini. Kwa tukio la hatari kubwa la karibuni, mwongozo unapendekeza kupima tena baada ya wiki nne na kufuata ratiba ya kitaifa. Kipimo cha mapema kinaweza kukosa maambukizi. Ikiwa ni ndani ya saa 72, tafuta ushauri wa haraka kuhusu PEP."
     },
-    keywords: ["window period", "test timing", "when to test", "test after exposure", "retest after exposure", "lini kupima VVU", "kipindi cha dirisha", "muda wa kupima"],
+    keywords: ["window period", "test timing", "when to test", "test after exposure", "retest after exposure", "how soon can i test after exposure", "lini kupima VVU", "kipindi cha dirisha", "muda wa kupima"],
     related: ["pep", "self_test"],
     source: guideline(38)
   },
@@ -60,7 +64,7 @@ window.HTS_FAQ = [
       en: "A reactive self-test is not a diagnosis. Follow-up testing with a trained provider can confirm your status and help you decide on next steps.",
       sw: "Kipimo binafsi kinachoonyesha majibu tendaji si utambuzi wa mwisho. Kipimo cha ufuatiliaji kwa mhudumu aliyefunzwa kinaweza kuthibitisha hali yako na kukusaidia kupanga hatua zinazofuata."
     },
-    keywords: ["reactive result", "positive self test", "reactive self test", "majibu tendaji"],
+    keywords: ["reactive result", "positive self test", "reactive self test", "reactive self test mean hiv", "majibu tendaji"],
     related: ["inconclusive_test", "testing_window"],
     source: guideline(36)
   },
@@ -85,8 +89,8 @@ window.HTS_FAQ = [
       sw: "Je, ninaweza kupima VVU nyumbani?"
     },
     answer: {
-      en: "HIV self-testing may be available. Follow the kit instructions, and speak with a trained provider about any reactive or unclear result.",
-      sw: "Kipimo binafsi cha VVU kinaweza kupatikana. Fuata maelekezo ya kifaa, na zungumza na mhudumu aliyefunzwa kuhusu majibu tendaji au yasiyo wazi."
+      en: "Yes. Kenya's guidance includes approved oral or blood-based HIV self-test kits. Follow the kit instructions. A reactive self-test needs confirmation by a trained provider using the national testing algorithm. Ask a testing provider how to get an approved kit or help with the result.",
+      sw: "Ndiyo. Mwongozo wa Kenya unajumuisha vifaa vilivyoidhinishwa vya kujipima VVU kwa mate au damu. Fuata maelekezo ya kifaa. Majibu tendaji ya kujipima yanahitaji kuthibitishwa na mhudumu aliyefunzwa kwa utaratibu wa kitaifa. Muulize mhudumu wa upimaji jinsi ya kupata kifaa kilichoidhinishwa au msaada kuhusu majibu."
     },
     keywords: ["home test", "self test", "self-testing", "self testing available", "kupima nyumbani", "kipimo binafsi", "kujipima VVU"],
     related: ["reactive_test", "testing_window"],
@@ -97,13 +101,16 @@ window.HTS_FAQ = [
     ["confidential", "private test", "consent", "voluntary testing", "can i be forced to test", "hiv test privacy", "siri", "ridhaa", "hiari"], ["testing_process", "where_test"], 35),
   faq("where_test", {en:"Where can I get an HIV test?",sw:"Ninaweza kupima VVU wapi?"},
     {en:"HIV testing is offered at health facilities and through community services in Kenya. Approved self-test kits are another option. Use Find services to search nearby services, then confirm availability directly with the provider.",sw:"Upimaji wa VVU unapatikana katika vituo vya afya na huduma za kijamii nchini Kenya. Vifaa vya kujipima vilivyoidhinishwa ni chaguo jingine. Tumia Tafuta huduma kutafuta huduma karibu nawe, kisha hakikisha upatikanaji wake moja kwa moja."},
-    ["where to test", "where can i get tested", "testing location", "testing centre", "testing center", "facility", "clinic", "hospital", "wapi kupima", "kituo cha kupima"], ["self_test", "testing_process"], 35),
+    ["where to test", "where can i get tested", "where is HIV testing available", "is HIV testing available", "can i get tested at a clinic", "testing location", "testing centre", "testing center", "facility", "clinic", "hospital", "wapi kupima", "kituo cha kupima"], ["self_test", "testing_process"], 35),
   faq("testing_process", {en:"What happens during an HIV test?",sw:"Nini hutokea wakati wa kupima VVU?"},
     {en:"A provider should explain the test, ask for your consent, and discuss possible results. The national testing algorithm is used for diagnosis, with same-day results when available. Afterward, the provider explains your result and links you to prevention or care services as appropriate.",sw:"Mhudumu anapaswa kueleza kipimo, kuomba ridhaa yako, na kujadili majibu yanayowezekana. Utaratibu wa kitaifa hutumika kuthibitisha hali ya VVU, na majibu hutolewa siku hiyo inapowezekana. Baadaye mhudumu hueleza majibu na kukuunganisha na huduma zinazofaa."},
-    ["testing process", "how does testing work", "before test", "after test counselling", "counselling", "ushauri kabla ya kipimo", "upimaji hufanyikaje"], ["voluntary_private", "negative_test"], 39),
+    ["testing process", "how does testing work", "what happens when i test for hiv", "before test", "after test counselling", "counselling", "ushauri kabla ya kipimo", "upimaji hufanyikaje"], ["voluntary_private", "negative_test"], 39),
   faq("negative_test", {en:"What does a negative HIV test mean?",sw:"Majibu hasi ya kipimo cha VVU yanamaanisha nini?"},
     {en:"A negative result means HIV was not detected by that test. If exposure was recent, a provider may recommend repeat testing because an early infection can be missed. Ask about prevention options such as condoms or PrEP if you have ongoing exposure.",sw:"Majibu hasi yanamaanisha kipimo hicho hakikugundua VVU. Ikiwa tukio la hatari lilikuwa la karibuni, mhudumu anaweza kupendekeza kupima tena kwa sababu maambukizi ya mwanzo yanaweza kukosekana. Uliza kuhusu kinga kama kondomu au PrEP ikiwa hatari inaendelea."},
     ["negative result", "negative test", "tested negative", "non reactive", "hasi", "majibu hasi"], ["testing_window", "prep"], 39),
+  faq("positive_result_meaning", {en:"What does a positive HIV test result mean?",sw:"Majibu chanya ya kipimo cha VVU yanamaanisha nini?"},
+    {en:"A provider reports an HIV-positive diagnosis after Kenya's national testing sequence confirms the result. One reactive screening test alone is not enough. Ask the provider to explain which tests were done and how to access care. If this was a self-test, see the related answer about a reactive self-test.",sw:"Mhudumu hutoa utambuzi wa kuwa na VVU baada ya utaratibu wa kitaifa wa upimaji kuthibitisha majibu. Kipimo kimoja chenye majibu tendaji hakitoshi. Muulize mhudumu ni vipimo gani vilifanywa na jinsi ya kupata huduma. Ikiwa ulijipima, soma jibu linalohusiana kuhusu majibu tendaji ya kujipima."},
+    ["positive hiv test result", "positive hiv test mean", "tested positive for hiv", "majibu chanya ya kipimo cha vvu"], ["reactive_test", "positive_test"], 41),
   faq("positive_test", {en:"What happens after an HIV-positive diagnosis?",sw:"Nini hutokea baada ya kuthibitishwa kuwa na VVU?"},
     {en:"A provider confirms the diagnosis using the national testing algorithm and connects you to HIV care and treatment. The guideline recommends early treatment and support with next steps. Discuss your result privately with a trained provider.",sw:"Mhudumu huthibitisha hali ya VVU kwa utaratibu wa kitaifa na kukuunganisha na matibabu na huduma. Mwongozo unapendekeza kuanza matibabu mapema na kupata msaada wa hatua zinazofuata. Jadili majibu yako kwa faragha na mhudumu aliyefunzwa."},
     ["positive diagnosis", "confirmed positive", "hiv positive", "diagnosed hiv", "chanya", "nina vvu"], ["reactive_test", "voluntary_private"], 46),
@@ -118,7 +125,7 @@ window.HTS_FAQ = [
     ["teenager test", "can a 14 year old get tested", "adolescent testing", "minor consent", "under 15 test", "child consent", "kijana kupima", "ridhaa ya kijana"], ["voluntary_private", "where_test"], 37),
   faq("partner_testing", {en:"Should my partner or family be offered HIV testing?",sw:"Je, mwenzi au familia yangu wanapaswa kupewa upimaji wa VVU?"},
     {en:"The guideline recommends offering testing to sexual partners, biological children, and needle-sharing contacts of people diagnosed with HIV. The service should be safe, ethical, voluntary, and confidential. A provider can help plan disclosure and testing safely.",sw:"Mwongozo unapendekeza kuwapa nafasi ya kupima wenzi wa ngono, watoto wa kuzaliwa, na watu walioshirikiana sindano na mtu aliyethibitishwa kuwa na VVU. Huduma inapaswa kuwa salama, ya hiari, na ya siri. Mhudumu anaweza kusaidia kupanga namna salama ya kutoa taarifa na kupima."},
-    ["partner testing", "can my partner be tested", "test my partner", "family testing", "contact testing", "mwenzi wangu", "kupima mwenzi", "kupima familia"], ["voluntary_private", "where_test"], 36),
+    ["partner testing", "can my partner be tested", "can my partner get tested", "test my partner", "family testing", "contact testing", "mwenzi wangu", "kupima mwenzi", "kupima familia"], ["voluntary_private", "where_test"], 36),
   faq("routine_retesting", {en:"How often should I retest for HIV?",sw:"Nipime VVU mara ngapi?"},
     {en:"Retesting depends on exposure and circumstances. The guideline recommends screening at each visit for the general population, with testing every two years when there is no new exposure. Recent exposure, PrEP, PEP, and some other groups need different schedules. Ask a provider which schedule applies to you.",sw:"Kupima tena kunategemea tukio la hatari na hali yako. Mwongozo unapendekeza kuchunguzwa katika kila ziara kwa watu wa jumla na kupima kila miaka miwili ikiwa hakuna hatari mpya. Waliopata tukio la karibuni, wanaotumia PrEP au PEP, na makundi mengine wana ratiba tofauti. Muulize mhudumu ratiba inayokufaa."},
     ["how often test", "retest interval", "routine testing", "regular hiv test", "mara ngapi kupima", "kupima tena"], ["testing_window", "prep_testing"], 38),
