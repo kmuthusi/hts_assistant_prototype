@@ -35,7 +35,7 @@ h3 { color: #173d4d; }
 .language-picker { padding: 4px; background: #ffffff20; border: 1px solid #ffffff38; border-radius: 999px; }
 .language-picker button { color: #fff; background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; font-size: .9rem; font-weight: 650; }
 .language-picker button.active { color: #14394a; background: #fff; }
-.tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 10px 0; background: #f3f7f7eb; backdrop-filter: blur(14px); }
+.tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 10px 0; background: #f3f7f7eb; backdrop-filter: blur(14px); }
 .tab { min-height: 64px; display: flex; align-items: center; gap: 12px; text-align: left; color: #29485a; background: #fff; border: 1px solid #d9e4e6; border-radius: 16px; padding: 12px 16px; font-weight: 700; box-shadow: 0 5px 18px #16394a08; }
 .tab:hover, .related button:hover { border-color: #087b89; }
 .tab.active { color: #fff; background: #0a6f7d; border-color: #0a6f7d; }
@@ -93,9 +93,6 @@ input::placeholder { color: #6b818c; }
 .about-grid h3 { margin: 0 0 8px; font-size: 1.04rem; }
 .about-grid p { margin: 0; }
 .about-sources { margin-top: 22px; }
-.footer-links { margin: 8px 0; }
-.footer-link { border: 0; padding: 4px 0; background: transparent; color: #006b7d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.footer-link:hover { color: #075765; }
 footer { padding: 8px 2px 20px; }
 footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; }
 @media (max-width: 740px) {
@@ -104,8 +101,9 @@ footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; 
   .hero { min-height: 0; }
   .topbar { margin-bottom: 32px; }
   .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .view, .about-card { scroll-margin-top: 192px; }
+  .view, .about-card { scroll-margin-top: 260px; }
   .tab { min-height: 56px; padding: 10px 11px; gap: 8px; font-size: .87rem; }
+  .tab:last-child { grid-column: 1 / -1; }
   .tab-kicker { width: 25px; height: 25px; font-size: .7rem; }
   .grid { grid-template-columns: 1fr; gap: 18px; }
   .about-grid { grid-template-columns: 1fr; }
