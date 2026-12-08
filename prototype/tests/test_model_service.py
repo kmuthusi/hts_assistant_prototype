@@ -87,6 +87,7 @@ class PredictionResponseTests(unittest.TestCase):
         self.assertEqual(result["risk_band"], "High")
         self.assertAlmostEqual(result["model_score"], 2.92)
         self.assertEqual(result["model_score_scale"], 100)
+        self.assertEqual(result["score_group_cutoffs"], [1.75, 2.92, 4.7])
         self.assertEqual(result["answered_feature_count"], 2)
         self.assertEqual(result["feature_count"], 10)
         self.assertEqual(result["safety_action_codes"], ["recent_possible_exposure"])

@@ -81,6 +81,20 @@ input::placeholder { color: #6b818c; }
 .result h2 { margin-top: 0; }
 .score-number { font-size: clamp(2.5rem, 7vw, 4rem); color: #0b5e69; font-weight: 800; line-height: 1.05; margin: .35em 0; letter-spacing: -.04em; }
 .score-number small { color: #3b6570; font-size: 1rem; font-weight: 550; letter-spacing: 0; }
+.score-guide { margin: 24px 0; padding: 20px 0 0; border-top: 1px solid #cddfdf; }
+.score-guide h3 { margin: 0 0 6px; }
+.score-guide > p { margin: 0 0 14px; }
+.score-guide-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 0 0 12px; list-style: none; }
+.score-band { min-width: 0; min-height: 110px; padding: 14px; border: 1px solid; border-radius: 13px; color: #173449; }
+.score-band strong, .score-band span { display: block; }
+.score-band strong { margin-bottom: 6px; }
+.score-band span { font-size: .9rem; line-height: 1.4; }
+.score-band-low { background: #e8f0f7; border-color: #a7c5dc; }
+.score-band-medium { background: #e3f2f1; border-color: #91c5c0; }
+.score-band-high { background: #fff2d9; border-color: #d7b979; }
+.score-band-highest { background: #f6e8f0; border-color: #c8a2b6; }
+.score-band.selected { outline: 3px solid #173449; outline-offset: 2px; }
+.score-band-current { display: inline-block; margin-top: 8px; font-size: .79rem; }
 .result details { margin-top: 22px; padding-top: 14px; border-top: 1px solid #d0e2e2; color: #476773; }
 .result summary { cursor: pointer; }
 .result ul { padding-left: 22px; }
@@ -106,6 +120,7 @@ footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; 
   .tab:last-child { grid-column: 1 / -1; }
   .tab-kicker { width: 25px; height: 25px; font-size: .7rem; }
   .grid { grid-template-columns: 1fr; gap: 18px; }
+  .score-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid { grid-template-columns: 1fr; }
   .question-group { padding: 20px 16px; }
 }

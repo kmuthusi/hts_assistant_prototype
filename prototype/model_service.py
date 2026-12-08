@@ -171,6 +171,11 @@ class ModelService:
             "risk_band": band,
             "model_score": probability * 100,
             "model_score_scale": 100,
+            "score_group_cutoffs": [
+                round(self.band_thresholds["medium"] * 100, 2),
+                round(self.band_thresholds["high"] * 100, 2),
+                round(self.band_thresholds["highest"] * 100, 2),
+            ],
             "answered_feature_count": answered_count,
             "feature_count": len(self.features),
             "risk_band_status": "exploratory_not_clinically_validated",
