@@ -107,8 +107,35 @@
     </div>
   </section>
 
+  <section id="aboutApp" class="view card about-card" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" data-i18n="aboutTitle">About this app</h2>
+    <p class="section-intro" data-i18n="aboutIntro">HTS Navigator is a pilot information tool for people in Kenya. It offers short answers about HIV, testing, prevention, treatment, and support.</p>
+    <div class="about-grid">
+      <div>
+        <h3 data-i18n="aboutAnswersTitle">How the answers work</h3>
+        <p data-i18n="aboutAnswers">The app matches your question to a fixed, curated answer. It does not write a new medical answer or assess your personal situation. Each answer links to its source.</p>
+      </div>
+      <div>
+        <h3 data-i18n="aboutScoreTitle">About the optional score</h3>
+        <p data-i18n="aboutScore">The experimental score compares answers with patterns in past HIV test records. It is not an HIV test, a diagnosis, or your chance of having or getting HIV. The score groups have not been clinically validated.</p>
+      </div>
+      <div>
+        <h3 data-i18n="aboutServicesTitle">Finding services</h3>
+        <p data-i18n="aboutServices">The service search opens Google Maps suggestions. This app does not yet have a verified directory, so confirm services directly with a provider.</p>
+      </div>
+      <div>
+        <h3 data-i18n="aboutCareTitle">When to seek care</h3>
+        <p data-i18n="aboutCare">An HIV test is the way to learn your status. If a possible exposure was within 72 hours, ask a health professional about PEP as soon as possible. A reactive result needs follow-up testing.</p>
+      </div>
+    </div>
+    <p class="about-sources"><span data-i18n="aboutSources">Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:</span> <a href="https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf" target="_blank" rel="noopener" data-i18n="aboutKenyaSource">Kenya guidelines</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoSource">WHO HIV fact sheet</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoQuestions">WHO questions and answers</a>.</p>
+    <p class="muted" data-i18n="aboutPilot">This is a prototype for pilot feedback. Clinical content, Kiswahili wording, the model, and service information still need review before public use.</p>
+    <p><a href="https://github.com/kmuthusi/hts_assistant_prototype" target="_blank" rel="noopener" data-i18n="aboutCode">View project code and updates from kmuthusi on GitHub</a></p>
+  </section>
+
   <footer>
     <p class="notice" data-i18n="reviewNotice">This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.</p>
+    <p class="footer-links"><button type="button" class="footer-link" data-view="aboutApp" data-i18n="aboutLink">About this app</button></p>
     <p id="pwaStatus" class="muted pwa-status" aria-live="polite"></p>
   </footer>
 </main>
@@ -169,6 +196,15 @@ const translations = {
     privacyRisk: "If you request a score in Explore HIV risk factors, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.",
     privacyFaq: "Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.",
     privacyExternal: "If you open Google Maps, your location search goes to Google and is handled under its privacy policy. The service hosting this site may also keep standard access logs.",
+    aboutLink: "About this app", backToQuestions: "Back to questions", aboutTitle: "About this app",
+    aboutIntro: "HTS Navigator is a pilot information tool for people in Kenya. It offers short answers about HIV, testing, prevention, treatment, and support.",
+    aboutAnswersTitle: "How the answers work", aboutAnswers: "The app matches your question to a fixed, curated answer. It does not write a new medical answer or assess your personal situation. Each answer links to its source.",
+    aboutScoreTitle: "About the optional score", aboutScore: "The experimental score compares answers with patterns in past HIV test records. It is not an HIV test, a diagnosis, or your chance of having or getting HIV. The score groups have not been clinically validated.",
+    aboutServicesTitle: "Finding services", aboutServices: "The service search opens Google Maps suggestions. This app does not yet have a verified directory, so confirm services directly with a provider.",
+    aboutCareTitle: "When to seek care", aboutCare: "An HIV test is the way to learn your status. If a possible exposure was within 72 hours, ask a health professional about PEP as soon as possible. A reactive result needs follow-up testing.",
+    aboutSources: "Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:", aboutKenyaSource: "Kenya guidelines", aboutWhoSource: "WHO HIV fact sheet", aboutWhoQuestions: "WHO questions and answers",
+    aboutPilot: "This is a prototype for pilot feedback. Clinical content, Kiswahili wording, the model, and service information still need review before public use.",
+    aboutCode: "View project code and updates from kmuthusi on GitHub",
     reviewNotice: "This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.",
     pwaError: "Offline install features could not be enabled in this browser."
   },
@@ -226,6 +262,15 @@ const translations = {
     privacyRisk: "Ukiomba alama katika sehemu ya kuchunguza hatari ya VVU, majibu yako hutumwa kwa seva ya tovuti hii ili kukokotoa alama. Programu hii haihifadhi majibu hayo. Ukisoma tu taarifa za usaidizi, chaguo zako hubaki kwenye kivinjari chako.",
     privacyFaq: "Maswali unayoandika hubaki kwenye kivinjari chako. Ukichagua Limesaidia au Halijasaidia, tunatuma tu jibu ulilotathmini na chaguo lako. Jumla za maoni huhifadhiwa kwa muda kwenye seva na kufutwa inapoanzishwa upya.",
     privacyExternal: "Ukifungua Google Maps, utafutaji wako wa eneo hutumwa kwa Google na kushughulikiwa kwa mujibu wa sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza pia kuweka kumbukumbu za kawaida za matumizi.",
+    aboutLink: "Kuhusu programu hii", backToQuestions: "Rudi kwenye maswali", aboutTitle: "Kuhusu programu hii",
+    aboutIntro: "HTS Navigator ni programu ya majaribio ya kutoa taarifa kwa watu nchini Kenya. Inatoa majibu mafupi kuhusu VVU, upimaji, kinga, matibabu na usaidizi.",
+    aboutAnswersTitle: "Jinsi majibu yanavyopatikana", aboutAnswers: "Programu inalinganisha swali lako na jibu lililoandaliwa. Haiandiki jibu jipya la kitabibu wala kutathmini hali yako binafsi. Kila jibu lina kiungo cha chanzo chake.",
+    aboutScoreTitle: "Kuhusu alama ya hiari", aboutScore: "Alama ya majaribio inalinganisha majibu na mifumo ya matokeo ya vipimo vya VVU vya zamani. Si kipimo cha VVU, utambuzi, wala uwezekano wako wa kuwa na VVU au kuvipata. Makundi ya alama hayajathibitishwa kliniki.",
+    aboutServicesTitle: "Kutafuta huduma", aboutServices: "Utafutaji wa huduma hufungua mapendekezo ya Google Maps. Programu hii bado haina orodha ya vituo iliyothibitishwa, hivyo hakikisha huduma moja kwa moja na mhudumu.",
+    aboutCareTitle: "Wakati wa kutafuta huduma", aboutCare: "Kipimo cha VVU ndicho njia ya kujua hali yako. Ikiwa tukio linaloweza kuleta maambukizi lilikuwa ndani ya saa 72, muulize mhudumu wa afya kuhusu PEP haraka iwezekanavyo. Majibu tendaji yanahitaji kipimo cha ufuatiliaji.",
+    aboutSources: "Majibu yanatokana na mwongozo wa VVU wa Kenya wa 2026 na taarifa za WHO kuhusu VVU:", aboutKenyaSource: "Mwongozo wa Kenya", aboutWhoSource: "Taarifa ya WHO kuhusu VVU", aboutWhoQuestions: "Maswali na majibu ya WHO",
+    aboutPilot: "Huu ni mfano wa majaribio kwa ajili ya maoni. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
+    aboutCode: "Tazama msimbo na taarifa za mradi za kmuthusi kwenye GitHub",
     reviewNotice: "Huu ni mfano wa majaribio. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
     pwaError: "Vipengele vya kutumia programu bila mtandao havikuweza kuwashwa kwenye kivinjari hiki."
   }
@@ -300,6 +345,10 @@ document.querySelectorAll("[data-view]").forEach(button => {
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-pressed", String(active));
     });
+    const footerLink = document.querySelector(".footer-link");
+    footerLink.dataset.view = selectedView.id === "aboutApp" ? "faqView" : "aboutApp";
+    footerLink.dataset.i18n = selectedView.id === "aboutApp" ? "backToQuestions" : "aboutLink";
+    footerLink.textContent = text(footerLink.dataset.i18n);
     selectedView.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });

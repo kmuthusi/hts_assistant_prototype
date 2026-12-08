@@ -41,7 +41,8 @@ h3 { color: #173d4d; }
 .tab.active { color: #fff; background: #0a6f7d; border-color: #0a6f7d; }
 .tab-kicker { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 9px; color: #087180; background: #e9f5f4; font-size: .77rem; letter-spacing: .02em; }
 .tab.active .tab-kicker { color: #075665; background: #fff; }
-.view { display: none; scroll-margin-top: 96px; }
+.view { display: none; }
+.view, .about-card { scroll-margin-top: 96px; }
 .view.active { display: block; }
 .section-intro { max-width: 690px; color: #526c79; margin: 0 0 24px; }
 .muted { color: #58717d; font-size: .93rem; }
@@ -87,6 +88,14 @@ input::placeholder { color: #6b818c; }
 .facility { border: 1px solid #d3e4e4; border-radius: 14px; background: #f7fbfa; padding: 18px; margin-top: 18px; }
 .privacy-list { display: grid; gap: 14px; }
 .privacy-list p { margin: 0; padding: 19px 20px; border: 1px solid #dce8e8; border-radius: 14px; background: #f9fbfb; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.about-grid > div { min-width: 0; padding: 18px 20px; border: 1px solid #dce8e8; border-radius: 14px; background: #f9fbfb; }
+.about-grid h3 { margin: 0 0 8px; font-size: 1.04rem; }
+.about-grid p { margin: 0; }
+.about-sources { margin-top: 22px; }
+.footer-links { margin: 8px 0; }
+.footer-link { border: 0; padding: 4px 0; background: transparent; color: #006b7d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.footer-link:hover { color: #075765; }
 footer { padding: 8px 2px 20px; }
 footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; }
 @media (max-width: 740px) {
@@ -95,10 +104,11 @@ footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; 
   .hero { min-height: 0; }
   .topbar { margin-bottom: 32px; }
   .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .view { scroll-margin-top: 192px; }
+  .view, .about-card { scroll-margin-top: 192px; }
   .tab { min-height: 56px; padding: 10px 11px; gap: 8px; font-size: .87rem; }
   .tab-kicker { width: 25px; height: 25px; font-size: .7rem; }
   .grid { grid-template-columns: 1fr; gap: 18px; }
+  .about-grid { grid-template-columns: 1fr; }
   .question-group { padding: 20px 16px; }
 }
 @media (max-width: 480px) {

@@ -2,6 +2,8 @@
 
 A bilingual prototype for HIV testing questions, an optional exploratory model category, and service searches. The app lives in [`prototype/`](prototype/).
 
+The footer links to an English and Kiswahili About section explaining the curated answers, score limits, service search, sources, and pilot status. Privacy remains a separate navigation section.
+
 ## Run
 
 ```powershell
