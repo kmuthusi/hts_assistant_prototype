@@ -22,7 +22,7 @@
     </div>
     <p class="eyebrow" data-i18n="heroEyebrow">Clear information · Your choice</p>
     <h1 data-i18n="heroTitle">HIV testing, explained simply</h1>
-    <p class="lede" data-i18n="heroText">Explore short answers, an optional model score, and places to look for testing services.</p>
+    <p class="lede" data-i18n="heroText">Get clear answers about HIV, think through possible exposures, and find services near you.</p>
   </header>
 
   <nav class="tabs" aria-label="Main navigation">
@@ -42,20 +42,20 @@
       <button type="submit" data-i18n="searchButton">Search</button>
     </form>
     <div id="chat" class="chat" aria-live="polite"></div>
-    <p class="muted" data-i18n="faqDraftNotice">Answers summarize Kenya's 2026 guidelines and WHO's HIV guidance. Clinical and Kiswahili review are still needed.</p>
+    <p class="muted" data-i18n="faqDraftNotice">These prepared answers draw on Kenya's HIV guidelines and WHO information. They are still being reviewed for this pilot.</p>
   </section>
 
   <section id="riskView" class="view">
     <form id="riskForm" class="card">
       <h2 data-i18n="riskTitle">Explore your HIV risk factors</h2>
-      <p class="notice form-lead" data-i18n="riskNotice">These questions cover possible HIV exposures, prevention, age, recorded sex, and testing history. The optional score compares your answers with patterns in past HIV test records. It cannot tell whether you have HIV or your personal chance of getting HIV.</p>
+      <p class="notice form-lead" data-i18n="riskNotice">The score questions ask about you, past testing, relationships, and prevention. The optional group compares those answers with past HIV test records. It cannot tell whether you have HIV or your personal chance of getting it.</p>
       <p id="modelStatus" class="notice" hidden aria-live="polite"></p>
-      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. Skipped answers are treated as unknown.</p>
+      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you want to share. You can skip questions; the tool treats skipped answers as unknown. Answer at least one question in the first two sections to see a score group.</p>
       <fieldset class="question-group">
         <legend data-i18n="aboutYouTitle">About you and testing</legend>
         <div class="grid">
         <label><span data-i18n="ageLabel">Age group</span><select name="AgeCategory"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="&lt;15" data-i18n="under15">Under 15</option><option value="15-24">15–24</option><option value="25+">25+</option></select></label>
-        <label><span data-i18n="sexLabel">Sex recorded for this model (F or M)</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say</option><option value="F" data-i18n="female">Female (F)</option><option value="M" data-i18n="male">Male (M)</option></select></label>
+        <label><span data-i18n="sexLabel">Sex (this tool has only female and male options)</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say</option><option value="F" data-i18n="female">Female</option><option value="M" data-i18n="male">Male</option></select></label>
         <label><span data-i18n="testedLabel">Have you ever tested for HIV?</span><select name="EverTestedForHiv"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="Yes" data-i18n="yes">Yes</option><option value="No" data-i18n="no">No</option></select></label>
         <label><span data-i18n="monthsLabel">Months since your last test</span><input name="MonthsSinceLastTest" type="number" min="0" step="1" data-i18n-placeholder="monthsPlaceholder" placeholder="Leave blank if unknown"></label>
         </div>
@@ -67,45 +67,45 @@
         <label><span data-i18n="newPartnerLabel">New sexual partner?</span><select name="NewPartner"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="activeLabel">Currently sexually active?</span><select name="SexuallyActive"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="condomLabel">Has a condom broken or slipped?</span><select name="CondomBurst"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="stiLabel">Current or suspected STI?</span><select name="CurrentlyHasSTI"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="prepLabel">Currently taking PrEP?</span><select name="CurrentlyOnPrep"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="stiLabel">Do you have, or think you may have, a sexually transmitted infection (STI)?</span><select name="CurrentlyHasSTI"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="prepLabel">Are you taking PrEP, medicine to help prevent HIV?</span><select name="CurrentlyOnPrep"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         </div>
       </fieldset>
       <fieldset class="question-group support-group">
-        <legend data-i18n="supportTitle">Would you like information about any of these situations?</legend>
-        <p class="muted" data-i18n="supportIntro">These answers can show helpful information even if you do not get a model score.</p>
+        <legend data-i18n="supportTitle">Do any of these situations apply to you?</legend>
+        <p class="muted" data-i18n="supportIntro">Choose Yes to see relevant next steps. These answers do not change the score group, and you can use them without a score.</p>
         <div class="grid">
         <label><span data-i18n="exposureLabel">Possible exposure in the past 72 hours</span><select name="recent_possible_exposure"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="reactiveLabel">Reactive HIV test result</span><select name="reactive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="inconclusiveLabel">Inconclusive HIV test result</span><select name="inconclusive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="reactiveLabel">My HIV test showed a possible positive result (reactive)</span><select name="reactive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="inconclusiveLabel">My HIV test result was unclear (inconclusive)</span><select name="inconclusive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="violenceLabel">Support after sexual or gender-based violence</span><select name="sexual_assault_or_gbv"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         </div>
       </fieldset>
-      <button type="submit" data-i18n="estimateButton">See my model score</button>
+      <button type="submit" data-i18n="estimateButton">See my score group</button>
     </form>
     <section id="riskOutput" class="card" hidden aria-live="polite"></section>
   </section>
 
   <section id="facilityView" class="view card">
-    <h2 data-i18n="facilityTitle">Look for testing and prevention services</h2>
-    <p class="section-intro" data-i18n="facilityIntro">Search the pilot facility list by county, town, or facility name. You can also use your location to see nearby facilities.</p>
+    <h2 data-i18n="facilityTitle">Find HIV services</h2>
+    <p class="section-intro" data-i18n="facilityIntro">Search for a facility by county, area, or name. You can also see facilities near your location.</p>
     <form id="facilityForm" class="composer">
-      <label class="sr-only" for="facilityQuery" data-i18n="facilityPlaceholder">County, town, or facility name</label>
-      <input id="facilityQuery" type="search" autocomplete="off" data-i18n-placeholder="facilityPlaceholder" placeholder="County, town, or facility name">
-      <button type="submit" data-i18n="facilityButton">Search services</button>
+      <label class="sr-only" for="facilityQuery" data-i18n="facilityPlaceholder">County, area, or facility name</label>
+      <input id="facilityQuery" type="search" autocomplete="off" data-i18n-placeholder="facilityPlaceholder" placeholder="County, area, or facility name">
+      <button type="submit" data-i18n="facilityButton">Find facilities</button>
     </form>
-    <button id="nearbyFacilities" type="button" class="secondary-button" data-i18n="nearbyButton">Use my location</button>
-    <p class="notice" data-i18n="facilityNotice">These facilities come from the supplied HIV services list. Please confirm opening hours and current services before visiting.</p>
+    <button id="nearbyFacilities" type="button" class="secondary-button" data-i18n="nearbyButton">Find near me</button>
+    <p class="notice" data-i18n="facilityNotice">This list was provided for the pilot. Contact a facility to confirm its opening hours and services before you go.</p>
     <div id="facilityResults" aria-live="polite"></div>
   </section>
 
   <section id="privacyView" class="view card">
     <h2 data-i18n="privacyTitle">Your privacy</h2>
-    <p class="section-intro" data-i18n="privacyIntro">You choose what to share. Here is what this site does with your information.</p>
+    <p class="section-intro" data-i18n="privacyIntro">You choose what to share. Here is what happens to the information you enter.</p>
     <div class="privacy-list">
-      <p data-i18n="privacyRisk">If you request a score in the risk factors section, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.</p>
-      <p data-i18n="privacyFaq">Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.</p>
-      <p data-i18n="privacyExternal">If you choose “Use my location,” your device location is used in your browser to sort facilities; this app does not send it to the server. If you open Google Maps, Google handles that visit under its privacy policy. The service hosting this site may also keep standard access logs.</p>
+      <p data-i18n="privacyRisk">If you ask for a score group, your answers go to this site's server for one calculation. This app does not save them. Answers you choose only for helpful next steps stay on your device.</p>
+      <p data-i18n="privacyFaq">Questions you type stay on your device. If you rate an answer, the site sends the answer you rated and your Helpful or Not helpful choice. The totals are cleared when the server restarts.</p>
+      <p data-i18n="privacyExternal">Facility searches and your location, if you choose to share it, stay on your device. Your browser may ask for location permission. Opening a map link takes you to Google Maps, which has its own privacy policy. The service hosting this site may keep access logs.</p>
     </div>
   </section>
 
@@ -115,27 +115,27 @@
     <div class="about-grid">
       <div>
         <h3 data-i18n="aboutAnswersTitle">How the answers work</h3>
-        <p data-i18n="aboutAnswers">The app matches your question to a fixed, curated answer. It does not write a new medical answer or assess your personal situation. Each answer links to its source.</p>
+        <p data-i18n="aboutAnswers">The app finds a prepared answer that matches your question. It cannot give advice about your personal situation. Each answer links to the information used to write it.</p>
       </div>
       <div>
         <h3 data-i18n="aboutScoreTitle">About the optional score</h3>
-        <p data-i18n="aboutScore">The questions cover possible exposures and prevention, alongside age, recorded sex, and testing history. The score uses these answers together; it cannot show the effect of one exposure. A colour-coded guide beside the result shows its model-score range. The groups do not measure your chance of having or getting HIV and have not been clinically validated.</p>
+        <p data-i18n="aboutScore">The first set of questions can place your answers in one of four score groups. The later support questions show next steps but do not change the group. The tool cannot tell you the effect of one exposure or your chance of having or getting HIV. The groups have not been checked for use in health decisions.</p>
       </div>
       <div>
         <h3 data-i18n="aboutServicesTitle">Finding services</h3>
-        <p data-i18n="aboutServices">You can search facilities in the supplied HIV services list or see nearby facilities using your location. Map links open Google Maps. Confirm opening hours and current services with a facility before visiting.</p>
+        <p data-i18n="aboutServices">Search the supplied facility list by name or area. You can also choose to show nearby facilities. Map links open Google Maps. Contact a facility before visiting to confirm its hours and services.</p>
       </div>
       <div>
         <h3 data-i18n="aboutCareTitle">When to seek care</h3>
-        <p data-i18n="aboutCare">An HIV test is the way to learn your status. If a possible exposure was within 72 hours, ask a health professional about PEP as soon as possible. A reactive result needs follow-up testing.</p>
+        <p data-i18n="aboutCare">An HIV test is the way to learn your status. If you may have been exposed to HIV in the past 72 hours, ask a health professional promptly about PEP, medicine that may prevent HIV after exposure. A possible positive test result needs follow-up testing.</p>
       </div>
     </div>
     <p class="about-sources"><span data-i18n="aboutSources">Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:</span> <a href="https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf" target="_blank" rel="noopener" data-i18n="aboutKenyaSource">Kenya guidelines</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoSource">WHO HIV fact sheet</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoQuestions">WHO questions and answers</a>.</p>
-    <p class="muted" data-i18n="aboutPilot">This is a prototype for pilot feedback. Clinical content, Kiswahili wording, the model, and service information still need review before public use.</p>
+    <p class="muted" data-i18n="aboutPilot">This app is being tested. Its health information, Kiswahili wording, score tool, and facility details still need review before wider use.</p>
   </section>
 
   <footer>
-    <p class="notice" data-i18n="reviewNotice">This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.</p>
+    <p class="notice" data-i18n="reviewNotice">This app is being tested. Its answers, translations, score tool, and facility details are still under review.</p>
     <p id="pwaStatus" class="muted pwa-status" aria-live="polite"></p>
   </footer>
 </main>
@@ -146,147 +146,143 @@ const translations = {
   en: {
     heroEyebrow: "Clear information · Your choice",
     heroTitle: "HIV testing, explained simply",
-    heroText: "Explore short answers, an optional model score, and places to look for testing services.",
+    heroText: "Get clear answers about HIV, think through possible exposures, and find services near you.",
     navFaq: "Ask a question", navRisk: "Explore your risk factors", navFacilities: "Find services", navPrivacy: "Privacy", navAbout: "About",
     faqTitle: "Answers to common questions", faqIntro: "Ask about HIV, testing, prevention, treatment, and living with HIV.",
-    faqPlaceholder: "Type a question", searchButton: "Search", faqDraftNotice: "Answers summarize Kenya's 2026 guidelines and WHO's HIV guidance. Clinical and Kiswahili review are still needed.",
+    faqPlaceholder: "Type a question", searchButton: "Search", faqDraftNotice: "These prepared answers draw on Kenya's HIV guidelines and WHO information. They are still being reviewed for this pilot.",
     greetingTitle: "What would you like to know?",
-    greeting: "Type a question about HIV. Answers come from curated summaries of Kenya's guidelines and WHO's HIV guidance.",
-    noMatchTitle: "No close answer found",
-    noMatch: "I cannot match that question to one reviewed answer. Try asking about one topic at a time, or speak with an HIV testing provider.",
+    greeting: "Ask one question at a time about HIV, testing, prevention, treatment, or support.",
+    noMatchTitle: "We don't have an answer for that question yet",
+    noMatch: "Try a shorter question about one topic. For advice about your own situation, speak with a health professional.",
     related: "Related questions",
-    helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks. Your anonymous feedback was recorded.",
+    helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks for your feedback.",
     feedbackError: "Feedback could not be sent right now.",
     riskTitle: "Explore your HIV risk factors",
-    riskNotice: "These questions cover possible HIV exposures, prevention, age, recorded sex, and testing history. The optional score compares your answers with patterns in past HIV test records. It cannot tell whether you have HIV or your personal chance of getting HIV. You can seek testing and care whatever it shows.",
-    riskPrivacy: "Answer only what you feel comfortable sharing. Skipped answers are treated as unknown. Answer at least one model question to see a score.",
+    riskNotice: "The score questions ask about you, past testing, relationships, and prevention. The optional group compares those answers with past HIV test records. It cannot tell whether you have HIV or your personal chance of getting it. You can seek testing whatever it shows.",
+    riskPrivacy: "Answer only what you want to share. You can skip questions; the tool treats skipped answers as unknown. Answer at least one question in the first two sections to see a score group.",
     aboutYouTitle: "About you and testing", preventionTitle: "Relationships and prevention",
-    modelUnavailableNotice: "The model score is unavailable on this server right now. You can still use the support questions below.",
-    ageLabel: "Age group", sexLabel: "Sex recorded for this model (F or M)", testedLabel: "Have you ever tested for HIV?",
+    modelUnavailableNotice: "The score tool is unavailable right now. You can still read the information below.",
+    ageLabel: "Age group", sexLabel: "Sex (this tool has only female and male options)", testedLabel: "Have you ever tested for HIV?",
     monthsLabel: "Months since your last test", monthsPlaceholder: "Leave blank if unknown",
     partnerLabel: "Partner's HIV status, if known", newPartnerLabel: "New sexual partner?",
     activeLabel: "Currently sexually active?", condomLabel: "Has a condom broken or slipped?",
-    stiLabel: "Current or suspected STI?", prepLabel: "Currently taking PrEP?",
-    preferNot: "Prefer not to say", preferNotSex: "Prefer not to say", female: "Female (F)", male: "Male (M)", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
-    supportTitle: "Would you like information about any of these situations?",
-    supportIntro: "These answers can show helpful information even if you do not get a model score.",
-    exposureLabel: "Possible exposure in the past 72 hours", reactiveLabel: "Reactive HIV test result",
-    inconclusiveLabel: "Inconclusive HIV test result", violenceLabel: "Support after sexual or gender-based violence",
-    skip: "Skip this question", estimateButton: "See my model score", preparing: "Calculating your model score…",
-    resultTitle: "Your experimental model score", scoreScale: "out of 100", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
-    answeredCount: "Model questions answered", groupExplanation: "A higher group means a higher model score for recorded test-result patterns. It does not describe your HIV status or personal chance of acquiring HIV.",
-    scoreGuideTitle: "How to read your score", scoreGuideIntro: "These are model-score points out of 100. The outlined group contains your score.",
+    stiLabel: "Do you have, or think you may have, a sexually transmitted infection (STI)?", prepLabel: "Are you taking PrEP, medicine to help prevent HIV?",
+    preferNot: "Prefer not to say", preferNotSex: "Prefer not to say", female: "Female", male: "Male", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
+    supportTitle: "Do any of these situations apply to you?",
+    supportIntro: "Choose Yes to see relevant next steps. These answers do not change the score group, and you can use them without a score.",
+    exposureLabel: "I may have been exposed to HIV in the past 72 hours", reactiveLabel: "My HIV test showed a possible positive result (reactive)",
+    inconclusiveLabel: "My HIV test result was unclear (inconclusive)", violenceLabel: "I want support after sexual or gender-based violence",
+    skip: "Skip this question", estimateButton: "See my score group", preparing: "Finding your score group…",
+    resultTitle: "Your score group", scoreScale: "model points on a 0–100 scale", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
+    answeredCount: "Questions answered", groupExplanation: "This group compares your answers with patterns in past HIV test records. It is not your chance of having HIV.",
+    scoreGuideTitle: "The four score groups", scoreGuideIntro: "The outline shows your group. These labels compare model scores; they are not medical risk levels.",
     rangeBelow: "Below", rangeToBelow: "to below", rangeOrMore: "or more", scoreSelected: "Your group",
-    scoreRounding: "The displayed number is rounded; the group uses the full score. These cutoffs have not been clinically validated.",
-    lowPosition: "First of four score ranges", mediumPosition: "Second of four score ranges", highPosition: "Third of four score ranges", highestPosition: "Fourth of four score ranges",
-    riskNoAnswers: "Choose an answer to see a score, or select a support topic above. You can also use the other sections without answering.",
+    scoreDetails: "See the number behind this group", scoreNumberLabel: "Model score", scoreNotPercent: "This number is not a percentage chance of having HIV.", scoreRanges: "How the groups are divided", scoreRounding: "The number shown is rounded; the group uses the full score. These cutoffs have not been checked for health decisions.",
+    riskNoAnswers: "Answer a question in the first two sections to see a score group, or choose a situation for helpful next steps.",
     supportOnlyTitle: "Helpful next steps",
     supportOnlyIntro: "You can get information about these topics without answering the model questions.",
-    resultDisclaimer: "This is not an HIV test result. It cannot tell whether you have HIV now or will get it later. HIV testing is the way to learn your status, whatever your score group.",
-    nextSteps: "Support options, regardless of score", action_recent_possible_exposure: "If a possible exposure was within the past 72 hours, contact a health professional as soon as you can to ask whether PEP may be right for you. PEP works best when started promptly.",
-    action_reactive_hiv_test: "A reactive result needs follow-up testing; it does not by itself confirm HIV. A trained provider can explain the next steps.",
-    action_inconclusive_hiv_test: "An inconclusive result does not give a clear answer. A health professional can explain the result and arrange the recommended follow-up test.",
+    resultDisclaimer: "This group is not an HIV test result. Testing is the way to learn your HIV status, whatever group appears here.",
+    nextSteps: "Helpful next steps", action_recent_possible_exposure: "If you may have been exposed to HIV in the past 72 hours, contact a health professional as soon as possible. Ask about PEP, medicine that may prevent HIV after exposure.",
+    action_reactive_hiv_test: "A possible positive result needs another test with a trained provider. One reactive test alone does not confirm HIV.",
+    action_inconclusive_hiv_test: "An unclear test result needs follow-up. A health professional can explain when and how to test again.",
     action_sexual_assault_or_gbv: "You can ask a health professional or local support service about care and support options. You can decide what support feels right for you.",
-    modelVersion: "Model version", guidelineVersion: "Guideline source status",
-    estimateError: "We could not calculate a score. Please try again. You can still use the support information below.",
-    estimateServiceError: "The scoring service is unavailable right now. Please try again later. You can still use the support information below.",
-    estimateInputError: "We could not use those answers to calculate a score. Please review your answers and try again.",
-    estimateDisplayError: "We calculated a score, but this page could not display it. Please refresh the page and try again.",
-    facilityTitle: "Look for testing and prevention services",
-    facilityIntro: "Search the pilot facility list by county, town, or facility name. You can also use your location to see nearby facilities.",
-    facilityPlaceholder: "County, town, or facility name", facilityButton: "Search services", nearbyButton: "Use my location",
-    facilityNotice: "These facilities come from the supplied HIV services list. Please confirm opening hours and current services before visiting.",
-    enterLocation: "Enter a county, town, or facility name.", facilityLoading: "Loading facilities…", facilityLoadError: "The facility list could not be loaded. Please try again.",
-    facilityNoMatch: "No facilities matched. Try a county, town, or another spelling.", facilityFound: "Facilities found", facilityShowing: "Showing the first 25. Narrow your search to see more.",
-    facilityMap: "Open in Google Maps", facilityCode: "MFL code", facilityDistance: "km away", facilityLocationError: "Your location could not be used. You can search by county, town, or facility name instead.",
+    estimateError: "We could not find your score group. Please try again. You can still read the information below.",
+    estimateServiceError: "The score tool is unavailable right now. Please try again later. You can still read the information below.",
+    estimateInputError: "We could not use those answers. Please check them and try again.",
+    estimateDisplayError: "We found a score group, but the page could not show it. Please refresh and try again.",
+    facilityTitle: "Find HIV services",
+    facilityIntro: "Search for a facility by county, area, or name. You can also see facilities near your location.",
+    facilityPlaceholder: "County, area, or facility name", facilityButton: "Find facilities", nearbyButton: "Find near me",
+    facilityNotice: "This list was provided for the pilot. Contact a facility to confirm its opening hours and services before you go.",
+    enterLocation: "Enter a county, area, or facility name.", facilityLoading: "Loading facilities…", facilityLoadError: "We could not load the facility list. Please try again.",
+    facilityNoMatch: "No facilities found. Try a county, area, or another spelling.", facilityFound: "Facilities found", facilityShowing: "Showing 25 matches. Add more detail to narrow your search.",
+    facilityMap: "View on Google Maps", facilityCode: "Facility code", facilityDistance: "km away", facilityLocationError: "We could not use your location. You can search by county, area, or facility name instead.",
     privacyTitle: "Your privacy",
-    privacyIntro: "You choose what to share. Here is what this site does with your information.",
-    privacyRisk: "If you request a score in the risk factors section, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.",
-    privacyFaq: "Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.",
-    privacyExternal: "Facility searches and optional device location stay in your browser. This app does not send them to the server. If you open Google Maps, Google handles that visit under its privacy policy. The service hosting this site may also keep standard access logs.",
+    privacyIntro: "You choose what to share. Here is what happens to the information you enter.",
+    privacyRisk: "If you ask for a score group, your answers go to this site's server for one calculation. This app does not save them. Answers you choose only for helpful next steps stay on your device.",
+    privacyFaq: "Questions you type stay on your device. If you rate an answer, the site sends the answer you rated and your Helpful or Not helpful choice. The totals are cleared when the server restarts.",
+    privacyExternal: "Facility searches and your location, if you choose to share it, stay on your device. Your browser may ask for location permission. Opening a map link takes you to Google Maps, which has its own privacy policy. The service hosting this site may keep access logs.",
     aboutTitle: "About this app",
     aboutIntro: "HTS Navigator is a pilot information tool for people in Kenya. It offers short answers about HIV, testing, prevention, treatment, and support.",
-    aboutAnswersTitle: "How the answers work", aboutAnswers: "The app matches your question to a fixed, curated answer. It does not write a new medical answer or assess your personal situation. Each answer links to its source.",
-    aboutScoreTitle: "About the optional score", aboutScore: "The questions cover possible exposures and prevention, alongside age, recorded sex, and testing history. The score uses these answers together; it cannot show the effect of one exposure. A colour-coded guide beside the result shows its model-score range. The groups do not measure your chance of having or getting HIV and have not been clinically validated.",
-    aboutServicesTitle: "Finding services", aboutServices: "You can search facilities in the supplied HIV services list or see nearby facilities using your location. Map links open Google Maps. Confirm opening hours and current services with a facility before visiting.",
-    aboutCareTitle: "When to seek care", aboutCare: "An HIV test is the way to learn your status. If a possible exposure was within 72 hours, ask a health professional about PEP as soon as possible. A reactive result needs follow-up testing.",
+    aboutAnswersTitle: "How answers are chosen", aboutAnswers: "The app finds a prepared answer that matches your question. It cannot give advice about your personal situation. Each answer links to the information used to write it.",
+    aboutScoreTitle: "About the optional score group", aboutScore: "The first set of questions can place your answers in one of four score groups. The later support questions show next steps but do not change the group. The tool cannot tell you the effect of one exposure or your chance of having or getting HIV. The groups have not been checked for use in health decisions.",
+    aboutServicesTitle: "Finding services", aboutServices: "Search the supplied facility list by name or area. You can also choose to show nearby facilities. Map links open Google Maps. Contact a facility before visiting to confirm its hours and services.",
+    aboutCareTitle: "When to seek care", aboutCare: "An HIV test is the way to learn your status. If you may have been exposed to HIV in the past 72 hours, ask a health professional promptly about PEP, medicine that may prevent HIV after exposure. A possible positive test result needs follow-up testing.",
     aboutSources: "Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:", aboutKenyaSource: "Kenya guidelines", aboutWhoSource: "WHO HIV fact sheet", aboutWhoQuestions: "WHO questions and answers",
-    aboutPilot: "This is a prototype for pilot feedback. Clinical content, Kiswahili wording, the model, and service information still need review before public use.",
-    reviewNotice: "This is a prototype. Clinical content, Kiswahili text, the model, and service information still need review before public use.",
-    pwaError: "Offline install features could not be enabled in this browser."
+    aboutPilot: "This app is being tested. Its health information, Kiswahili wording, score tool, and facility details still need review before wider use.",
+    reviewNotice: "This app is being tested. Its answers, translations, score tool, and facility details are still under review.",
+    pwaError: "This app may not work without an internet connection."
   },
   sw: {
     heroEyebrow: "Taarifa zilizo wazi · Chaguo lako",
     heroTitle: "Taarifa rahisi kuhusu upimaji wa VVU",
-    heroText: "Soma majibu mafupi, chunguza alama ya hiari ya modeli, na tafuta maeneo ya huduma za upimaji.",
+    heroText: "Pata majibu kuhusu VVU, fikiria matukio yanayoweza kuleta maambukizi, na tafuta huduma zilizo karibu.",
     navFaq: "Uliza swali", navRisk: "Chunguza mambo ya hatari", navFacilities: "Tafuta huduma", navPrivacy: "Faragha", navAbout: "Kuhusu",
     faqTitle: "Majibu kwa maswali ya kawaida", faqIntro: "Uliza kuhusu VVU, upimaji, kinga, matibabu, na maisha na VVU.",
-    faqPlaceholder: "Andika swali", searchButton: "Tafuta", faqDraftNotice: "Majibu yanafupisha mwongozo wa Kenya wa 2026 na taarifa za WHO kuhusu VVU. Mapitio ya kitabibu na Kiswahili bado yanahitajika.",
+    faqPlaceholder: "Andika swali", searchButton: "Tafuta", faqDraftNotice: "Majibu haya yaliyotayarishwa yanatokana na mwongozo wa Kenya na taarifa za WHO. Bado yanapitiwa kwa majaribio haya.",
     greetingTitle: "Ungependa kujua nini?",
-    greeting: "Andika swali kuhusu VVU. Majibu yanatokana na muhtasari wa mwongozo wa Kenya na taarifa za WHO kuhusu VVU.",
-    noMatchTitle: "Hakuna jibu linalofanana",
-    noMatch: "Siwezi kulinganisha swali hilo na jibu moja lililopitiwa. Uliza kuhusu mada moja kwa wakati mmoja, au zungumza na mhudumu wa upimaji wa VVU.",
+    greeting: "Uliza swali moja kwa wakati kuhusu VVU, upimaji, kinga, matibabu, au msaada.",
+    noMatchTitle: "Bado hatuna jibu la swali hilo",
+    noMatch: "Jaribu swali fupi kuhusu mada moja. Kwa ushauri kuhusu hali yako, zungumza na mhudumu wa afya.",
     related: "Maswali yanayohusiana",
-    helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante. Maoni yako yasiyotambulisha yamepokelewa.",
+    helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante kwa maoni yako.",
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
     riskTitle: "Chunguza mambo yanayohusiana na hatari ya VVU",
-    riskNotice: "Maswali haya yanahusu matukio yanayoweza kuleta maambukizi ya VVU, kinga, umri, jinsia ilivyorekodiwa, na historia ya upimaji. Alama ya hiari inalinganisha majibu yako na mifumo ya matokeo ya vipimo vya VVU vya zamani. Haiwezi kukuambia kama una VVU au uwezekano wako binafsi wa kuvipata. Unaweza kupata upimaji na huduma bila kujali alama hii.",
-    riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Majibu unayoruka huchukuliwa kuwa hayajajulikana. Jibu angalau swali moja la modeli ili kuona alama.",
+    riskNotice: "Maswali ya alama yanahusu wewe, vipimo vya awali, mahusiano, na kinga. Kundi la hiari linalinganisha majibu hayo na rekodi za zamani za vipimo vya VVU. Haliwezi kukuambia kama una VVU au uwezekano wako binafsi wa kuvipata. Unaweza kupima bila kujali kundi linaloonyeshwa.",
+    riskPrivacy: "Jibu maswali unayotaka tu. Unaweza kuruka mengine; zana itachukulia majibu hayo kuwa hayajulikani. Jibu angalau swali moja katika sehemu mbili za kwanza ili kuona kundi la alama.",
     aboutYouTitle: "Kukuhusu na upimaji", preventionTitle: "Mahusiano na kinga",
-    modelUnavailableNotice: "Alama ya modeli haipatikani kwenye seva hii kwa sasa. Bado unaweza kutumia maswali ya usaidizi hapa chini.",
-    ageLabel: "Kikundi cha umri", sexLabel: "Jinsia ilivyorekodiwa kwenye modeli hii (F au M)", testedLabel: "Je, umewahi kupima VVU?",
+    modelUnavailableNotice: "Zana ya alama haipatikani kwa sasa. Bado unaweza kusoma taarifa zilizo hapa chini.",
+    ageLabel: "Kikundi cha umri", sexLabel: "Jinsia (zana hii ina chaguo la mwanamke au mwanaume pekee)", testedLabel: "Je, umewahi kupima VVU?",
     monthsLabel: "Miezi tangu ulipopima mara ya mwisho", monthsPlaceholder: "Acha wazi kama hujui",
     partnerLabel: "Hali ya VVU ya mwenzi, ikiwa inajulikana", newPartnerLabel: "Mwenzi mpya wa ngono?",
     activeLabel: "Je, unashiriki ngono kwa sasa?", condomLabel: "Je, kondomu imepasuka au kuteleza?",
-    stiLabel: "Maambukizi ya zinaa ya sasa au yanayoshukiwa?", prepLabel: "Je, unatumia PrEP kwa sasa?",
-    preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema", female: "Mwanamke (F)", male: "Mwanaume (M)", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
+    stiLabel: "Je, una au unadhani una maambukizi ya zinaa?", prepLabel: "Je, unatumia PrEP, dawa ya kusaidia kuzuia VVU?",
+    preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema", female: "Mwanamke", male: "Mwanaume", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
     unknown: "Haijulikani", negative: "Hasi", positive: "Chanya",
-    supportTitle: "Je, ungependa taarifa kuhusu hali yoyote kati ya hizi?",
-    supportIntro: "Majibu haya yanaweza kuonyesha taarifa za kusaidia hata bila alama ya modeli.",
-    exposureLabel: "Uwezekano wa kupata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Majibu tendaji ya kipimo cha VVU",
-    inconclusiveLabel: "Majibu yasiyo wazi ya kipimo cha VVU", violenceLabel: "Usaidizi baada ya ukatili wa kingono au kijinsia",
-    skip: "Ruka swali hili", estimateButton: "Ona alama ya modeli", preparing: "Tunahesabu alama ya modeli…",
-    resultTitle: "Alama yako ya modeli ya majaribio", scoreScale: "kati ya 100", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
-    answeredCount: "Maswali ya modeli yaliyojibiwa", groupExplanation: "Kundi la juu linamaanisha alama ya juu ya modeli kwa mifumo ya matokeo ya vipimo vilivyorekodiwa. Halielezi hali yako ya VVU au uwezekano wako binafsi wa kuvipata.",
-    scoreGuideTitle: "Jinsi ya kuelewa alama yako", scoreGuideIntro: "Hivi ni viwango vya alama ya modeli kati ya 100. Kundi lenye mpaka mnene lina alama yako.",
+    supportTitle: "Je, kuna hali yoyote kati ya hizi inayokuhusu?",
+    supportIntro: "Chagua Ndiyo ili kuona hatua zinazoweza kusaidia. Majibu haya hayabadilishi kundi la alama, na unaweza kuyatumia bila alama.",
+    exposureLabel: "Huenda nilipata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Kipimo changu kilionyesha uwezekano wa kuwa na VVU (majibu tendaji)",
+    inconclusiveLabel: "Majibu ya kipimo changu cha VVU hayakuwa wazi", violenceLabel: "Nahitaji msaada baada ya ukatili wa kingono au kijinsia",
+    skip: "Ruka swali hili", estimateButton: "Ona kundi langu la alama", preparing: "Tunatafuta kundi lako la alama…",
+    resultTitle: "Kundi lako la alama", scoreScale: "alama za modeli kwenye kipimo cha 0 hadi 100", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
+    answeredCount: "Maswali yaliyojibiwa", groupExplanation: "Kundi hili linalinganisha majibu yako na matokeo kwenye rekodi za zamani za vipimo vya VVU. Si uwezekano wako wa kuwa na VVU.",
+    scoreGuideTitle: "Makundi manne ya alama", scoreGuideIntro: "Mpaka mnene unaonyesha kundi lako. Majina haya yanalinganisha alama za modeli; si viwango vya hatari vya kitabibu.",
     rangeBelow: "Chini ya", rangeToBelow: "hadi chini ya", rangeOrMore: "au zaidi", scoreSelected: "Kundi lako",
-    scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kliniki.",
-    lowPosition: "Kiwango cha kwanza kati ya vinne", mediumPosition: "Kiwango cha pili kati ya vinne", highPosition: "Kiwango cha tatu kati ya vinne", highestPosition: "Kiwango cha nne kati ya vinne",
-    riskNoAnswers: "Chagua jibu ili kuona alama, au chagua mada ya usaidizi hapo juu. Unaweza pia kutumia sehemu nyingine bila kujibu.",
+    scoreDetails: "Ona nambari iliyotumika kupanga kundi hili", scoreNumberLabel: "Alama ya modeli", scoreNotPercent: "Nambari hii si asilimia ya uwezekano wako wa kuwa na VVU.", scoreRanges: "Jinsi makundi yalivyogawanywa", scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kwa maamuzi ya afya.",
+    riskNoAnswers: "Jibu swali katika sehemu mbili za kwanza ili kuona kundi la alama, au chagua hali inayokuhusu kuona hatua zinazoweza kusaidia.",
     supportOnlyTitle: "Hatua zinazoweza kusaidia",
     supportOnlyIntro: "Unaweza kupata taarifa kuhusu mada hizi bila kujibu maswali ya modeli.",
-    resultDisclaimer: "Haya si majibu ya kipimo cha VVU. Alama haiwezi kukuambia kama una VVU sasa au utavipata baadaye. Kipimo cha VVU ndicho njia ya kujua hali yako, bila kujali kundi la alama.",
-    nextSteps: "Chaguo za usaidizi, bila kujali alama", action_recent_possible_exposure: "Ikiwa uwezekano wa kupata VVU ulikuwa ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka iwezekanavyo ili kuuliza kama PEP inaweza kukufaa. PEP hufanya kazi vizuri zaidi ikianzishwa mapema.",
-    action_reactive_hiv_test: "Majibu tendaji yanahitaji kipimo cha ufuatiliaji; yenyewe hayathibitishi VVU. Mhudumu aliyefunzwa anaweza kueleza hatua zinazofuata.",
-    action_inconclusive_hiv_test: "Majibu yasiyo wazi hayatoi jibu la uhakika. Mhudumu wa afya anaweza kueleza majibu na kupanga kipimo cha ufuatiliaji kinachopendekezwa.",
+    resultDisclaimer: "Kundi hili si majibu ya kipimo cha VVU. Kipimo cha VVU ndicho njia ya kujua hali yako, bila kujali kundi linaloonyeshwa hapa.",
+    nextSteps: "Hatua zinazoweza kusaidia", action_recent_possible_exposure: "Ikiwa huenda ulihatarishwa kupata VVU ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka. Uliza kuhusu PEP, dawa inayoweza kuzuia VVU baada ya tukio la hatari.",
+    action_reactive_hiv_test: "Majibu yanayoonyesha uwezekano wa VVU yanahitaji kipimo kingine kwa mhudumu aliyefunzwa. Kipimo kimoja chenye majibu tendaji hakithibitishi VVU.",
+    action_inconclusive_hiv_test: "Majibu yasiyo wazi yanahitaji ufuatiliaji. Mhudumu wa afya anaweza kueleza lini na jinsi ya kupima tena.",
     action_sexual_assault_or_gbv: "Unaweza kuuliza mhudumu wa afya au huduma ya usaidizi kuhusu huduma na chaguo za usaidizi. Unaweza kuamua ni usaidizi gani unaokufaa.",
-    modelVersion: "Toleo la modeli", guidelineVersion: "Hali ya chanzo cha mwongozo",
-    estimateError: "Hatukuweza kukokotoa alama. Tafadhali jaribu tena. Bado unaweza kutumia taarifa za usaidizi hapa chini.",
-    estimateServiceError: "Huduma ya kukokotoa alama haipatikani kwa sasa. Tafadhali jaribu tena baadaye. Bado unaweza kutumia taarifa za usaidizi hapa chini.",
-    estimateInputError: "Hatukuweza kutumia majibu hayo kukokotoa alama. Tafadhali kagua majibu yako na ujaribu tena.",
-    estimateDisplayError: "Alama imekokotolewa, lakini ukurasa huu haukuweza kuionyesha. Tafadhali pakia upya ukurasa na ujaribu tena.",
-    facilityTitle: "Tafuta huduma za upimaji na kinga",
-    facilityIntro: "Tafuta kituo kwenye orodha ya majaribio kwa kaunti, mji, au jina. Unaweza pia kutumia eneo lako kuona vituo vilivyo karibu.",
-    facilityPlaceholder: "Kaunti, mji, au jina la kituo", facilityButton: "Tafuta huduma", nearbyButton: "Tumia eneo langu",
-    facilityNotice: "Vituo hivi vinatoka kwenye orodha ya huduma za VVU iliyotolewa. Tafadhali thibitisha saa za kazi na huduma za sasa kabla ya kwenda.",
-    enterLocation: "Andika kaunti, mji, au jina la kituo.", facilityLoading: "Inapakia vituo…", facilityLoadError: "Orodha ya vituo haikuweza kupakiwa. Tafadhali jaribu tena.",
-    facilityNoMatch: "Hakuna kituo kilicholingana. Jaribu kaunti, mji, au tahajia nyingine.", facilityFound: "Vituo vilivyopatikana", facilityShowing: "Vituo 25 vya kwanza vinaonyeshwa. Boresha utafutaji ili kuona vingine.",
-    facilityMap: "Fungua kwenye Google Maps", facilityCode: "Msimbo wa MFL", facilityDistance: "km kutoka hapa", facilityLocationError: "Eneo lako halikuweza kutumika. Unaweza kutafuta kwa kaunti, mji, au jina la kituo.",
+    estimateError: "Hatukuweza kupata kundi lako la alama. Tafadhali jaribu tena. Bado unaweza kusoma taarifa zilizo hapa chini.",
+    estimateServiceError: "Zana ya alama haipatikani kwa sasa. Tafadhali jaribu tena baadaye. Bado unaweza kusoma taarifa zilizo hapa chini.",
+    estimateInputError: "Hatukuweza kutumia majibu hayo. Tafadhali yakague na ujaribu tena.",
+    estimateDisplayError: "Tumepata kundi la alama, lakini ukurasa haukuweza kulionyesha. Tafadhali pakia upya na ujaribu tena.",
+    facilityTitle: "Tafuta huduma za VVU",
+    facilityIntro: "Tafuta kituo kwa kaunti, eneo, au jina. Unaweza pia kuona vituo vilivyo karibu na ulipo.",
+    facilityPlaceholder: "Kaunti, eneo, au jina la kituo", facilityButton: "Tafuta vituo", nearbyButton: "Tafuta karibu nami",
+    facilityNotice: "Orodha hii ilitolewa kwa majaribio haya. Wasiliana na kituo kuthibitisha saa za kazi na huduma kabla ya kwenda.",
+    enterLocation: "Andika kaunti, eneo, au jina la kituo.", facilityLoading: "Inapakia vituo…", facilityLoadError: "Hatukuweza kupakia orodha ya vituo. Tafadhali jaribu tena.",
+    facilityNoMatch: "Hakuna kituo kilichopatikana. Jaribu kaunti, eneo, au tahajia nyingine.", facilityFound: "Vituo vilivyopatikana", facilityShowing: "Vituo 25 vinaonyeshwa. Ongeza maelezo ili kupunguza matokeo.",
+    facilityMap: "Ona kwenye Google Maps", facilityCode: "Msimbo wa kituo", facilityDistance: "km kutoka hapa", facilityLocationError: "Hatukuweza kutumia eneo lako. Unaweza kutafuta kwa kaunti, eneo, au jina la kituo.",
     privacyTitle: "Faragha yako",
-    privacyIntro: "Unaamua taarifa unazoshiriki. Hivi ndivyo tovuti hii inavyotumia taarifa zako.",
-    privacyRisk: "Ukiomba alama katika sehemu ya kuchunguza hatari ya VVU, majibu yako hutumwa kwa seva ya tovuti hii ili kukokotoa alama. Programu hii haihifadhi majibu hayo. Ukisoma tu taarifa za usaidizi, chaguo zako hubaki kwenye kivinjari chako.",
-    privacyFaq: "Maswali unayoandika hubaki kwenye kivinjari chako. Ukichagua Limesaidia au Halijasaidia, tunatuma tu jibu ulilotathmini na chaguo lako. Jumla za maoni huhifadhiwa kwa muda kwenye seva na kufutwa inapoanzishwa upya.",
-    privacyExternal: "Utafutaji wa vituo na eneo la kifaa chako ukilichagua hubaki kwenye kivinjari. Programu hii haivitumi kwa seva. Ukifungua Google Maps, Google hushughulikia ziara hiyo kwa mujibu wa sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza pia kuweka kumbukumbu za kawaida za matumizi.",
+    privacyIntro: "Unaamua taarifa unazoshiriki. Hivi ndivyo taarifa unazoandika zinavyotumika.",
+    privacyRisk: "Ukiomba kundi la alama, majibu yako hutumwa kwa seva ya tovuti hii kwa hesabu moja. Programu hii haiyahifadhi. Majibu unayochagua kwa hatua za msaada pekee hubaki kwenye kifaa chako.",
+    privacyFaq: "Maswali unayoandika hubaki kwenye kifaa chako. Ukitathmini jibu, tovuti hutuma jibu ulilotathmini na chaguo lako la Limesaidia au Halijasaidia. Jumla za maoni hufutwa seva inapoanzishwa upya.",
+    privacyExternal: "Utafutaji wa vituo na eneo lako, ukichagua kulitoa, hubaki kwenye kifaa chako. Kivinjari kinaweza kuomba ruhusa ya eneo. Ukifungua kiungo cha ramani, unaenda Google Maps yenye sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza kuweka kumbukumbu za matumizi.",
     aboutTitle: "Kuhusu programu hii",
     aboutIntro: "HTS Navigator ni programu ya majaribio ya kutoa taarifa kwa watu nchini Kenya. Inatoa majibu mafupi kuhusu VVU, upimaji, kinga, matibabu na usaidizi.",
-    aboutAnswersTitle: "Jinsi majibu yanavyopatikana", aboutAnswers: "Programu inalinganisha swali lako na jibu lililoandaliwa. Haiandiki jibu jipya la kitabibu wala kutathmini hali yako binafsi. Kila jibu lina kiungo cha chanzo chake.",
-    aboutScoreTitle: "Kuhusu alama ya hiari", aboutScore: "Maswali yanahusu matukio yanayoweza kuleta maambukizi na kinga, pamoja na umri, jinsia ilivyorekodiwa, na historia ya upimaji. Alama hutumia majibu haya pamoja; haiwezi kuonyesha athari ya tukio moja. Mwongozo wenye rangi karibu na matokeo unaonyesha kundi la alama ya modeli. Makundi haya hayapimi uwezekano wako wa kuwa na VVU au kuvipata na hayajathibitishwa kliniki.",
-    aboutServicesTitle: "Kutafuta huduma", aboutServices: "Unaweza kutafuta vituo kwenye orodha ya huduma za VVU iliyotolewa au kuona vilivyo karibu kwa kutumia eneo lako. Viungo vya ramani hufungua Google Maps. Thibitisha saa za kazi na huduma za sasa kabla ya kwenda.",
-    aboutCareTitle: "Wakati wa kutafuta huduma", aboutCare: "Kipimo cha VVU ndicho njia ya kujua hali yako. Ikiwa tukio linaloweza kuleta maambukizi lilikuwa ndani ya saa 72, muulize mhudumu wa afya kuhusu PEP haraka iwezekanavyo. Majibu tendaji yanahitaji kipimo cha ufuatiliaji.",
+    aboutAnswersTitle: "Jinsi majibu yanavyochaguliwa", aboutAnswers: "Programu hupata jibu lililotayarishwa linalolingana na swali lako. Haiwezi kutoa ushauri kuhusu hali yako binafsi. Kila jibu lina kiungo cha taarifa zilizotumika kuliandika.",
+    aboutScoreTitle: "Kuhusu kundi la alama la hiari", aboutScore: "Maswali ya kwanza yanaweza kuweka majibu yako katika kundi moja kati ya manne. Maswali ya baadaye ya msaada yanaonyesha hatua zinazoweza kusaidia lakini hayabadilishi kundi. Zana haiwezi kukuambia athari ya tukio moja au uwezekano wako wa kuwa na VVU au kuvipata. Makundi haya hayajathibitishwa kwa maamuzi ya afya.",
+    aboutServicesTitle: "Kutafuta huduma", aboutServices: "Tafuta kwenye orodha ya vituo kwa jina au eneo. Unaweza pia kuona vituo vilivyo karibu. Viungo vya ramani hufungua Google Maps. Wasiliana na kituo kuthibitisha saa na huduma kabla ya kwenda.",
+    aboutCareTitle: "Wakati wa kutafuta huduma", aboutCare: "Kipimo cha VVU ndicho njia ya kujua hali yako. Ikiwa huenda ulihatarishwa kupata VVU ndani ya saa 72 zilizopita, muulize mhudumu wa afya haraka kuhusu PEP, dawa inayoweza kuzuia VVU baada ya tukio la hatari. Majibu ya kipimo yanayoonyesha uwezekano wa VVU yanahitaji ufuatiliaji.",
     aboutSources: "Majibu yanatokana na mwongozo wa VVU wa Kenya wa 2026 na taarifa za WHO kuhusu VVU:", aboutKenyaSource: "Mwongozo wa Kenya", aboutWhoSource: "Taarifa ya WHO kuhusu VVU", aboutWhoQuestions: "Maswali na majibu ya WHO",
-    aboutPilot: "Huu ni mfano wa majaribio kwa ajili ya maoni. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
-    reviewNotice: "Huu ni mfano wa majaribio. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
-    pwaError: "Vipengele vya kutumia programu bila mtandao havikuweza kuwashwa kwenye kivinjari hiki."
+    aboutPilot: "Programu hii bado inajaribiwa. Taarifa za afya, maandishi ya Kiswahili, zana ya alama, na taarifa za vituo bado zinahitaji mapitio kabla ya matumizi mapana.",
+    reviewNotice: "Programu hii bado inajaribiwa. Majibu, tafsiri, zana ya alama, na taarifa za vituo bado zinapitiwa.",
+    pwaError: "Programu hii huenda isifanye kazi bila intaneti."
   }
 };
 
@@ -465,35 +461,37 @@ function renderRiskResult(result) {
   }
   const band = text(bands[scoreBand]);
   const formatCutoff = value => value.toFixed(2);
-  const groups = [
+  const groupRanges = [
     ["Low", `${text("rangeBelow")} ${formatCutoff(cutoffs[0])}`],
     ["Medium", `${formatCutoff(cutoffs[0])} ${text("rangeToBelow")} ${formatCutoff(cutoffs[1])}`],
     ["High", `${formatCutoff(cutoffs[1])} ${text("rangeToBelow")} ${formatCutoff(cutoffs[2])}`],
     ["Highest", `${formatCutoff(cutoffs[2])} ${text("rangeOrMore")}`]
   ];
-  const groupGuide = groups.map(([name, range]) => {
+  const groupGuide = groupRanges.map(([name]) => {
     const selected = name === scoreBand;
     return `<li class="score-band score-band-${name.toLowerCase()}${selected ? " selected" : ""}">
-      <strong>${text(bands[name])}</strong><span>${range}</span>
+      <strong>${text(bands[name])}</strong>
       ${selected ? `<b class="score-band-current">${text("scoreSelected")}</b>` : ""}
     </li>`;
   }).join("");
   riskOutput.innerHTML = `<div class="result">
     <h2>${text("resultTitle")}</h2>
-    <p class="score-number">${score.toFixed(2)} <small>${text("scoreScale")}</small></p>
-    <p><strong>${text("scoreGroup")}: ${band}</strong> — ${text(`${bands[scoreBand]}Position`)}</p>
+    <p class="score-group-name">${band}</p>
     <p>${text("groupExplanation")}</p>
+    <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <section class="score-guide" aria-labelledby="scoreGuideTitle">
       <h3 id="scoreGuideTitle">${text("scoreGuideTitle")}</h3>
       <p>${text("scoreGuideIntro")}</p>
       <ol class="score-guide-grid">${groupGuide}</ol>
-      <p class="muted">${text("scoreRounding")}</p>
     </section>
-    <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <p>${text("resultDisclaimer")}</p>
     ${supportActionsHTML(Array.isArray(result.safety_action_codes) ? result.safety_action_codes : [])}
-    <details><summary>${text("modelVersion")}: ${escapeHTML(result.model_version)}</summary>
-      <p class="muted">${text("guidelineVersion")}: ${escapeHTML(result.guideline_version)}</p>
+    <details class="score-details"><summary>${text("scoreDetails")}</summary>
+      <p><strong>${text("scoreNumberLabel")}:</strong> ${score.toFixed(2)} ${text("scoreScale")}.</p>
+      <p>${text("scoreNotPercent")}</p>
+      <h3>${text("scoreRanges")}</h3>
+      <ul>${groupRanges.map(([name, range]) => `<li>${text(bands[name])}: ${range}</li>`).join("")}</ul>
+      <p class="muted">${text("scoreRounding")}</p>
     </details>
   </div>`;
   riskOutput.hidden = false;
