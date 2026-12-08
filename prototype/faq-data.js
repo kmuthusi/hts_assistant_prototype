@@ -56,7 +56,7 @@ window.HTS_FAQ = [
       en: "PrEP is medicine that helps prevent HIV. A health professional can help you decide whether it may be right for you.",
       sw: "PrEP ni dawa inayosaidia kuzuia VVU. Mhudumu wa afya anaweza kukushauri kama inaweza kukufaa."
     },
-    keywords: ["pre exposure prophylaxis", "prevention medicine", "kinga ya VVU"],
+    keywords: ["pre exposure prophylaxis", "prevention medicine", "dawa ya kinga ya VVU"],
     related: ["pep", "testing_window"],
     source: guideline(51)
   },

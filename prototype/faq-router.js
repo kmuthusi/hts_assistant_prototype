@@ -1,13 +1,59 @@
-/* Route questions only to an FAQ whose topic is represented in the query. */
+/* Match related questions to one reviewed FAQ; never compose a new answer. */
 (function (global) {
   const common = new Set([
-    "a", "about", "am", "an", "and", "are", "at", "be", "can", "could", "do", "does",
-    "for", "get", "had", "have", "how", "i", "if", "in", "is", "it", "my", "need", "of", "on",
-    "should", "the", "to", "what", "when", "where", "who", "why", "with",
-    "was", "within", "would", "you", "your", "hiv", "vvu", "test", "testing", "kipimo",
-    "kupima", "upimaji", "je", "ni", "nini", "na", "ya", "wa", "kwa",
-    "kuhusu", "ninaweza"
+    "a", "about", "am", "an", "and", "are", "as", "at", "be", "been", "can", "could",
+    "do", "does", "done", "for", "get", "getting", "had", "have", "how", "i", "if",
+    "in", "is", "it", "me", "my", "need", "of", "on", "or", "our", "please", "should",
+    "someone", "something", "the", "there", "this", "to", "what", "which", "who", "why",
+    "will", "with", "was", "would", "you", "your", "hiv", "vvu", "ni", "nini", "na",
+    "ya", "wa", "kwa", "je", "kuhusu", "ninaweza", "ninawezaje", "yangu", "yake",
+    "people", "person", "ways", "possible", "kept", "offered", "available", "using",
+    "take", "much", "then", "next", "came", "back", "up", "la", "tukio",
+    "maambukizi", "myself", "kupata"
   ]);
+  // One vocabulary is used for every curated answer and all its search phrases.
+  const concept = {
+    test: "test", tests: "test", tested: "test", testing: "test", check: "test",
+    checked: "test", screening: "test", screen: "test", kipimo: "test", vipimo: "test",
+    kupima: "test", upimaji: "test", nipime: "test", hupimwaje: "test",
+    prevent: "prevent", prevention: "prevent", preventing: "prevent", avoid: "prevent",
+    protect: "prevent", protecting: "prevent", reduce: "prevent", kujikinga: "prevent",
+    kuzuia: "prevent", kinga: "prevent", kupunguza: "prevent",
+    risk: "risk", hatari: "risk", medicine: "medicine", medication: "medicine", dawa: "medicine",
+    result: "result", results: "result", majibu: "result", negative: "negative",
+    hasi: "negative", positive: "positive", chanya: "positive", reactive: "reactive",
+    tendaji: "reactive", inconclusive: "inconclusive", indeterminate: "inconclusive",
+    unclear: "inconclusive", uncertain: "inconclusive", wazi: "inconclusive",
+    home: "home", nyumbani: "home", self: "selftest", binafsi: "selftest",
+    kujipima: "selftest", confidentiality: "privacy",
+    confidential: "privacy", private: "privacy", privacy: "privacy", consent: "privacy",
+    voluntary: "privacy", siri: "privacy", ridhaa: "privacy", hiari: "privacy",
+    where: "location", wapi: "location", near: "location", nearby: "location",
+    location: "location", clinic: "location", hospital: "location", facility: "location",
+    centre: "location", center: "location", kituo: "location",
+    when: "timing", lini: "timing", timing: "timing", window: "timing", soon: "timing",
+    long: "timing", during: "during", while: "during", wakati: "during",
+    after: "after", baada: "after", before: "before", kabla: "before",
+    often: "frequency", frequently: "frequency", frequency: "frequency", ngapi: "frequency",
+    retest: "repeat", repeat: "repeat", again: "repeat", follow: "repeat", tena: "repeat",
+    happens: "process", happen: "process", process: "process", works: "process",
+    work: "process", fanyikaje: "process", explain: "definition", meaning: "meaning",
+    mean: "meaning", means: "meaning", maana: "meaning", yanamaanisha: "meaning",
+    pregnant: "pregnancy", pregnancy: "pregnancy", antenatal: "pregnancy",
+    breastfeeding: "pregnancy", mjamzito: "pregnancy", ujauzito: "pregnancy",
+    kunyonyesha: "pregnancy", baby: "infant", infant: "infant", newborn: "infant",
+    mtoto: "infant", teenager: "adolescent", adolescent: "adolescent",
+    minor: "adolescent", kijana: "adolescent", partner: "partner", spouse: "partner",
+    family: "partner", mwenzi: "partner", familia: "partner", diagnosis: "diagnosis",
+    diagnosed: "diagnosis", confirmed: "diagnosis", kuthibitishwa: "diagnosis"
+  };
+  const singleTopic = new Set(["pep", "prep", "prevent", "inconclusive", "reactive"]);
+  const mustPreserve = new Set([
+    "prevent", "positive", "negative", "reactive", "inconclusive", "selftest", "home",
+    "pep", "prep", "pregnancy", "infant", "adolescent", "partner", "privacy",
+    "location", "exposure", "after", "before"
+  ]);
+  const indexes = new WeakMap();
 
   function normalize(value) {
     return String(value).toLowerCase().normalize("NFD")
@@ -19,7 +65,17 @@
   }
 
   function topicWords(value) {
-    return [...new Set(normalize(value).split(" ").filter(word => word && !common.has(word)))];
+    const prepared = normalize(value)
+      .replace(/\bwhat is\b/g, "definition")
+      .replace(/\bself test(?:ing)?\b/g, "selftest test")
+      .replace(/\bnon reactive\b/g, "negative")
+      .replace(/\bmara ngapi\b/g, "frequency")
+      .replace(/\byasiyo wazi\b/g, "inconclusive")
+      .replace(/\bmtoto mchanga\b/g, "infant")
+      .replace(/\bpost exposure\b/g, "after exposure")
+      .replace(/\bpre exposure\b/g, "before exposure");
+    return [...new Set(prepared.split(" ").filter(word => word && !common.has(word))
+      .map(word => concept[word] || word))];
   }
 
   function editDistance(left, right) {
@@ -37,49 +93,73 @@
     return row[right.length];
   }
 
+  function matchWord(word, words) {
+    if (words.has(word)) return word;
+    return [...words].find(candidate => word.length >= 5 && candidate.length >= 5 &&
+      editDistance(word, candidate) <= 1);
+  }
+
+  function getIndex(entries, language) {
+    let languages = indexes.get(entries);
+    if (!languages) {
+      languages = new Map();
+      indexes.set(entries, languages);
+    }
+    if (languages.has(language)) return languages.get(language);
+    const exact = new Map();
+    const documents = entries.map(entry => {
+      const keywords = Array.isArray(entry.keywords)
+        ? entry.keywords : entry.keywords[language] || [];
+      const phrases = [entry.question[language], ...keywords];
+      for (const phrase of phrases) {
+        const key = normalize(phrase);
+        if (exact.has(key) && exact.get(key) !== entry) exact.set(key, null);
+        else if (!exact.has(key)) exact.set(key, entry);
+      }
+      const tokens = phrases.map(phrase => new Set(topicWords(phrase)));
+      return { entry, phrases: tokens, vocabulary: new Set(tokens.flatMap(words => [...words])) };
+    });
+    const frequency = new Map();
+    for (const doc of documents) {
+      for (const word of doc.vocabulary) frequency.set(word, (frequency.get(word) || 0) + 1);
+    }
+    const index = { exact, documents, frequency };
+    languages.set(language, index);
+    return index;
+  }
+
   function findFaq(query, entries, language) {
     const normalized = normalize(query);
     if (!normalized) return null;
-    const exact = entries.filter(entry => {
-      const keywords = Array.isArray(entry.keywords)
-        ? entry.keywords : entry.keywords[language] || [];
-      return normalized === normalize(entry.question[language]) ||
-        keywords.some(keyword => normalized === normalize(keyword));
-    });
-    if (exact.length) return exact.length === 1 ? exact[0] : null;
+    const { exact, documents, frequency } = getIndex(entries, language);
+    if (exact.has(normalized)) return exact.get(normalized);
 
     const words = topicWords(query);
     if (!words.length) return null;
+    if (words.includes("pep") && words.includes("prep")) return null;
+    if (words.includes("pregnancy") && (words.includes("pep") || words.includes("prep")) &&
+        !words.includes("test")) return null;
+    // A single positive screening test must not be treated as a confirmed diagnosis.
+    if (words.includes("positive") && words.includes("test") && words.includes("after") &&
+        !words.includes("diagnosis") && !words.includes("reactive")) return null;
 
-    const candidates = entries.map(entry => {
-      const keywords = Array.isArray(entry.keywords)
-        ? entry.keywords : entry.keywords[language] || [];
-      // Match against one complete curated phrase. Combining words from separate
-      // phrases made "self-testing" tie with "positive self-test".
-      const phrases = [entry.question[language], ...keywords];
-      const scores = phrases.map(phrase => {
-        const phraseWords = topicWords(phrase);
-        if (!phraseWords.length) return null;
-        let score = 0;
-        const matched = new Set();
-        for (const word of words) {
-          const exact = phraseWords.find(candidate => candidate === word);
-          const close = exact || phraseWords.find(candidate =>
-            word.length >= 5 && candidate.length >= 5 && editDistance(word, candidate) <= 1);
-          if (!close) return null;
-          matched.add(close);
-          score += exact ? 4 : 1;
-        }
-        // A phrase with an unmentioned qualifier is a weaker match. For example,
-        // "positive self-test" should not win for a question about self-testing.
-        const coverage = matched.size / phraseWords.length;
-        return coverage >= 2 / 3 ? score - 2 * (phraseWords.length - matched.size) : null;
-      }).filter(score => score !== null && score >= 4);
-      return scores.length ? { entry, score: Math.max(...scores) } : null;
+    const candidates = documents.map(doc => {
+      if (words.some(word => mustPreserve.has(word) && !matchWord(word, doc.vocabulary))) return null;
+      const matched = words.filter(word => matchWord(word, doc.vocabulary));
+      const coverage = matched.length / words.length;
+      if (coverage < (words.length <= 2 ? 1 : 2 / 3)) return null;
+      if (matched.length < 2 && !singleTopic.has(words[0])) return null;
+      const rarity = matched.reduce((total, word) =>
+        total + 1 + Math.log((entries.length + 1) / ((frequency.get(word) || 0) + 1)), 0);
+      const phraseFit = Math.max(0, ...doc.phrases.map(phrase => {
+        const overlap = words.filter(word => matchWord(word, phrase)).length;
+        return phrase.size ? (overlap / words.length + overlap / phrase.size) / 2 : 0;
+      }));
+      return { entry: doc.entry, score: coverage * 100 + rarity * 2 + phraseFit * 30 };
     }).filter(Boolean).sort((left, right) => right.score - left.score);
 
-    // A tie means the question does not distinguish between two curated answers.
-    return candidates.length && (candidates.length === 1 || candidates[0].score > candidates[1].score)
+    // A close second match means the question needs clarification or a new FAQ.
+    return candidates.length && (candidates.length === 1 || candidates[0].score - candidates[1].score >= 4)
       ? candidates[0].entry : null;
   }
 

@@ -37,7 +37,7 @@
     <p class="section-intro" data-i18n="faqIntro">Ask about HIV prevention, testing, self-testing, PEP, PrEP, or what to do after a test result.</p>
     <form id="faqForm" class="composer">
       <label class="sr-only" for="faqQuery" data-i18n="faqPlaceholder">Type a question</label>
-      <input id="faqQuery" type="search" autocomplete="off" data-i18n-placeholder="faqPlaceholder" placeholder="Type a question">
+      <input id="faqQuery" type="search" autocomplete="off" maxlength="300" data-i18n-placeholder="faqPlaceholder" placeholder="Type a question">
       <button type="submit" data-i18n="searchButton">Search</button>
     </form>
     <div id="chat" class="chat" aria-live="polite"></div>
@@ -126,7 +126,7 @@ const translations = {
     greetingTitle: "What would you like to know?",
     greeting: "Type your HIV testing question above. Answers come from a curated summary of Kenya's 2026 guidance.",
     noMatchTitle: "No close answer found",
-    noMatch: "I don't have a reliable answer to that question yet. Try different wording or speak with an HIV testing provider.",
+    noMatch: "I cannot match that question to one reviewed answer. Try asking about one topic at a time, or speak with an HIV testing provider.",
     related: "Related questions",
     helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks. Your anonymous feedback was recorded.",
     feedbackError: "Feedback could not be sent right now.",
@@ -183,7 +183,7 @@ const translations = {
     greetingTitle: "Ungependa kujua nini?",
     greeting: "Andika swali lako kuhusu upimaji wa VVU hapo juu. Majibu yanatokana na muhtasari wa mwongozo wa Kenya wa 2026.",
     noMatchTitle: "Hakuna jibu linalofanana",
-    noMatch: "Sina jibu la kuaminika kwa swali hilo kwa sasa. Jaribu maneno mengine au zungumza na mhudumu wa upimaji wa VVU.",
+    noMatch: "Siwezi kulinganisha swali hilo na jibu moja lililopitiwa. Uliza kuhusu mada moja kwa wakati mmoja, au zungumza na mhudumu wa upimaji wa VVU.",
     related: "Maswali yanayohusiana",
     helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante. Maoni yako yasiyotambulisha yamepokelewa.",
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
