@@ -165,6 +165,8 @@
         !words.includes("diagnosis") && !words.includes("reactive")) return null;
 
     const candidates = documents.map(doc => {
+      if (doc.entry.id === "negative_self_test" &&
+          !words.includes("selftest") && !words.includes("home")) return null;
       if (words.some(word => mustPreserve.has(word) && !matchWord(word, doc.vocabulary))) return null;
       const matched = words.filter(word => matchWord(word, doc.vocabulary));
       const coverage = matched.length / words.length;

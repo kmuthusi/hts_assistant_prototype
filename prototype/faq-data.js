@@ -4,6 +4,11 @@ const WHO_HIV_SOURCE = {
   sw: "WHO: taarifa kuhusu VVU na UKIMWI (2026)",
   url: "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
 };
+const WHO_HIV_QA = {
+  en: "WHO HIV and AIDS questions and answers",
+  sw: "WHO: maswali na majibu kuhusu VVU na UKIMWI",
+  url: "https://www.who.int/news-room/questions-and-answers/item/hiv-aids"
+};
 function guideline(page) {
   return { en: `Kenya integrated HIV guidelines (2026), PDF p. ${page}`,
     sw: `Mwongozo jumuishi wa VVU wa Kenya (2026), ukurasa wa PDF ${page}`,
@@ -13,6 +18,9 @@ function faq(id, question, answer, keywords, related, page) {
   const pages = Array.isArray(page) ? page : [page];
   return { id, question, answer, keywords, related,
     source: guideline(pages[0]), sources: pages.map(guideline) };
+}
+function whoFaq(id, question, answer, keywords, related) {
+  return { id, question, answer, keywords, related, source: WHO_HIV_QA };
 }
 window.HTS_FAQ = [
   {
@@ -78,10 +86,49 @@ window.HTS_FAQ = [
       en: "Children can acquire HIV during pregnancy, birth or breastfeeding. A child who may have been exposed needs testing suited to their age; a baby may need tests different from an adult's. Children confirmed to have HIV can receive antiretroviral treatment and regular care. Speak with a child health provider about testing, prevention and treatment for a particular child.",
       sw: "Watoto wanaweza kupata VVU wakati wa ujauzito, kujifungua au kunyonyesha. Mtoto ambaye huenda ameathiriwa anahitaji kipimo kinachofaa umri wake; mtoto mchanga anaweza kuhitaji vipimo tofauti na vya mtu mzima. Watoto waliothibitishwa kuwa na VVU wanaweza kupata dawa za kupunguza makali ya virusi na huduma za mara kwa mara. Zungumza na mhudumu wa afya ya mtoto kuhusu upimaji, kinga na matibabu kwa mtoto husika."
     },
-    keywords: ["HIV in children", "children with HIV", "child with HIV", "paediatric HIV", "pediatric HIV", "HIV in kids", "VVU kwa watoto", "watoto wenye VVU", "VVU kwa mtoto"],
+    keywords: ["HIV in children", "children and HIV", "children with HIV", "child with HIV", "paediatric HIV", "pediatric HIV", "HIV in kids", "VVU kwa watoto", "watoto wenye VVU", "VVU kwa mtoto"],
     related: ["infant_testing", "pregnancy_testing", "hiv_treatment"],
     source: guideline(76), sources: [guideline(76), WHO_HIV_SOURCE]
   },
+  whoFaq("hiv_aids_difference", {en:"What is the difference between HIV and AIDS?",sw:"Kuna tofauti gani kati ya VVU na UKIMWI?"},
+    {en:"HIV is the virus that weakens the immune system. AIDS describes the most advanced stage of HIV infection. Having HIV does not mean someone has AIDS. With effective treatment, many people living with HIV do not progress to AIDS.",sw:"VVU ni virusi vinavyodhoofisha kinga ya mwili. UKIMWI ni hatua ya juu zaidi ya maambukizi ya VVU. Kuwa na VVU hakumaanishi mtu ana UKIMWI. Kwa matibabu yanayofaa, watu wengi wenye VVU hawafikii hatua ya UKIMWI."},
+    ["HIV versus AIDS", "HIV and AIDS difference", "difference between HIV and AIDS", "is HIV the same as AIDS", "VVU na UKIMWI tofauti", "tofauti ya VVU na UKIMWI"], ["hiv_basics", "hiv_treatment"]),
+  whoFaq("casual_contact", {en:"Can HIV spread through everyday contact?",sw:"Je, VVU huenea kwa kugusana kawaida?"},
+    {en:"No. HIV does not spread through hugging, handshakes, sharing food or water, or ordinary social contact. It spreads through specific body fluids and exposures. If you are concerned about a particular exposure, speak with a health professional.",sw:"Hapana. VVU havienei kwa kukumbatiana, kupeana mikono, kushiriki chakula au maji, au kugusana kawaida. Vinaenea kupitia majimaji fulani ya mwili na matukio maalum. Ikiwa una wasiwasi kuhusu tukio fulani, zungumza na mhudumu wa afya."},
+    ["HIV from kissing", "HIV from sharing food", "HIV from hugging", "HIV from toilet seats", "HIV casual contact", "can I get HIV from kissing or sharing food", "VVU kwa kubusiana", "VVU kwa kushiriki chakula", "VVU kwa kukumbatiana"], ["hiv_transmission", "hiv_basics"]),
+  whoFaq("undetectable", {en:"What does undetectable mean for HIV?",sw:"VVU visivyoonekana kwenye kipimo cha wingi wa virusi maana yake nini?"},
+    {en:"Undetectable means HIV treatment has lowered the amount of virus in the blood below the level a standard viral-load test can detect. A person who takes treatment and maintains an undetectable viral load will not transmit HIV through sex (U=U). Undetectable does not mean cured; keep taking treatment and follow the provider's monitoring plan.",sw:"Kutokuonekana kwenye kipimo kunamaanisha matibabu yamepunguza kiwango cha VVU kwenye damu hadi kipimo cha kawaida cha wingi wa virusi hakiwezi kuvigundua. Mtu anayetumia matibabu na kudumisha kiwango hicho hawezi kuambukiza VVU kwa njia ya ngono (U=U). Haimaanishi amepona; aendelee na dawa na ufuatiliaji wa mhudumu."},
+    ["undetectable HIV", "U=U", "undetectable untransmittable", "can undetectable HIV spread through sex", "can someone with an undetectable viral load pass HIV through sex", "virusi visivyoonekana", "VVU visivyoonekana", "U sawa U"], ["viral_load", "hiv_treatment", "hiv_transmission"]),
+  whoFaq("viral_load", {en:"What is an HIV viral-load test?",sw:"Kipimo cha wingi wa virusi vya VVU ni nini?"},
+    {en:"A viral-load test measures how much HIV is in a person's blood. Providers use it to check how well HIV treatment is working. It is different from a routine HIV test used to learn whether someone has HIV. Ask your provider to explain your own result.",sw:"Kipimo cha wingi wa virusi hupima kiwango cha VVU kwenye damu ya mtu. Wahudumu hukitumia kufuatilia jinsi matibabu yanavyofanya kazi. Ni tofauti na kipimo cha kawaida cha kujua kama mtu ana VVU. Muulize mhudumu wako akueleze majibu yako."},
+    ["HIV viral load", "viral load test", "what is viral load", "HIV virus level", "wingi wa virusi", "kipimo cha wingi wa virusi"], ["undetectable", "hiv_treatment"]),
+  whoFaq("treatment_adherence", {en:"Why is it important to keep taking HIV treatment?",sw:"Kwa nini ni muhimu kuendelea kutumia dawa za VVU?"},
+    {en:"Taking antiretroviral treatment as prescribed helps keep HIV controlled and protects health. If you miss a dose or have trouble taking treatment, contact your treatment provider or pharmacist for advice about your specific medicines; do not guess at a replacement schedule.",sw:"Kutumia dawa za kupunguza makali ya VVU kama ulivyoelekezwa husaidia kudhibiti virusi na kulinda afya. Ukisahau dozi au una shida kutumia dawa, wasiliana na mhudumu wako au mfamasia kwa ushauri kuhusu dawa zako; usibuni ratiba nyingine mwenyewe."},
+    ["missed HIV dose", "missed ART dose", "taking HIV medication", "staying on HIV treatment", "HIV treatment adherence", "nimesahau dozi ya VVU", "kuendelea na dawa za VVU"], ["hiv_treatment", "viral_load"]),
+  whoFaq("pregnancy_prevention", {en:"Can HIV pass from a mother to a baby?",sw:"Je, VVU vinaweza kutoka kwa mama kwenda kwa mtoto?"},
+    {en:"HIV can pass during pregnancy, birth or breastfeeding. HIV testing, prompt treatment for a mother living with HIV, and care for the baby can greatly reduce this risk. A maternal and child health provider can make a testing and care plan for the family.",sw:"VVU vinaweza kutoka kwa mama kwenda kwa mtoto wakati wa ujauzito, kujifungua au kunyonyesha. Upimaji, matibabu ya mapema kwa mama mwenye VVU, na huduma kwa mtoto vinaweza kupunguza hatari hii sana. Mhudumu wa afya ya mama na mtoto anaweza kupanga upimaji na huduma kwa familia."},
+    ["mother to child HIV", "HIV during pregnancy and breastfeeding", "HIV to baby during pregnancy", "prevent HIV in baby", "vertical transmission HIV", "VVU kutoka mama kwenda mtoto", "VVU wakati wa ujauzito na kunyonyesha"], ["pregnancy_testing", "infant_testing", "hiv_children"]),
+  whoFaq("family_planning", {en:"Can someone living with HIV plan to have a baby?",sw:"Je, mtu mwenye VVU anaweza kupanga kupata mtoto?"},
+    {en:"Yes. Someone living with HIV can discuss pregnancy plans with a health provider. HIV treatment and appropriate care during pregnancy and after birth greatly reduce the chance of passing HIV to a baby. A provider can help plan testing, treatment and infant care for your circumstances.",sw:"Ndiyo. Mtu mwenye VVU anaweza kujadili mpango wa kupata mtoto na mhudumu wa afya. Matibabu ya VVU na huduma zinazofaa wakati wa ujauzito na baada ya kujifungua hupunguza sana uwezekano wa kumwambukiza mtoto. Mhudumu anaweza kupanga upimaji, matibabu na huduma ya mtoto kulingana na hali yako."},
+    ["have a baby with HIV", "can I have children if I have HIV", "pregnancy planning with HIV", "fertility and HIV", "kupata mtoto nikiwa na VVU", "kupanga ujauzito na VVU"], ["pregnancy_prevention", "pregnancy_testing", "hiv_treatment"]),
+  whoFaq("condoms", {en:"Do condoms help prevent HIV?",sw:"Je, kondomu husaidia kuzuia VVU?"},
+    {en:"Yes. Condoms used correctly and consistently reduce the chance of HIV passing during sex. They also help prevent other sexually transmitted infections. A health professional can discuss condoms alongside other prevention options such as PrEP.",sw:"Ndiyo. Kondomu zikitumiwa kwa usahihi kila wakati hupunguza uwezekano wa maambukizi ya VVU wakati wa ngono. Pia husaidia kuzuia maambukizi mengine ya ngono. Mhudumu wa afya anaweza kujadili kondomu pamoja na kinga nyingine kama PrEP."},
+    ["condoms and HIV", "do condoms prevent HIV", "HIV condom protection", "kondomu na VVU", "kondomu kuzuia VVU"], ["hiv_prevention", "prep"]),
+  whoFaq("hiv_and_stis", {en:"How are HIV and other sexually transmitted infections related?",sw:"VVU na maambukizi mengine ya ngono vinahusianaje?"},
+    {en:"Having another sexually transmitted infection can increase the chance of getting or passing HIV. Testing and treatment for STIs, condoms, and HIV prevention services can help. A clinician can advise on symptoms or testing for a particular STI.",sw:"Kuwa na maambukizi mengine ya ngono kunaweza kuongeza uwezekano wa kupata au kuambukiza VVU. Upimaji na matibabu ya maambukizi ya ngono, kondomu, na huduma za kinga ya VVU vinaweza kusaidia. Mhudumu anaweza kushauri kuhusu dalili au kipimo cha maambukizi fulani."},
+    ["HIV and STIs", "HIV and sexually transmitted infections", "HIV and other STDs", "does an STI increase HIV risk", "VVU na magonjwa ya ngono", "VVU na maambukizi ya ngono"], ["hiv_prevention", "condoms"]),
+  whoFaq("needle_safety", {en:"Can sharing needles pass HIV?",sw:"Je, kushiriki sindano kunaweza kuambukiza VVU?"},
+    {en:"Yes. Sharing needles, syringes or other injecting equipment can pass HIV through blood. Using sterile equipment each time helps prevent infection. If a possible exposure was recent, seek prompt medical advice about PEP.",sw:"Ndiyo. Kushiriki sindano au vifaa vingine vya kudungia kunaweza kuambukiza VVU kupitia damu. Kutumia vifaa safi kila mara husaidia kuzuia maambukizi. Ikiwa tukio la hatari lilikuwa la karibuni, tafuta ushauri wa haraka kuhusu PEP."},
+    ["HIV from sharing needles", "sharing syringes HIV", "needle safety HIV", "HIV injection equipment", "VVU kwa kushiriki sindano", "sindano na VVU"], ["hiv_transmission", "pep"]),
+  whoFaq("prep_eligibility", {en:"Who might benefit from PrEP?",sw:"Nani anaweza kufaidika na PrEP?"},
+    {en:"PrEP may help someone who does not have HIV and has an ongoing chance of exposure. A health professional can discuss your circumstances, confirm your HIV status, and explain the available options and follow-up testing. PrEP is for prevention, not treatment of HIV.",sw:"PrEP inaweza kumsaidia mtu asiye na VVU ambaye ana uwezekano unaoendelea wa kupata maambukizi. Mhudumu wa afya anaweza kujadili hali yako, kuthibitisha hali yako ya VVU, na kueleza chaguo na vipimo vya ufuatiliaji. PrEP ni kinga, si matibabu ya VVU."},
+    ["who should take PrEP", "am I eligible for PrEP", "PrEP eligibility", "who needs PrEP", "nani anafaa kutumia PrEP", "nani anahitaji PrEP"], ["prep", "prep_testing", "hiv_prevention"]),
+  whoFaq("stigma_support", {en:"Where can I get support about HIV stigma or worry?",sw:"Ninaweza kupata wapi msaada kuhusu unyanyapaa wa VVU?"},
+    {en:"HIV-related worry, stigma or discrimination can make it harder to seek care. You can ask a trusted health provider or community service for confidential counselling and support. You deserve respectful care. If you are worried about your safety when sharing your status, ask a provider to help plan a safe next step.",sw:"Wasiwasi, unyanyapaa au ubaguzi kuhusu VVU unaweza kufanya iwe vigumu kutafuta huduma. Unaweza kuomba ushauri na msaada wa siri kutoka kwa mhudumu unayemwamini au huduma ya jamii. Unastahili huduma yenye heshima. Ikiwa una wasiwasi kuhusu usalama wako unapotoa taarifa ya hali yako, muombe mhudumu akusaidie kupanga hatua salama."},
+    ["HIV stigma", "HIV discrimination", "HIV counselling support", "afraid to tell someone about HIV", "unyanyapaa wa VVU", "ubaguzi wa VVU", "msaada kuhusu VVU"], ["voluntary_private", "partner_testing", "where_test"]),
+  whoFaq("hiv_vaccine", {en:"Is there an HIV vaccine?",sw:"Je, kuna chanjo ya VVU?"},
+    {en:"There is currently no vaccine available to prevent HIV. Prevention options include condoms, PrEP, PEP after a recent possible exposure, and treatment that maintains an undetectable viral load for people living with HIV. Ask a provider which options fit your situation.",sw:"Kwa sasa hakuna chanjo inayopatikana ya kuzuia VVU. Njia za kinga ni pamoja na kondomu, PrEP, PEP baada ya tukio la karibuni la hatari, na matibabu yanayodumisha kiwango cha virusi kisichoonekana kwa watu wenye VVU. Muulize mhudumu njia zinazokufaa."},
+    ["HIV vaccine", "vaccine for HIV", "HIV vaccination", "chanjo ya VVU", "kuna chanjo ya VVU"], ["hiv_prevention", "prep", "pep"]),
   faq("hiv_testing_basics", {en:"What is HIV testing?",sw:"Upimaji wa VVU ni nini?"},
     {en:"HIV testing uses tests to find out whether you have HIV. In Kenya it is voluntary: a provider asks for your consent, explains your result, and connects you to prevention or care. You can get tested at a health facility or through community services.",sw:"Upimaji wa VVU hutumia vipimo kujua kama una VVU. Nchini Kenya upimaji ni wa hiari: mhudumu huomba ridhaa yako, hueleza majibu, na kukuunganisha na huduma za kinga au matibabu. Unaweza kupima katika kituo cha afya au kupitia huduma za jamii."},
     ["HIV testing", "HIV test", "what is an HIV test", "what's an HIV test", "why should I test for HIV", "why get an HIV test", "upimaji wa VVU", "kipimo cha VVU ni nini", "kwa nini nipime VVU"],
@@ -100,7 +147,7 @@ window.HTS_FAQ = [
       en: "If you may have been exposed recently, get tested now and tell the provider when it happened. For a recent high-risk exposure, the guideline recommends another test after four weeks and further follow-up under the national schedule. An early test can miss infection. If exposure was within 72 hours, seek urgent advice about PEP.",
       sw: "Ikiwa huenda ulipata VVU hivi karibuni, pima sasa na umwambie mhudumu ilitokea lini. Kwa tukio la hatari kubwa la karibuni, mwongozo unapendekeza kupima tena baada ya wiki nne na kufuata ratiba ya kitaifa. Kipimo cha mapema kinaweza kukosa maambukizi. Ikiwa ni ndani ya saa 72, tafuta ushauri wa haraka kuhusu PEP."
     },
-    keywords: ["window period", "test timing", "when to test", "test after exposure", "retest after exposure", "how soon can i test after exposure", "lini kupima VVU", "kipindi cha dirisha", "muda wa kupima"],
+    keywords: ["window period", "test timing", "when to test", "test after exposure", "retest after exposure", "how soon can i test after exposure", "when will an HIV test be accurate", "HIV test accuracy after exposure", "lini kupima VVU", "kipindi cha dirisha", "muda wa kupima"],
     related: ["pep", "self_test"],
     source: guideline(38)
   },
@@ -114,7 +161,7 @@ window.HTS_FAQ = [
       en: "PEP is medicine that may help prevent HIV after a possible exposure. If you think you may need it, contact a health professional as soon as possible; it needs to be started within 72 hours.",
       sw: "PEP ni dawa inayoweza kusaidia kuzuia VVU baada ya uwezekano wa kupata VVU. Ikiwa unafikiri unaweza kuihitaji, wasiliana na mhudumu wa afya haraka iwezekanavyo; inapaswa kuanzishwa ndani ya saa 72."
     },
-    keywords: ["pep", "post exposure prophylaxis", "after exposure", "recent exposure", "exposed within 72 hours", "i need pep after exposure", "should i take pep after exposure", "dawa ya pep", "baada ya kupata VVU", "ndani ya saa 72"],
+    keywords: ["pep", "post exposure prophylaxis", "after exposure", "recent exposure", "exposed within 72 hours", "i need pep after exposure", "should i take pep after exposure", "I may have been exposed yesterday what should I do", "possible HIV exposure yesterday", "dawa ya pep", "baada ya kupata VVU", "ndani ya saa 72"],
     related: ["testing_window", "prep"],
     source: guideline(48)
   },
@@ -186,6 +233,9 @@ window.HTS_FAQ = [
   faq("negative_test", {en:"What does a negative HIV test mean?",sw:"Majibu hasi ya kipimo cha VVU yanamaanisha nini?"},
     {en:"A negative result means HIV was not detected by that test. If exposure was recent, a provider may recommend repeat testing because an early infection can be missed. Ask about prevention options such as condoms or PrEP if you have ongoing exposure.",sw:"Majibu hasi yanamaanisha kipimo hicho hakikugundua VVU. Ikiwa tukio la hatari lilikuwa la karibuni, mhudumu anaweza kupendekeza kupima tena kwa sababu maambukizi ya mwanzo yanaweza kukosekana. Uliza kuhusu kinga kama kondomu au PrEP ikiwa hatari inaendelea."},
     ["negative result", "negative test", "tested negative", "non reactive", "hasi", "majibu hasi"], ["testing_window", "prep"], 39),
+  faq("negative_self_test", {en:"What does a negative HIV self-test mean?",sw:"Majibu hasi ya kujipima VVU yanamaanisha nini?"},
+    {en:"A negative self-test means the kit did not detect HIV at the time you used it. A recent infection may not show yet, so a negative result after a recent exposure may need repeat testing. Follow the kit instructions and ask a testing provider when to test again; seek prompt PEP advice if a possible exposure was within 72 hours.",sw:"Majibu hasi ya kujipima yanamaanisha kifaa hakikugundua VVU wakati ulipotumia. Maambukizi ya karibuni yanaweza yasionekane bado, hivyo huenda ukahitaji kupima tena. Fuata maelekezo ya kifaa na muulize mhudumu lini urudie kipimo; tafuta ushauri wa haraka kuhusu PEP ikiwa tukio la hatari lilikuwa ndani ya saa 72."},
+    ["negative self test", "negative HIV self-test", "negative home HIV test", "what does a negative self test mean", "majibu hasi ya kujipima", "kipimo binafsi hasi"], ["testing_window", "negative_test", "self_test"], [36, 38]),
   faq("positive_result_meaning", {en:"What does a positive HIV test result mean?",sw:"Majibu chanya ya kipimo cha VVU yanamaanisha nini?"},
     {en:"A provider reports an HIV-positive diagnosis after Kenya's national testing sequence confirms the result. One reactive screening test alone is not enough. Ask the provider to explain which tests were done and how to access care. If this was a self-test, see the related answer about a reactive self-test.",sw:"Mhudumu hutoa utambuzi wa kuwa na VVU baada ya utaratibu wa kitaifa wa upimaji kuthibitisha majibu. Kipimo kimoja chenye majibu tendaji hakitoshi. Muulize mhudumu ni vipimo gani vilifanywa na jinsi ya kupata huduma. Ikiwa ulijipima, soma jibu linalohusiana kuhusu majibu tendaji ya kujipima."},
     ["positive hiv test result", "positive hiv test mean", "tested positive for hiv", "majibu chanya ya kipimo cha vvu"], ["reactive_test", "positive_test"], 41),

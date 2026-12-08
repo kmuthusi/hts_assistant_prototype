@@ -17,16 +17,17 @@ Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model i
 
 ## Curated HIV testing answers
 
-The testing and prevention FAQs summarize the supplied *Kenya Integrated Guidelines on the Treatment and Prevention of HIV, STI and VH* (2026), especially HIV Testing Services on PDF pages 35–47, PEP on page 48, PrEP on page 51, and child care on page 76. The HIV basics, transmission, symptoms, treatment and cure answers summarize the [WHO HIV and AIDS fact sheet](https://www.who.int/news-room/fact-sheets/detail/hiv-aids). Every answer links to its source. The attached local PDF was the source used for guideline review; it is not included in this repository.
+The testing and prevention FAQs summarize the supplied *Kenya Integrated Guidelines on the Treatment and Prevention of HIV, STI and VH* (2026), especially HIV Testing Services on PDF pages 35–47, PEP on page 48, PrEP on page 51, and child care on page 76. Other public answers summarize the [WHO HIV and AIDS fact sheet](https://www.who.int/news-room/fact-sheets/detail/hiv-aids) and [WHO HIV questions and answers](https://www.who.int/news-room/questions-and-answers/item/hiv-aids). Every answer links to its source. The attached local PDF was the source used for guideline review; it is not included in this repository.
 
 The supported answer concepts are:
 
 | Area | Curated answer IDs |
 | --- | --- |
-| HIV, transmission, treatment and prevention | `hiv_basics`, `hiv_transmission`, `hiv_symptoms`, `hiv_treatment`, `hiv_cure`, `hiv_children`, `hiv_prevention`, `pep`, `prep` |
+| HIV, transmission and prevention | `hiv_basics`, `hiv_aids_difference`, `hiv_transmission`, `casual_contact`, `hiv_prevention`, `condoms`, `hiv_and_stis`, `needle_safety`, `hiv_vaccine`, `pep`, `prep`, `prep_eligibility` |
+| Symptoms, treatment and support | `hiv_symptoms`, `hiv_treatment`, `hiv_cure`, `treatment_adherence`, `viral_load`, `undetectable`, `stigma_support` |
 | Testing fundamentals | `hiv_testing_basics`, `testing_process`, `where_test`, `voluntary_private`, `self_test`, `testing_window`, `routine_retesting` |
-| Test results | `negative_test`, `reactive_test`, `inconclusive_test`, `positive_result_meaning`, `positive_test` |
-| People and relationships | `pregnancy_testing`, `infant_testing`, `adolescent_testing`, `partner_testing` |
+| Test results | `negative_test`, `negative_self_test`, `reactive_test`, `inconclusive_test`, `positive_result_meaning`, `positive_test` |
+| People and relationships | `hiv_children`, `pregnancy_testing`, `pregnancy_prevention`, `family_planning`, `infant_testing`, `adolescent_testing`, `partner_testing` |
 | Testing while using prevention medicine | `prep_testing`, `pep_testing` |
 
 Each ID maps to one fixed answer and its cited source. The shared router recognizes curated phrases and related wording; its test matrix includes every answer concept. Mixed, personal, or unsupported questions receive a fallback. The app does not retrieve guideline passages or generate new answers. No finite FAQ can cover every possible question. Clinical and Kiswahili review are still required before public deployment.
