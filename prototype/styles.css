@@ -79,12 +79,13 @@ input::placeholder { color: #6b818c; }
 #riskForm > button { margin-top: 26px; }
 .result { background: #f0f8f7; border: 1px solid #c8e1df; border-left: 6px solid #0b7980; border-radius: 15px; padding: clamp(20px, 3vw, 30px); }
 .result h2 { margin-top: 0; }
-.score-group-name { font-size: clamp(2.4rem, 7vw, 3.8rem); color: #0b5e69; font-weight: 800; line-height: 1.05; margin: .35em 0; letter-spacing: -.04em; }
+.score-number { font-size: clamp(2.5rem, 7vw, 4rem); color: #0b5e69; font-weight: 800; line-height: 1.05; margin: .35em 0; letter-spacing: -.04em; }
+.score-number small { color: #3b6570; font-size: 1rem; font-weight: 550; letter-spacing: 0; }
 .score-guide { margin: 24px 0; padding: 20px 0 0; border-top: 1px solid #cddfdf; }
 .score-guide h3 { margin: 0 0 6px; }
 .score-guide > p { margin: 0 0 14px; }
 .score-guide-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 0 0 12px; list-style: none; }
-.score-band { min-width: 0; min-height: 76px; padding: 14px; border: 1px solid; border-radius: 13px; color: #173449; }
+.score-band { min-width: 0; min-height: 110px; padding: 14px; border: 1px solid; border-radius: 13px; color: #173449; }
 .score-band strong, .score-band span { display: block; }
 .score-band strong { margin-bottom: 6px; }
 .score-band span { font-size: .9rem; line-height: 1.4; }
@@ -94,7 +95,6 @@ input::placeholder { color: #6b818c; }
 .score-band-highest { background: #f6e8f0; border-color: #c8a2b6; }
 .score-band.selected { outline: 3px solid #173449; outline-offset: 2px; }
 .score-band-current { display: inline-block; margin-top: 8px; font-size: .79rem; }
-.score-details h3 { font-size: 1rem; margin-bottom: 6px; }
 .result details { margin-top: 22px; padding-top: 14px; border-top: 1px solid #d0e2e2; color: #476773; }
 .result summary { cursor: pointer; }
 .result ul { padding-left: 22px; }

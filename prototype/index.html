@@ -173,11 +173,12 @@ const translations = {
     exposureLabel: "I may have been exposed to HIV in the past 72 hours", reactiveLabel: "My HIV test showed a possible positive result (reactive)",
     inconclusiveLabel: "My HIV test result was unclear (inconclusive)", violenceLabel: "I want support after sexual or gender-based violence",
     skip: "Skip this question", estimateButton: "See my score group", preparing: "Finding your score group…",
-    resultTitle: "Your score group", scoreScale: "model points on a 0–100 scale", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
-    answeredCount: "Questions answered", groupExplanation: "This group compares your answers with patterns in past HIV test records. It is not your chance of having HIV.",
-    scoreGuideTitle: "The four score groups", scoreGuideIntro: "The outline shows your group. These labels compare model scores; they are not medical risk levels.",
+    resultTitle: "Your experimental model score", scoreScale: "model points", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
+    answeredCount: "Questions answered", groupExplanation: "A higher group means a higher model score for patterns in past HIV test records. It does not tell you your HIV status or personal chance of getting HIV.",
+    scoreGuideTitle: "How to read your score", scoreGuideIntro: "These ranges show model-score points. The outlined group contains your score.",
     rangeBelow: "Below", rangeToBelow: "to below", rangeOrMore: "or more", scoreSelected: "Your group",
-    scoreDetails: "See the number behind this group", scoreNumberLabel: "Model score", scoreNotPercent: "This number is not a percentage chance of having HIV.", scoreRanges: "How the groups are divided", scoreRounding: "The number shown is rounded; the group uses the full score. These cutoffs have not been checked for health decisions.",
+    scoreNotPercent: "This number is not a percentage chance of having HIV.", scoreRounding: "The number shown is rounded; the group uses the full score. These cutoffs have not been checked for health decisions.",
+    lowPosition: "First of four score ranges", mediumPosition: "Second of four score ranges", highPosition: "Third of four score ranges", highestPosition: "Fourth of four score ranges",
     riskNoAnswers: "Answer a question in the first two sections to see a score group, or choose a situation for helpful next steps.",
     supportOnlyTitle: "Helpful next steps",
     supportOnlyIntro: "You can get information about these topics without answering the model questions.",
@@ -244,11 +245,12 @@ const translations = {
     exposureLabel: "Huenda nilipata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Kipimo changu kilionyesha uwezekano wa kuwa na VVU (majibu tendaji)",
     inconclusiveLabel: "Majibu ya kipimo changu cha VVU hayakuwa wazi", violenceLabel: "Nahitaji msaada baada ya ukatili wa kingono au kijinsia",
     skip: "Ruka swali hili", estimateButton: "Ona kundi langu la alama", preparing: "Tunatafuta kundi lako la alama…",
-    resultTitle: "Kundi lako la alama", scoreScale: "alama za modeli kwenye kipimo cha 0 hadi 100", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
-    answeredCount: "Maswali yaliyojibiwa", groupExplanation: "Kundi hili linalinganisha majibu yako na matokeo kwenye rekodi za zamani za vipimo vya VVU. Si uwezekano wako wa kuwa na VVU.",
-    scoreGuideTitle: "Makundi manne ya alama", scoreGuideIntro: "Mpaka mnene unaonyesha kundi lako. Majina haya yanalinganisha alama za modeli; si viwango vya hatari vya kitabibu.",
+    resultTitle: "Alama yako ya modeli ya majaribio", scoreScale: "alama za modeli", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
+    answeredCount: "Maswali yaliyojibiwa", groupExplanation: "Kundi la juu linamaanisha alama ya juu ya modeli kwa mifumo ya rekodi za zamani za vipimo vya VVU. Halikuambii hali yako ya VVU au uwezekano wako binafsi wa kuvipata.",
+    scoreGuideTitle: "Jinsi ya kuelewa alama yako", scoreGuideIntro: "Viwango hivi vinaonyesha alama za modeli. Kundi lenye mpaka mnene lina alama yako.",
     rangeBelow: "Chini ya", rangeToBelow: "hadi chini ya", rangeOrMore: "au zaidi", scoreSelected: "Kundi lako",
-    scoreDetails: "Ona nambari iliyotumika kupanga kundi hili", scoreNumberLabel: "Alama ya modeli", scoreNotPercent: "Nambari hii si asilimia ya uwezekano wako wa kuwa na VVU.", scoreRanges: "Jinsi makundi yalivyogawanywa", scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kwa maamuzi ya afya.",
+    scoreNotPercent: "Nambari hii si asilimia ya uwezekano wako wa kuwa na VVU.", scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kwa maamuzi ya afya.",
+    lowPosition: "Kiwango cha kwanza kati ya vinne", mediumPosition: "Kiwango cha pili kati ya vinne", highPosition: "Kiwango cha tatu kati ya vinne", highestPosition: "Kiwango cha nne kati ya vinne",
     riskNoAnswers: "Jibu swali katika sehemu mbili za kwanza ili kuona kundi la alama, au chagua hali inayokuhusu kuona hatua zinazoweza kusaidia.",
     supportOnlyTitle: "Hatua zinazoweza kusaidia",
     supportOnlyIntro: "Unaweza kupata taarifa kuhusu mada hizi bila kujibu maswali ya modeli.",
@@ -467,32 +469,28 @@ function renderRiskResult(result) {
     ["High", `${formatCutoff(cutoffs[1])} ${text("rangeToBelow")} ${formatCutoff(cutoffs[2])}`],
     ["Highest", `${formatCutoff(cutoffs[2])} ${text("rangeOrMore")}`]
   ];
-  const groupGuide = groupRanges.map(([name]) => {
+  const groupGuide = groupRanges.map(([name, range]) => {
     const selected = name === scoreBand;
     return `<li class="score-band score-band-${name.toLowerCase()}${selected ? " selected" : ""}">
-      <strong>${text(bands[name])}</strong>
+      <strong>${text(bands[name])}</strong><span>${range}</span>
       ${selected ? `<b class="score-band-current">${text("scoreSelected")}</b>` : ""}
     </li>`;
   }).join("");
   riskOutput.innerHTML = `<div class="result">
     <h2>${text("resultTitle")}</h2>
-    <p class="score-group-name">${band}</p>
+    <p class="score-number">${score.toFixed(2)} <small>${text("scoreScale")}</small></p>
+    <p><strong>${text("scoreGroup")}: ${band}</strong> — ${text(`${bands[scoreBand]}Position`)}</p>
+    <p>${text("scoreNotPercent")}</p>
     <p>${text("groupExplanation")}</p>
-    <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <section class="score-guide" aria-labelledby="scoreGuideTitle">
       <h3 id="scoreGuideTitle">${text("scoreGuideTitle")}</h3>
       <p>${text("scoreGuideIntro")}</p>
       <ol class="score-guide-grid">${groupGuide}</ol>
+      <p class="muted">${text("scoreRounding")}</p>
     </section>
+    <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <p>${text("resultDisclaimer")}</p>
     ${supportActionsHTML(Array.isArray(result.safety_action_codes) ? result.safety_action_codes : [])}
-    <details class="score-details"><summary>${text("scoreDetails")}</summary>
-      <p><strong>${text("scoreNumberLabel")}:</strong> ${score.toFixed(2)} ${text("scoreScale")}.</p>
-      <p>${text("scoreNotPercent")}</p>
-      <h3>${text("scoreRanges")}</h3>
-      <ul>${groupRanges.map(([name, range]) => `<li>${text(bands[name])}: ${range}</li>`).join("")}</ul>
-      <p class="muted">${text("scoreRounding")}</p>
-    </details>
   </div>`;
   riskOutput.hidden = false;
 }
