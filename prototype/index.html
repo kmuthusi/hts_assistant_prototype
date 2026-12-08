@@ -187,7 +187,10 @@ const translations = {
     action_inconclusive_hiv_test: "An inconclusive result does not give a clear answer. A health professional can explain the result and arrange the recommended follow-up test.",
     action_sexual_assault_or_gbv: "You can ask a health professional or local support service about care and support options. You can decide what support feels right for you.",
     modelVersion: "Model version", guidelineVersion: "Guideline source status",
-    estimateError: "The model score is unavailable right now. You can still use the support information below or ask a health professional about testing.",
+    estimateError: "We could not calculate a score. Please try again. You can still use the support information below.",
+    estimateServiceError: "The scoring service is unavailable right now. Please try again later. You can still use the support information below.",
+    estimateInputError: "We could not use those answers to calculate a score. Please review your answers and try again.",
+    estimateDisplayError: "We calculated a score, but this page could not display it. Please refresh the page and try again.",
     facilityTitle: "Look for testing and prevention services",
     facilityIntro: "Enter a county or town in Kenya to prepare a Google Maps search for nearby options.",
     facilityPlaceholder: "County or town", facilityButton: "Search services",
@@ -255,7 +258,10 @@ const translations = {
     action_inconclusive_hiv_test: "Majibu yasiyo wazi hayatoi jibu la uhakika. Mhudumu wa afya anaweza kueleza majibu na kupanga kipimo cha ufuatiliaji kinachopendekezwa.",
     action_sexual_assault_or_gbv: "Unaweza kuuliza mhudumu wa afya au huduma ya usaidizi kuhusu huduma na chaguo za usaidizi. Unaweza kuamua ni usaidizi gani unaokufaa.",
     modelVersion: "Toleo la modeli", guidelineVersion: "Hali ya chanzo cha mwongozo",
-    estimateError: "Alama ya modeli haipatikani kwa sasa. Bado unaweza kusoma taarifa za usaidizi hapa chini au kuuliza mhudumu wa afya kuhusu upimaji.",
+    estimateError: "Hatukuweza kukokotoa alama. Tafadhali jaribu tena. Bado unaweza kutumia taarifa za usaidizi hapa chini.",
+    estimateServiceError: "Huduma ya kukokotoa alama haipatikani kwa sasa. Tafadhali jaribu tena baadaye. Bado unaweza kutumia taarifa za usaidizi hapa chini.",
+    estimateInputError: "Hatukuweza kutumia majibu hayo kukokotoa alama. Tafadhali kagua majibu yako na ujaribu tena.",
+    estimateDisplayError: "Alama imekokotolewa, lakini ukurasa huu haukuweza kuionyesha. Tafadhali pakia upya ukurasa na ujaribu tena.",
     facilityTitle: "Tafuta huduma za upimaji na kinga",
     facilityIntro: "Andika kaunti au mji nchini Kenya ili kuandaa utafutaji wa Google Maps wa huduma zilizo karibu.",
     facilityPlaceholder: "Kaunti au mji", facilityButton: "Tafuta huduma",
@@ -550,6 +556,7 @@ riskForm.addEventListener("submit", async event => {
   lastRiskErrorCodes = null;
   lastRiskErrorKey = "estimateError";
   riskOutput.innerHTML = `<p>${text("preparing")}</p>${supportActionsHTML(safetyCodes)}`;
+  let errorKey = "estimateError";
   try {
     const response = await fetch("/api/v1/predict-risk", {
       method: "POST",
@@ -560,20 +567,30 @@ riskForm.addEventListener("submit", async event => {
     if (requestId !== riskRequestId) return;
     if (!response.ok) {
       if (response.status === 503) {
+        errorKey = "estimateServiceError";
         modelUnavailable = true;
         renderModelStatus();
+      } else if (response.status === 400) {
+        errorKey = "estimateInputError";
       }
       throw new Error(result.error || "Prediction unavailable");
     }
-    renderRiskResult(result);
+    try {
+      renderRiskResult(result);
+    } catch (error) {
+      errorKey = "estimateDisplayError";
+      throw error;
+    }
     lastModelResult = result;
     modelUnavailable = false;
     renderModelStatus();
   } catch (error) {
     if (requestId !== riskRequestId) return;
+    console.error("Score request failed:", error);
     lastModelResult = null;
     lastRiskErrorCodes = safetyCodes;
-    renderEstimateUnavailable(safetyCodes);
+    lastRiskErrorKey = errorKey;
+    renderEstimateUnavailable(safetyCodes, errorKey);
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = text("estimateButton");
