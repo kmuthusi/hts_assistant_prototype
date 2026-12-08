@@ -10,7 +10,8 @@
     "people", "person", "ways", "possible", "kept", "offered", "available", "using",
     "take", "much", "then", "next", "came", "back", "up", "la", "tukio",
     "maambukizi", "myself", "kupata", "tell", "information", "overview", "know",
-    "want", "like", "nieleze", "niambie", "habari", "maelezo", "tafadhali"
+    "want", "like", "nieleze", "niambie", "habari", "maelezo", "tafadhali",
+    "has", "have", "jinsi"
   ]);
   // One vocabulary is used for every curated answer and all its search phrases.
   const concept = {
@@ -20,7 +21,8 @@
     prevent: "prevent", prevention: "prevent", preventing: "prevent", avoid: "prevent",
     protect: "prevent", protecting: "prevent", reduce: "prevent", kujikinga: "prevent",
     kuzuia: "prevent", kinga: "prevent", kupunguza: "prevent",
-    risk: "risk", hatari: "risk", medicine: "medicine", medication: "medicine", dawa: "medicine",
+    risk: "risk", hatari: "risk", medicine: "medicine", medicines: "medicine",
+    medication: "medicine", dawa: "medicine",
     result: "result", results: "result", majibu: "result", negative: "negative",
     hasi: "negative", positive: "positive", chanya: "positive", reactive: "reactive",
     tendaji: "reactive", inconclusive: "inconclusive", indeterminate: "inconclusive",
@@ -47,13 +49,25 @@
     mtoto: "infant", teenager: "adolescent", adolescent: "adolescent",
     minor: "adolescent", kijana: "adolescent", partner: "partner", spouse: "partner",
     family: "partner", mwenzi: "partner", familia: "partner", diagnosis: "diagnosis",
-    diagnosed: "diagnosis", confirmed: "diagnosis", kuthibitishwa: "diagnosis"
+    diagnosed: "diagnosis", confirmed: "diagnosis", kuthibitishwa: "diagnosis",
+    transmission: "transmission", transmitted: "transmission", spread: "transmission",
+    spreads: "transmission", passed: "transmission", vinaambukizwaje: "transmission",
+    huambukizwaje: "transmission", vinaeneaje: "transmission", kuenea: "transmission",
+    treatment: "treatment", treat: "treatment", treating: "treatment", treated: "treatment",
+    matibabu: "treatment", hutibiwaje: "treatment", vinatibiwaje: "treatment",
+    child: "child", children: "child", kids: "child", kid: "child",
+    paediatric: "child", pediatric: "child", watoto: "child",
+    symptom: "symptom", symptoms: "symptom", signs: "symptom", sign: "symptom",
+    dalili: "symptom", ishara: "symptom", cure: "cure", cured: "cure",
+    curable: "cure", kuponywa: "cure", kuponya: "cure"
   };
-  const singleTopic = new Set(["pep", "prep", "prevent", "inconclusive", "reactive"]);
+  const singleTopic = new Set(["pep", "prep", "prevent", "inconclusive", "reactive",
+    "transmission", "treatment", "child", "symptom", "cure"]);
   const mustPreserve = new Set([
     "prevent", "positive", "negative", "reactive", "inconclusive", "selftest", "home",
     "pep", "prep", "pregnancy", "infant", "adolescent", "partner", "privacy",
-    "location", "exposure", "after", "before"
+    "location", "exposure", "after", "before", "transmission", "treatment", "child",
+    "symptom", "cure"
   ]);
   const indexes = new WeakMap();
 

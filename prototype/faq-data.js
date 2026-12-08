@@ -27,6 +27,61 @@ window.HTS_FAQ = [
     related: ["hiv_testing_basics", "hiv_prevention", "where_test"],
     source: WHO_HIV_SOURCE
   },
+  {
+    id: "hiv_transmission",
+    question: {en: "How is HIV passed from one person to another?", sw: "VVU vinaambukizwaje?"},
+    answer: {
+      en: "HIV can pass through certain body fluids, including blood, semen, vaginal fluids and breast milk. This can happen through sex, sharing needles, or from a parent to a baby during pregnancy, birth or breastfeeding. HIV does not spread through hugging, handshakes or sharing food. Testing and prevention advice can help you understand a specific exposure.",
+      sw: "VVU vinaweza kuenea kupitia baadhi ya majimaji ya mwili, ikiwa ni pamoja na damu, shahawa, majimaji ya uke na maziwa ya mama. Hili linaweza kutokea wakati wa ngono, kutumia sindano kwa pamoja, au kutoka kwa mzazi kwenda kwa mtoto wakati wa ujauzito, kujifungua au kunyonyesha. VVU havienei kwa kukumbatiana, kupeana mikono au kushiriki chakula. Upimaji na ushauri wa kinga unaweza kukusaidia kuelewa tukio mahususi."
+    },
+    keywords: ["HIV transmission", "how HIV spreads", "how is HIV transmitted", "how do people get HIV", "ways HIV is passed", "maambukizi ya VVU", "VVU vinaeneaje", "VVU huambukizwaje"],
+    related: ["hiv_prevention", "hiv_basics", "testing_window"],
+    source: WHO_HIV_SOURCE
+  },
+  {
+    id: "hiv_treatment",
+    question: {en: "How is HIV treated?", sw: "VVU vinatibiwaje?"},
+    answer: {
+      en: "HIV is treated with antiretroviral therapy (ART), medicines that control the virus and protect the immune system. ART is not a cure, but with treatment and follow-up people living with HIV can live long, healthy lives. A health professional can explain treatment and help someone start and stay on care after a confirmed diagnosis.",
+      sw: "VVU hutibiwa kwa dawa za kupunguza makali ya virusi (ART), ambazo hudhibiti virusi na kulinda kinga ya mwili. ART si tiba ya kuondoa VVU kabisa, lakini kwa matibabu na ufuatiliaji watu wenye VVU wanaweza kuishi maisha marefu yenye afya. Mhudumu wa afya anaweza kueleza matibabu na kusaidia mtu kuanza na kuendelea na huduma baada ya kuthibitishwa kuwa na VVU."
+    },
+    keywords: ["HIV treatment", "treating HIV", "antiretroviral therapy", "ART for HIV", "HIV medicines", "HIV medication", "matibabu ya VVU", "dawa za VVU", "VVU hutibiwaje"],
+    related: ["positive_test", "hiv_basics", "hiv_children"],
+    source: WHO_HIV_SOURCE
+  },
+  {
+    id: "hiv_symptoms",
+    question: {en: "What are the symptoms of HIV?", sw: "Dalili za VVU ni zipi?"},
+    answer: {
+      en: "Some people have no symptoms soon after getting HIV. Others may have fever, rash, a sore throat or other flu-like symptoms. These symptoms can have many causes, so they cannot tell you whether you have HIV. An HIV test is the way to learn your status; tell a testing provider if an exposure may have been recent.",
+      sw: "Baadhi ya watu hawana dalili muda mfupi baada ya kupata VVU. Wengine wanaweza kuwa na homa, upele, maumivu ya koo au dalili zinazofanana na mafua. Dalili hizi zinaweza kuwa na sababu nyingi, hivyo haziwezi kukuambia kama una VVU. Kipimo cha VVU ndicho njia ya kujua hali yako; mwambie mhudumu wa upimaji ikiwa tukio la hatari lilikuwa la karibuni."
+    },
+    keywords: ["HIV symptoms", "signs of HIV", "symptoms of HIV infection", "early HIV symptoms", "dalili za VVU", "ishara za VVU"],
+    related: ["testing_window", "hiv_testing_basics", "hiv_basics"],
+    source: WHO_HIV_SOURCE
+  },
+  {
+    id: "hiv_cure",
+    question: {en: "Is there a cure for HIV?", sw: "Je, VVU vinaweza kuponywa kabisa?"},
+    answer: {
+      en: "There is currently no cure for HIV. Antiretroviral therapy (ART) controls the virus, protects health and helps people living with HIV live long, healthy lives. A health professional can explain treatment options and ongoing care.",
+      sw: "Kwa sasa hakuna tiba ya kuondoa VVU kabisa. Dawa za kupunguza makali ya virusi (ART) hudhibiti virusi, hulinda afya na huwasaidia watu wenye VVU kuishi maisha marefu yenye afya. Mhudumu wa afya anaweza kueleza matibabu na huduma za kuendelea."
+    },
+    keywords: ["HIV cure", "can HIV be cured", "is HIV curable", "cure for HIV", "kuponya VVU", "tiba ya kuondoa VVU"],
+    related: ["hiv_treatment", "hiv_basics"],
+    source: WHO_HIV_SOURCE
+  },
+  {
+    id: "hiv_children",
+    question: {en: "What should I know about HIV in children?", sw: "Ninapaswa kujua nini kuhusu VVU kwa watoto?"},
+    answer: {
+      en: "Children can acquire HIV during pregnancy, birth or breastfeeding. A child who may have been exposed needs testing suited to their age; a baby may need tests different from an adult's. Children confirmed to have HIV can receive antiretroviral treatment and regular care. Speak with a child health provider about testing, prevention and treatment for a particular child.",
+      sw: "Watoto wanaweza kupata VVU wakati wa ujauzito, kujifungua au kunyonyesha. Mtoto ambaye huenda ameathiriwa anahitaji kipimo kinachofaa umri wake; mtoto mchanga anaweza kuhitaji vipimo tofauti na vya mtu mzima. Watoto waliothibitishwa kuwa na VVU wanaweza kupata dawa za kupunguza makali ya virusi na huduma za mara kwa mara. Zungumza na mhudumu wa afya ya mtoto kuhusu upimaji, kinga na matibabu kwa mtoto husika."
+    },
+    keywords: ["HIV in children", "children with HIV", "child with HIV", "paediatric HIV", "pediatric HIV", "HIV in kids", "VVU kwa watoto", "watoto wenye VVU", "VVU kwa mtoto"],
+    related: ["infant_testing", "pregnancy_testing", "hiv_treatment"],
+    source: guideline(76), sources: [guideline(76), WHO_HIV_SOURCE]
+  },
   faq("hiv_testing_basics", {en:"What is HIV testing?",sw:"Upimaji wa VVU ni nini?"},
     {en:"HIV testing uses tests to find out whether you have HIV. In Kenya it is voluntary: a provider asks for your consent, explains your result, and connects you to prevention or care. You can get tested at a health facility or through community services.",sw:"Upimaji wa VVU hutumia vipimo kujua kama una VVU. Nchini Kenya upimaji ni wa hiari: mhudumu huomba ridhaa yako, hueleza majibu, na kukuunganisha na huduma za kinga au matibabu. Unaweza kupima katika kituo cha afya au kupitia huduma za jamii."},
     ["HIV testing", "HIV test", "what is an HIV test", "what's an HIV test", "why should I test for HIV", "why get an HIV test", "upimaji wa VVU", "kipimo cha VVU ni nini", "kwa nini nipime VVU"],
