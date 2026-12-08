@@ -36,6 +36,12 @@ Each ID maps to one fixed answer and its cited source. The shared router recogni
 
 FAQ searches stay in the browser. Optional feedback sends a FAQ ID and helpful/not-helpful vote; counts stay in server memory. Model answers are sent to the server for scoring and are not persisted by this app. An online host may keep separate request logs. Facility search results also require verification before public deployment.
 
+## Facility search
+
+The Find services tab searches a pilot directory built from the supplied `MFLCODE_FacilityExportMaterialList_26022026_Recent.xlsx` workbook. The supplied list is treated as HIV-service facilities. The build includes operational, approved, public-visible, non-closed facilities and deduplicates MFL codes. The workbook's `Latitude` and `Longitude` values are reversed for Kenya-shaped coordinates, so the build corrects them and omits unusable coordinates. The committed directory has 14,517 facilities, of which 13,909 have usable coordinates. Searches and optional distance sorting happen in the browser; Google Maps opens only when a user selects a facility link. Hours and current service availability should be confirmed with the facility.
+
+To refresh the directory from an updated workbook, run `python scripts/build-facility-directory.py path/to/workbook.xlsx` from the repository root. This build tool requires `openpyxl`; the runtime server serves only the generated `prototype/facilities.json`.
+
 ## Checks
 
 From `prototype/`, run `python -m unittest discover -s tests -v` for model-service checks. When Node.js is available, run `node tests/faq-router.test.js` for FAQ routing checks.

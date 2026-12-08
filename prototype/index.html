@@ -88,13 +88,14 @@
 
   <section id="facilityView" class="view card">
     <h2 data-i18n="facilityTitle">Look for testing and prevention services</h2>
-    <p class="section-intro" data-i18n="facilityIntro">Enter a county or town in Kenya to prepare a Google Maps search for nearby options.</p>
+    <p class="section-intro" data-i18n="facilityIntro">Search the pilot facility list by county, town, or facility name. You can also use your location to see nearby facilities.</p>
     <form id="facilityForm" class="composer">
-      <label class="sr-only" for="facilityQuery" data-i18n="facilityPlaceholder">County or town</label>
-      <input id="facilityQuery" type="search" autocomplete="off" data-i18n-placeholder="facilityPlaceholder" placeholder="County or town">
+      <label class="sr-only" for="facilityQuery" data-i18n="facilityPlaceholder">County, town, or facility name</label>
+      <input id="facilityQuery" type="search" autocomplete="off" data-i18n-placeholder="facilityPlaceholder" placeholder="County, town, or facility name">
       <button type="submit" data-i18n="facilityButton">Search services</button>
     </form>
-    <p class="notice" data-i18n="facilityNotice">A verified facility directory is not connected yet. Map results are external search suggestions, not confirmed facilities or service availability.</p>
+    <button id="nearbyFacilities" type="button" class="secondary-button" data-i18n="nearbyButton">Use my location</button>
+    <p class="notice" data-i18n="facilityNotice">These facilities come from the supplied HIV services list. Please confirm opening hours and current services before visiting.</p>
     <div id="facilityResults" aria-live="polite"></div>
   </section>
 
@@ -104,7 +105,7 @@
     <div class="privacy-list">
       <p data-i18n="privacyRisk">If you request a score in the risk factors section, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.</p>
       <p data-i18n="privacyFaq">Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.</p>
-      <p data-i18n="privacyExternal">If you open Google Maps, your location search goes to Google and is handled under its privacy policy. The service hosting this site may also keep standard access logs.</p>
+      <p data-i18n="privacyExternal">If you choose “Use my location,” your device location is used in your browser to sort facilities; this app does not send it to the server. If you open Google Maps, Google handles that visit under its privacy policy. The service hosting this site may also keep standard access logs.</p>
     </div>
   </section>
 
@@ -122,7 +123,7 @@
       </div>
       <div>
         <h3 data-i18n="aboutServicesTitle">Finding services</h3>
-        <p data-i18n="aboutServices">The service search opens Google Maps suggestions. This app does not yet have a verified directory, so confirm services directly with a provider.</p>
+        <p data-i18n="aboutServices">You can search facilities in the supplied HIV services list or see nearby facilities using your location. Map links open Google Maps. Confirm opening hours and current services with a facility before visiting.</p>
       </div>
       <div>
         <h3 data-i18n="aboutCareTitle">When to seek care</h3>
@@ -192,20 +193,22 @@ const translations = {
     estimateInputError: "We could not use those answers to calculate a score. Please review your answers and try again.",
     estimateDisplayError: "We calculated a score, but this page could not display it. Please refresh the page and try again.",
     facilityTitle: "Look for testing and prevention services",
-    facilityIntro: "Enter a county or town in Kenya to prepare a Google Maps search for nearby options.",
-    facilityPlaceholder: "County or town", facilityButton: "Search services",
-    facilityNotice: "A verified facility directory is not connected yet. Map results are external search suggestions, not confirmed facilities or service availability.",
-    enterLocation: "Enter a county or town to search.", mapLink: "Search Google Maps for services in",
+    facilityIntro: "Search the pilot facility list by county, town, or facility name. You can also use your location to see nearby facilities.",
+    facilityPlaceholder: "County, town, or facility name", facilityButton: "Search services", nearbyButton: "Use my location",
+    facilityNotice: "These facilities come from the supplied HIV services list. Please confirm opening hours and current services before visiting.",
+    enterLocation: "Enter a county, town, or facility name.", facilityLoading: "Loading facilities…", facilityLoadError: "The facility list could not be loaded. Please try again.",
+    facilityNoMatch: "No facilities matched. Try a county, town, or another spelling.", facilityFound: "Facilities found", facilityShowing: "Showing the first 25. Narrow your search to see more.",
+    facilityMap: "Open in Google Maps", facilityCode: "MFL code", facilityDistance: "km away", facilityLocationError: "Your location could not be used. You can search by county, town, or facility name instead.",
     privacyTitle: "Your privacy",
     privacyIntro: "You choose what to share. Here is what this site does with your information.",
     privacyRisk: "If you request a score in the risk factors section, your answers go to this site's server for the calculation. This app does not save those answers. If you only read support information, your choices stay in your browser.",
     privacyFaq: "Questions you type stay in your browser. If you choose Helpful or Not helpful, we send only which answer you rated and your choice. Vote totals are kept temporarily on the server and cleared when it restarts.",
-    privacyExternal: "If you open Google Maps, your location search goes to Google and is handled under its privacy policy. The service hosting this site may also keep standard access logs.",
+    privacyExternal: "Facility searches and optional device location stay in your browser. This app does not send them to the server. If you open Google Maps, Google handles that visit under its privacy policy. The service hosting this site may also keep standard access logs.",
     aboutTitle: "About this app",
     aboutIntro: "HTS Navigator is a pilot information tool for people in Kenya. It offers short answers about HIV, testing, prevention, treatment, and support.",
     aboutAnswersTitle: "How the answers work", aboutAnswers: "The app matches your question to a fixed, curated answer. It does not write a new medical answer or assess your personal situation. Each answer links to its source.",
     aboutScoreTitle: "About the optional score", aboutScore: "The questions cover possible exposures and prevention, alongside age, recorded sex, and testing history. The score uses these answers together; it cannot show the effect of one exposure. A colour-coded guide beside the result shows its model-score range. The groups do not measure your chance of having or getting HIV and have not been clinically validated.",
-    aboutServicesTitle: "Finding services", aboutServices: "The service search opens Google Maps suggestions. This app does not yet have a verified directory, so confirm services directly with a provider.",
+    aboutServicesTitle: "Finding services", aboutServices: "You can search facilities in the supplied HIV services list or see nearby facilities using your location. Map links open Google Maps. Confirm opening hours and current services with a facility before visiting.",
     aboutCareTitle: "When to seek care", aboutCare: "An HIV test is the way to learn your status. If a possible exposure was within 72 hours, ask a health professional about PEP as soon as possible. A reactive result needs follow-up testing.",
     aboutSources: "Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:", aboutKenyaSource: "Kenya guidelines", aboutWhoSource: "WHO HIV fact sheet", aboutWhoQuestions: "WHO questions and answers",
     aboutPilot: "This is a prototype for pilot feedback. Clinical content, Kiswahili wording, the model, and service information still need review before public use.",
@@ -263,20 +266,22 @@ const translations = {
     estimateInputError: "Hatukuweza kutumia majibu hayo kukokotoa alama. Tafadhali kagua majibu yako na ujaribu tena.",
     estimateDisplayError: "Alama imekokotolewa, lakini ukurasa huu haukuweza kuionyesha. Tafadhali pakia upya ukurasa na ujaribu tena.",
     facilityTitle: "Tafuta huduma za upimaji na kinga",
-    facilityIntro: "Andika kaunti au mji nchini Kenya ili kuandaa utafutaji wa Google Maps wa huduma zilizo karibu.",
-    facilityPlaceholder: "Kaunti au mji", facilityButton: "Tafuta huduma",
-    facilityNotice: "Orodha iliyothibitishwa ya vituo bado haijaunganishwa. Matokeo ya ramani ni mapendekezo ya utafutaji wa nje, si vituo au huduma zilizothibitishwa.",
-    enterLocation: "Andika kaunti au mji ili kutafuta.", mapLink: "Tafuta huduma kwenye Google Maps katika",
+    facilityIntro: "Tafuta kituo kwenye orodha ya majaribio kwa kaunti, mji, au jina. Unaweza pia kutumia eneo lako kuona vituo vilivyo karibu.",
+    facilityPlaceholder: "Kaunti, mji, au jina la kituo", facilityButton: "Tafuta huduma", nearbyButton: "Tumia eneo langu",
+    facilityNotice: "Vituo hivi vinatoka kwenye orodha ya huduma za VVU iliyotolewa. Tafadhali thibitisha saa za kazi na huduma za sasa kabla ya kwenda.",
+    enterLocation: "Andika kaunti, mji, au jina la kituo.", facilityLoading: "Inapakia vituo…", facilityLoadError: "Orodha ya vituo haikuweza kupakiwa. Tafadhali jaribu tena.",
+    facilityNoMatch: "Hakuna kituo kilicholingana. Jaribu kaunti, mji, au tahajia nyingine.", facilityFound: "Vituo vilivyopatikana", facilityShowing: "Vituo 25 vya kwanza vinaonyeshwa. Boresha utafutaji ili kuona vingine.",
+    facilityMap: "Fungua kwenye Google Maps", facilityCode: "Msimbo wa MFL", facilityDistance: "km kutoka hapa", facilityLocationError: "Eneo lako halikuweza kutumika. Unaweza kutafuta kwa kaunti, mji, au jina la kituo.",
     privacyTitle: "Faragha yako",
     privacyIntro: "Unaamua taarifa unazoshiriki. Hivi ndivyo tovuti hii inavyotumia taarifa zako.",
     privacyRisk: "Ukiomba alama katika sehemu ya kuchunguza hatari ya VVU, majibu yako hutumwa kwa seva ya tovuti hii ili kukokotoa alama. Programu hii haihifadhi majibu hayo. Ukisoma tu taarifa za usaidizi, chaguo zako hubaki kwenye kivinjari chako.",
     privacyFaq: "Maswali unayoandika hubaki kwenye kivinjari chako. Ukichagua Limesaidia au Halijasaidia, tunatuma tu jibu ulilotathmini na chaguo lako. Jumla za maoni huhifadhiwa kwa muda kwenye seva na kufutwa inapoanzishwa upya.",
-    privacyExternal: "Ukifungua Google Maps, utafutaji wako wa eneo hutumwa kwa Google na kushughulikiwa kwa mujibu wa sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza pia kuweka kumbukumbu za kawaida za matumizi.",
+    privacyExternal: "Utafutaji wa vituo na eneo la kifaa chako ukilichagua hubaki kwenye kivinjari. Programu hii haivitumi kwa seva. Ukifungua Google Maps, Google hushughulikia ziara hiyo kwa mujibu wa sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza pia kuweka kumbukumbu za kawaida za matumizi.",
     aboutTitle: "Kuhusu programu hii",
     aboutIntro: "HTS Navigator ni programu ya majaribio ya kutoa taarifa kwa watu nchini Kenya. Inatoa majibu mafupi kuhusu VVU, upimaji, kinga, matibabu na usaidizi.",
     aboutAnswersTitle: "Jinsi majibu yanavyopatikana", aboutAnswers: "Programu inalinganisha swali lako na jibu lililoandaliwa. Haiandiki jibu jipya la kitabibu wala kutathmini hali yako binafsi. Kila jibu lina kiungo cha chanzo chake.",
     aboutScoreTitle: "Kuhusu alama ya hiari", aboutScore: "Maswali yanahusu matukio yanayoweza kuleta maambukizi na kinga, pamoja na umri, jinsia ilivyorekodiwa, na historia ya upimaji. Alama hutumia majibu haya pamoja; haiwezi kuonyesha athari ya tukio moja. Mwongozo wenye rangi karibu na matokeo unaonyesha kundi la alama ya modeli. Makundi haya hayapimi uwezekano wako wa kuwa na VVU au kuvipata na hayajathibitishwa kliniki.",
-    aboutServicesTitle: "Kutafuta huduma", aboutServices: "Utafutaji wa huduma hufungua mapendekezo ya Google Maps. Programu hii bado haina orodha ya vituo iliyothibitishwa, hivyo hakikisha huduma moja kwa moja na mhudumu.",
+    aboutServicesTitle: "Kutafuta huduma", aboutServices: "Unaweza kutafuta vituo kwenye orodha ya huduma za VVU iliyotolewa au kuona vilivyo karibu kwa kutumia eneo lako. Viungo vya ramani hufungua Google Maps. Thibitisha saa za kazi na huduma za sasa kabla ya kwenda.",
     aboutCareTitle: "Wakati wa kutafuta huduma", aboutCare: "Kipimo cha VVU ndicho njia ya kujua hali yako. Ikiwa tukio linaloweza kuleta maambukizi lilikuwa ndani ya saa 72, muulize mhudumu wa afya kuhusu PEP haraka iwezekanavyo. Majibu tendaji yanahitaji kipimo cha ufuatiliaji.",
     aboutSources: "Majibu yanatokana na mwongozo wa VVU wa Kenya wa 2026 na taarifa za WHO kuhusu VVU:", aboutKenyaSource: "Mwongozo wa Kenya", aboutWhoSource: "Taarifa ya WHO kuhusu VVU", aboutWhoQuestions: "Maswali na majibu ya WHO",
     aboutPilot: "Huu ni mfano wa majaribio kwa ajili ya maoni. Maudhui ya afya, maandishi ya Kiswahili, modeli na taarifa za huduma bado zinahitaji mapitio kabla ya matumizi ya umma.",
@@ -294,6 +299,8 @@ let lastRiskErrorCodes = null;
 let lastRiskErrorKey = "estimateError";
 let riskRequestId = 0;
 let modelUnavailable = false;
+let facilityDirectoryPromise = null;
+let lastFacilityResult = null;
 const faqData = window.HTS_FAQ || [];
 const text = key => translations[language][key] || key;
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
@@ -320,6 +327,7 @@ function setLanguage(nextLanguage) {
   if (lastModelResult) renderRiskResult(lastModelResult);
   else if (lastSupportCodes) renderSupportOnly(lastSupportCodes);
   else if (lastRiskErrorCodes) renderEstimateUnavailable(lastRiskErrorCodes, lastRiskErrorKey);
+  if (lastFacilityResult) renderFacilities(lastFacilityResult);
   renderModelStatus();
 }
 
@@ -441,14 +449,21 @@ const riskOutput = document.getElementById("riskOutput");
 function renderRiskResult(result) {
   const bands = { Low: "low", Medium: "medium", High: "high", Highest: "highest" };
   const score = Number(result.model_score);
-  const cutoffs = result.score_group_cutoffs;
-  if (!Number.isFinite(score) || score < 0 || score > 100 || !bands[result.risk_band] ||
-      !Array.isArray(cutoffs) || cutoffs.length !== 3 ||
-      !cutoffs.every(value => typeof value === "number" && Number.isFinite(value)) ||
+  // Older deployed workers may return the score before the cutoffs field was added.
+  // The fixed pilot thresholds are 0.0175, 0.0292, and 0.0470 on the 0–1 scale.
+  const rawCutoffs = result.score_group_cutoffs;
+  const cutoffs = Array.isArray(rawCutoffs) && rawCutoffs.length === 3
+    ? rawCutoffs.map(Number) : [1.75, 2.92, 4.70];
+  if (!Number.isFinite(score) || score < 0 || score > 100 ||
+      !cutoffs.every(Number.isFinite) ||
       !(0 < cutoffs[0] && cutoffs[0] < cutoffs[1] && cutoffs[1] < cutoffs[2] && cutoffs[2] < 100)) {
     throw new Error("Invalid model score response");
   }
-  const band = text(bands[result.risk_band]);
+  const scoreBand = score < cutoffs[0] ? "Low" : score < cutoffs[1] ? "Medium" : score < cutoffs[2] ? "High" : "Highest";
+  if (result.risk_band && result.risk_band !== scoreBand) {
+    console.warn("Server score group differed from the configured score cutoffs");
+  }
+  const band = text(bands[scoreBand]);
   const formatCutoff = value => value.toFixed(2);
   const groups = [
     ["Low", `${text("rangeBelow")} ${formatCutoff(cutoffs[0])}`],
@@ -457,7 +472,7 @@ function renderRiskResult(result) {
     ["Highest", `${formatCutoff(cutoffs[2])} ${text("rangeOrMore")}`]
   ];
   const groupGuide = groups.map(([name, range]) => {
-    const selected = name === result.risk_band;
+    const selected = name === scoreBand;
     return `<li class="score-band score-band-${name.toLowerCase()}${selected ? " selected" : ""}">
       <strong>${text(bands[name])}</strong><span>${range}</span>
       ${selected ? `<b class="score-band-current">${text("scoreSelected")}</b>` : ""}
@@ -466,7 +481,7 @@ function renderRiskResult(result) {
   riskOutput.innerHTML = `<div class="result">
     <h2>${text("resultTitle")}</h2>
     <p class="score-number">${score.toFixed(2)} <small>${text("scoreScale")}</small></p>
-    <p><strong>${text("scoreGroup")}: ${band}</strong> — ${text(`${bands[result.risk_band]}Position`)}</p>
+    <p><strong>${text("scoreGroup")}: ${band}</strong> — ${text(`${bands[scoreBand]}Position`)}</p>
     <p>${text("groupExplanation")}</p>
     <section class="score-guide" aria-labelledby="scoreGuideTitle">
       <h3 id="scoreGuideTitle">${text("scoreGuideTitle")}</h3>
@@ -476,7 +491,7 @@ function renderRiskResult(result) {
     </section>
     <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <p>${text("resultDisclaimer")}</p>
-    ${supportActionsHTML(result.safety_action_codes || [])}
+    ${supportActionsHTML(Array.isArray(result.safety_action_codes) ? result.safety_action_codes : [])}
     <details><summary>${text("modelVersion")}: ${escapeHTML(result.model_version)}</summary>
       <p class="muted">${text("guidelineVersion")}: ${escapeHTML(result.guideline_version)}</p>
     </details>
@@ -597,21 +612,116 @@ riskForm.addEventListener("submit", async event => {
   }
 });
 
-document.getElementById("facilityForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const query = document.getElementById("facilityQuery").value.trim();
-  const results = document.getElementById("facilityResults");
-  if (!query) {
-    results.innerHTML = `<p class="muted">${text("enterLocation")}</p>`;
+const facilityResults = document.getElementById("facilityResults");
+const normalizePlace = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+async function loadFacilities() {
+  if (!facilityDirectoryPromise) {
+    facilityDirectoryPromise = fetch("/facilities.json")
+      .then(response => {
+        if (!response.ok) throw new Error("Facility directory unavailable");
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data.facilities) || !Array.isArray(data.fields) ||
+            data.fields.join(",") !== "code,name,county,subcounty,ward,latitude,longitude") {
+          throw new Error("Invalid facility directory");
+        }
+        return data.facilities;
+      })
+      .catch(error => {
+        facilityDirectoryPromise = null;
+        throw error;
+      });
+  }
+  return facilityDirectoryPromise;
+}
+
+function distanceKm(latitude1, longitude1, latitude2, longitude2) {
+  const radians = value => value * Math.PI / 180;
+  const latDiff = radians(latitude2 - latitude1);
+  const lonDiff = radians(longitude2 - longitude1);
+  const a = Math.sin(latDiff / 2) ** 2 + Math.cos(radians(latitude1)) *
+    Math.cos(radians(latitude2)) * Math.sin(lonDiff / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function renderFacilities(result) {
+  if (result.errorKey) {
+    facilityResults.innerHTML = `<p class="notice">${text(result.errorKey)}</p>`;
     return;
   }
-  const searchTerms = language === "sw"
-    ? `Huduma za upimaji wa VVU na kinga ${query}, Kenya`
-    : `HIV testing and prevention services ${query}, Kenya`;
-  const mapQuery = encodeURIComponent(searchTerms);
-  const mapURL = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-  results.innerHTML = `<div class="facility"><p>${text("mapLink")} ${escapeHTML(query)}.</p>
-    <a target="_blank" rel="noopener" href="${mapURL}">Google Maps ↗</a></div>`;
+  if (!result.total) {
+    facilityResults.innerHTML = `<p class="notice">${text("facilityNoMatch")}</p>`;
+    return;
+  }
+  const cards = result.items.map(({record, distance}) => {
+    const [code, name, county, subcounty, ward, latitude, longitude] = record;
+    const place = [ward, subcounty, county].filter(Boolean).map(escapeHTML).join(", ");
+    const mapQuery = latitude !== null && longitude !== null
+      ? `${latitude},${longitude}` : `${name}, ${county}, Kenya`;
+    const mapURL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+    const distanceLabel = distance === null ? "" : `<span>${distance.toFixed(1)} ${text("facilityDistance")}</span>`;
+    return `<article class="facility"><h3>${escapeHTML(name)}</h3><p>${place}</p>
+      <p class="facility-meta"><span>${text("facilityCode")}: ${escapeHTML(code)}</span>${distanceLabel}</p>
+      <a target="_blank" rel="noopener noreferrer" href="${mapURL}">${text("facilityMap")} ↗</a></article>`;
+  }).join("");
+  facilityResults.innerHTML = `<p class="facility-summary">${text("facilityFound")}: ${result.total.toLocaleString(language === "sw" ? "sw-KE" : "en-KE")}. ${result.total > 25 ? text("facilityShowing") : ""}</p>
+    <div class="facility-grid">${cards}</div>`;
+}
+
+document.getElementById("facilityForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const query = document.getElementById("facilityQuery").value.trim();
+  if (!query) {
+    lastFacilityResult = {errorKey: "enterLocation"};
+    renderFacilities(lastFacilityResult);
+    return;
+  }
+  facilityResults.innerHTML = `<p class="muted">${text("facilityLoading")}</p>`;
+  try {
+    const directory = await loadFacilities();
+    const terms = normalizePlace(query).split(/\s+/).filter(Boolean);
+    const matches = directory.filter(record => {
+      const searchable = normalizePlace(record.slice(0, 5).join(" "));
+      return terms.every(term => searchable.includes(term));
+    });
+    lastFacilityResult = {
+      total: matches.length,
+      items: matches.slice(0, 25).map(record => ({record, distance: null}))
+    };
+  } catch (error) {
+    console.error("Facility directory failed:", error);
+    lastFacilityResult = {errorKey: "facilityLoadError"};
+  }
+  renderFacilities(lastFacilityResult);
+});
+
+document.getElementById("nearbyFacilities").addEventListener("click", () => {
+  if (!navigator.geolocation) {
+    lastFacilityResult = {errorKey: "facilityLocationError"};
+    renderFacilities(lastFacilityResult);
+    return;
+  }
+  facilityResults.innerHTML = `<p class="muted">${text("facilityLoading")}</p>`;
+  navigator.geolocation.getCurrentPosition(async position => {
+    try {
+      const directory = await loadFacilities();
+      const located = directory.filter(record => Number.isFinite(record[5]) && Number.isFinite(record[6]));
+      const ranked = located.map(record => ({
+        record,
+        distance: distanceKm(position.coords.latitude, position.coords.longitude, record[5], record[6])
+      })).sort((a, b) => a.distance - b.distance);
+      lastFacilityResult = {total: ranked.length, items: ranked.slice(0, 25)};
+    } catch (error) {
+      console.error("Facility directory failed:", error);
+      lastFacilityResult = {errorKey: "facilityLoadError"};
+    }
+    renderFacilities(lastFacilityResult);
+  }, () => {
+    lastFacilityResult = {errorKey: "facilityLocationError"};
+    renderFacilities(lastFacilityResult);
+  }, {enableHighAccuracy: false, timeout: 10000, maximumAge: 60000});
 });
 
 setLanguage("en");

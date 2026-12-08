@@ -99,7 +99,15 @@ input::placeholder { color: #6b818c; }
 .result summary { cursor: pointer; }
 .result ul { padding-left: 22px; }
 .error { color: #982d37; font-weight: 650; }
-.facility { border: 1px solid #d3e4e4; border-radius: 14px; background: #f7fbfa; padding: 18px; margin-top: 18px; }
+.secondary-button { min-height: 42px; margin-top: 12px; border: 1px solid #9bc5c9; border-radius: 11px; background: #fff; color: #086e7c; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+.secondary-button:hover { background: #eef8f8; }
+.facility-summary { margin: 22px 0 12px; font-weight: 650; }
+.facility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.facility { min-width: 0; border: 1px solid #d3e4e4; border-radius: 14px; background: #f7fbfa; padding: 18px; }
+.facility h3 { margin: 0 0 7px; font-size: 1.05rem; }
+.facility p { margin: 0 0 10px; }
+.facility-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; color: #48636e; font-size: .9rem; }
+.facility a { font-weight: 700; }
 .privacy-list { display: grid; gap: 14px; }
 .privacy-list p { margin: 0; padding: 19px 20px; border: 1px solid #dce8e8; border-radius: 14px; background: #f9fbfb; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -122,6 +130,7 @@ footer .notice { border-color: #d6e4e5; background: #f8fbfb; font-size: .88rem; 
   .grid { grid-template-columns: 1fr; gap: 18px; }
   .score-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid { grid-template-columns: 1fr; }
+  .facility-grid { grid-template-columns: 1fr; }
   .question-group { padding: 20px 16px; }
 }
 @media (max-width: 480px) {
