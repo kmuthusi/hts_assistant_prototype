@@ -615,9 +615,10 @@ const normalizePlace = value => String(value || "").normalize("NFD").replace(/[\
 
 async function loadFacilities() {
   if (!facilityDirectoryPromise) {
-    facilityDirectoryPromise = fetch("/facilities.json")
+    // API requests bypass every version of this app's service worker.
+    const requestDirectory = () => fetch("/api/facilities", {cache: "no-store"})
       .then(response => {
-        if (!response.ok) throw new Error("Facility directory unavailable");
+        if (!response.ok) throw new Error(`Facility directory HTTP ${response.status}`);
         return response.json();
       })
       .then(data => {
@@ -626,7 +627,9 @@ async function loadFacilities() {
           throw new Error("Invalid facility directory");
         }
         return data.facilities;
-      })
+      });
+    facilityDirectoryPromise = requestDirectory()
+      .catch(() => requestDirectory())
       .catch(error => {
         facilityDirectoryPromise = null;
         throw error;

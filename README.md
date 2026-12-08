@@ -40,7 +40,7 @@ FAQ searches stay in the browser. Optional feedback sends a FAQ ID and helpful/n
 
 The Find services tab searches a pilot directory built from the supplied `MFLCODE_FacilityExportMaterialList_26022026_Recent.xlsx` workbook. The supplied list is treated as HIV-service facilities. The build includes operational, approved, public-visible, non-closed facilities and deduplicates MFL codes. The workbook's `Latitude` and `Longitude` values are reversed for Kenya-shaped coordinates, so the build corrects them and omits unusable coordinates. The committed directory has 14,517 facilities, of which 13,909 have usable coordinates. Searches and optional distance sorting happen in the browser; Google Maps opens only when a user selects a facility link. Hours and current service availability should be confirmed with the facility.
 
-The server sends the directory compressed when the browser supports gzip. The service worker leaves the directory download to the browser so a cache write cannot interrupt search results.
+The server sends the directory compressed when the browser supports gzip. The browser loads it from `GET /api/facilities`, an API path excluded by both current and older service workers, so a stale offline cache cannot interrupt searches.
 
 To refresh the directory from an updated workbook, run `python scripts/build-facility-directory.py path/to/workbook.xlsx` from the repository root. This build tool requires `openpyxl`; the runtime server serves only the generated `prototype/facilities.json`.
 

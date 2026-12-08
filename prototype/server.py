@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
             raw = json.dumps(service.health()).encode()
             content_type = "application/json"
             status = 200
-        elif self.path == "/facilities.json":
+        elif self.path in ("/facilities.json", "/api/facilities"):
             content_type = "application/json; charset=utf-8"
             raw, encoding = self._facility_body()
             status = 200
@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, service.health())
         if self.path == "/api/analytics/feedback-summary":
             return self._send(200, feedback.summary())
-        if self.path == "/facilities.json":
+        if self.path in ("/facilities.json", "/api/facilities"):
             raw, encoding = self._facility_body()
             return self._send(200, raw, "application/json; charset=utf-8", encoding)
         if self.path in STATIC_FILES:
