@@ -49,12 +49,12 @@
       <h2 data-i18n="riskTitle">Explore your HIV risk factors</h2>
       <p class="notice form-lead" data-i18n="riskNotice">These questions cover testing and prevention. The experimental score compares your answers with patterns in past HIV test records. It cannot tell you whether you have HIV or your chance of getting HIV.</p>
       <p id="modelStatus" class="notice" hidden aria-live="polite"></p>
-      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. This model needs an F or M answer for Sex to calculate a score.</p>
+      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you feel comfortable sharing. Skipped answers are treated as unknown.</p>
       <fieldset class="question-group">
         <legend data-i18n="aboutYouTitle">About you and testing</legend>
         <div class="grid">
         <label><span data-i18n="ageLabel">Age group</span><select name="AgeCategory"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="&lt;15" data-i18n="under15">Under 15</option><option value="15-24">15–24</option><option value="25+">25+</option></select></label>
-        <label><span data-i18n="sexLabel">Sex recorded for this model (F or M)</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say (no model score)</option><option value="F" data-i18n="female">Female (F)</option><option value="M" data-i18n="male">Male (M)</option></select></label>
+        <label><span data-i18n="sexLabel">Sex recorded for this model (F or M)</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say</option><option value="F" data-i18n="female">Female (F)</option><option value="M" data-i18n="male">Male (M)</option></select></label>
         <label><span data-i18n="testedLabel">Have you ever tested for HIV?</span><select name="EverTestedForHiv"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="Yes" data-i18n="yes">Yes</option><option value="No" data-i18n="no">No</option></select></label>
         <label><span data-i18n="monthsLabel">Months since your last test</span><input name="MonthsSinceLastTest" type="number" min="0" step="1" data-i18n-placeholder="monthsPlaceholder" placeholder="Leave blank if unknown"></label>
         </div>
@@ -132,7 +132,7 @@ const translations = {
     feedbackError: "Feedback could not be sent right now.",
     riskTitle: "Explore your HIV risk factors",
     riskNotice: "These questions cover testing and prevention. The experimental score compares your answers with patterns in past HIV test records. It cannot tell you whether you have HIV or your chance of getting HIV. You can seek testing and care whatever the score says.",
-    riskPrivacy: "Answer only what you feel comfortable sharing. Other skipped answers are handled as unknown. This model needs an F or M answer for Sex to calculate a score; support information is available without it.",
+    riskPrivacy: "Answer only what you feel comfortable sharing. Skipped answers are treated as unknown. Answer at least one model question to see a score.",
     aboutYouTitle: "About you and testing", preventionTitle: "Relationships and prevention",
     modelUnavailableNotice: "The model score is unavailable on this server right now. You can still use the support questions below.",
     ageLabel: "Age group", sexLabel: "Sex recorded for this model (F or M)", testedLabel: "Have you ever tested for HIV?",
@@ -140,7 +140,7 @@ const translations = {
     partnerLabel: "Partner's HIV status, if known", newPartnerLabel: "New sexual partner?",
     activeLabel: "Currently sexually active?", condomLabel: "Has a condom broken or slipped?",
     stiLabel: "Current or suspected STI?", prepLabel: "Currently taking PrEP?",
-    preferNot: "Prefer not to say", preferNotSex: "Prefer not to say (no model score)", female: "Female (F)", male: "Male (M)", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
+    preferNot: "Prefer not to say", preferNotSex: "Prefer not to say", female: "Female (F)", male: "Male (M)", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
     supportTitle: "Would you like information about any of these situations?",
     supportIntro: "These answers can show helpful information even if you do not get a model score.",
     exposureLabel: "Possible exposure in the past 72 hours", reactiveLabel: "Reactive HIV test result",
@@ -159,7 +159,6 @@ const translations = {
     action_sexual_assault_or_gbv: "You can ask a health professional or local support service about care and support options. You can decide what support feels right for you.",
     modelVersion: "Model version", guidelineVersion: "Guideline source status",
     estimateError: "The model score is unavailable right now. You can still use the support information below or ask a health professional about testing.",
-    sexRequired: "This model cannot calculate a score when Sex is skipped because it only supports F and M. You can still use the support information below.",
     facilityTitle: "Look for testing and prevention services",
     facilityIntro: "Enter a county or town in Kenya to prepare a Google Maps search for nearby options.",
     facilityPlaceholder: "County or town", facilityButton: "Search services",
@@ -189,7 +188,7 @@ const translations = {
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
     riskTitle: "Chunguza mambo yanayohusiana na hatari ya VVU",
     riskNotice: "Maswali haya yanahusu upimaji na kinga. Alama ya majaribio inalinganisha majibu yako na mifumo ya matokeo ya vipimo vya VVU yaliyorekodiwa awali. Haiwezi kukuambia kama una VVU au uwezekano wako wa kupata VVU. Unaweza kupata upimaji na huduma bila kujali alama hii.",
-    riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Maswali mengine unayoruka huchukuliwa kuwa hayajajulikana. Modeli hii inahitaji jibu la F au M kwa swali la jinsia ili kutoa alama; taarifa za usaidizi zinapatikana bila jibu hilo.",
+    riskPrivacy: "Jibu tu maswali unayojisikia vizuri kujibu. Majibu unayoruka huchukuliwa kuwa hayajajulikana. Jibu angalau swali moja la modeli ili kuona alama.",
     aboutYouTitle: "Kukuhusu na upimaji", preventionTitle: "Mahusiano na kinga",
     modelUnavailableNotice: "Alama ya modeli haipatikani kwenye seva hii kwa sasa. Bado unaweza kutumia maswali ya usaidizi hapa chini.",
     ageLabel: "Kikundi cha umri", sexLabel: "Jinsia ilivyorekodiwa kwenye modeli hii (F au M)", testedLabel: "Je, umewahi kupima VVU?",
@@ -197,7 +196,7 @@ const translations = {
     partnerLabel: "Hali ya VVU ya mwenzi, ikiwa inajulikana", newPartnerLabel: "Mwenzi mpya wa ngono?",
     activeLabel: "Je, unashiriki ngono kwa sasa?", condomLabel: "Je, kondomu imepasuka au kuteleza?",
     stiLabel: "Maambukizi ya zinaa ya sasa au yanayoshukiwa?", prepLabel: "Je, unatumia PrEP kwa sasa?",
-    preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema (hakuna alama ya modeli)", female: "Mwanamke (F)", male: "Mwanaume (M)", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
+    preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema", female: "Mwanamke (F)", male: "Mwanaume (M)", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
     unknown: "Haijulikani", negative: "Hasi", positive: "Chanya",
     supportTitle: "Je, ungependa taarifa kuhusu hali yoyote kati ya hizi?",
     supportIntro: "Majibu haya yanaweza kuonyesha taarifa za kusaidia hata bila alama ya modeli.",
@@ -217,7 +216,6 @@ const translations = {
     action_sexual_assault_or_gbv: "Unaweza kuuliza mhudumu wa afya au huduma ya usaidizi kuhusu huduma na chaguo za usaidizi. Unaweza kuamua ni usaidizi gani unaokufaa.",
     modelVersion: "Toleo la modeli", guidelineVersion: "Hali ya chanzo cha mwongozo",
     estimateError: "Alama ya modeli haipatikani kwa sasa. Bado unaweza kusoma taarifa za usaidizi hapa chini au kuuliza mhudumu wa afya kuhusu upimaji.",
-    sexRequired: "Modeli hii haiwezi kutoa alama ukiruka swali la jinsia kwa sababu inatumia F na M pekee. Bado unaweza kutumia taarifa za usaidizi hapa chini.",
     facilityTitle: "Tafuta huduma za upimaji na kinga",
     facilityIntro: "Andika kaunti au mji nchini Kenya ili kuandaa utafutaji wa Google Maps wa huduma zilizo karibu.",
     facilityPlaceholder: "Kaunti au mji", facilityButton: "Tafuta huduma",
@@ -472,16 +470,6 @@ riskForm.addEventListener("submit", async event => {
       riskOutput.innerHTML = `<p>${text("riskNoAnswers")}</p>`;
       riskOutput.hidden = false;
     }
-    submitButton.disabled = false;
-    submitButton.textContent = text("estimateButton");
-    return;
-  }
-  if (payload.Sex === "__missing__") {
-    lastModelResult = null;
-    lastSupportCodes = null;
-    lastRiskErrorCodes = safetyCodes;
-    lastRiskErrorKey = "sexRequired";
-    renderEstimateUnavailable(safetyCodes, lastRiskErrorKey);
     submitButton.disabled = false;
     submitButton.textContent = text("estimateButton");
     return;

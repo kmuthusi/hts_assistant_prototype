@@ -1,0 +1,9 @@
+{
+  "job_id": "job_1796722320_01f01304a60e3e41",
+  "artifact_version": "deployment-refit-v1-catboost",
+  "sha256": {
+    "deployment/catboost.joblib": "a17397e84db6553ba8a367cc02fa49c7b5c06b82a69653cb2e1eadd0cbd296d1",
+    "preprocessor.joblib": "02c1955313b34f19c6da901037b39c18d474aa41bb5e63d1ab19a843a8690937",
+    "probability_calibrator.joblib": "f8137263c47fdf12aa6400cbad84fe8ff74169e11ce63a07d8ee7aa73fef9cbd"
+  }
+}

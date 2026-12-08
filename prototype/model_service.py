@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -48,13 +49,27 @@ class ModelService:
             "highest": float(thresholds["T3"]),
         }
         self.band_source = band_config["source"]
-        self.version = deployment_contract["artifact_version"]
+        provenance = self._json("package_provenance.json")
+        if provenance["artifact_version"] != deployment_contract["artifact_version"]:
+            raise ValueError("Model package version does not match deployment contract")
+        expected_artifacts = {
+            "deployment/catboost.joblib",
+            "preprocessor.joblib",
+            "probability_calibrator.joblib",
+        }
+        if set(provenance["sha256"]) != expected_artifacts:
+            raise ValueError("Model package provenance is incomplete")
+        self.job_id = provenance["job_id"]
+        self.version = f"{deployment_contract['artifact_version']} / {self.job_id}"
         self.guideline_version = "pending_official_source_review"
         self.model = None
         self.preprocessor = None
         self.calibrator = None
         self.load_error = None
         try:
+            for name, expected in provenance["sha256"].items():
+                if hashlib.sha256((self.model_dir / name).read_bytes()).hexdigest() != expected:
+                    raise RuntimeError(f"Model package artifact checksum mismatch: {name}")
             self.model = joblib.load(self.model_dir / "deployment" / "catboost.joblib")
             self.preprocessor = joblib.load(self.model_dir / "preprocessor.joblib")
             self.calibrator = joblib.load(self.model_dir / "probability_calibrator.joblib")
@@ -73,6 +88,7 @@ class ModelService:
             "ready": self.load_error is None and self.model is not None and self.preprocessor is not None and self.calibrator is not None,
             "model": "catboost",
             "model_version": self.version,
+            "job_id": self.job_id,
             "guideline_version": self.guideline_version,
             "feature_count": len(self.features),
             "load_error": self.load_error,
@@ -100,7 +116,6 @@ class ModelService:
                 if (
                     feature in self.categories
                     and value not in self.categories[feature]
-                    and not (feature == "Sex" and value == "__missing__")
                 ):
                     raise ValueError(f"Invalid value for {feature}")
             values[feature] = value
@@ -109,8 +124,6 @@ class ModelService:
             for value in values.values()
         ):
             raise ValueError("Answer at least one screening question to receive an estimate")
-        if values["Sex"] == "__missing__":
-            raise ValueError("Sex must be F or M to calculate a model score")
         return values
 
     def predict(self, payload: dict[str, Any]) -> dict[str, Any]:

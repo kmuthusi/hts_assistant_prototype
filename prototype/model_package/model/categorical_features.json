@@ -1,7 +1,7 @@
 {
   "EverTestedForHiv": [
-    "Yes",
     "No",
+    "Yes",
     "__missing__"
   ],
   "SexuallyActive": [
@@ -15,25 +15,26 @@
     "Yes"
   ],
   "Sex": [
+    "F",
     "M",
-    "F"
+    "__missing__"
   ],
   "AgeCategory": [
     "25+",
-    "15-24",
     "<15",
+    "15-24",
     "__missing__"
   ],
   "PartnerHIVStatus": [
     "__missing__",
-    "Negative",
     "Unknown",
+    "Negative",
     "Positive"
   ],
   "NewPartner": [
     "__missing__",
-    "No",
-    "Yes"
+    "Yes",
+    "No"
   ],
   "CondomBurst": [
     "__missing__",

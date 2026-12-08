@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Include only the three runtime model files; keep the source job package and
+# Include only runtime model files and their contract; keep the source job package and
 # other training artifacts outside Git.
 prototype/model_package/*
 !prototype/model_package/model/
@@ -11,6 +11,7 @@ prototype/model_package/model/*
 !prototype/model_package/model/feature_columns.json
 !prototype/model_package/model/categorical_features.json
 !prototype/model_package/model/positive_class.json
+!prototype/model_package/model/package_provenance.json
 !prototype/model_package/model/preprocessor.joblib
 !prototype/model_package/model/probability_calibrator.joblib
 !prototype/model_package/model/deployment/

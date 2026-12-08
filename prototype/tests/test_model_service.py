@@ -52,9 +52,15 @@ class ScreeningInputTests(unittest.TestCase):
             0,
         )
 
-    def test_skipped_sex_cannot_produce_a_model_score(self):
-        with self.assertRaisesRegex(ValueError, "Sex must be F or M"):
-            self.service.validate({"AgeCategory": "25+", "Sex": "__missing__"})
+    def test_new_job_scores_when_sex_is_skipped(self):
+        self.assertTrue(self.service.health()["ready"], self.service.health()["load_error"])
+        self.assertEqual(
+            self.service.health()["job_id"], "job_1796722320_01f01304a60e3e41"
+        )
+        self.assertIn("Sex___missing__", self.service.model.feature_names_)
+        result = self.service.predict({"AgeCategory": "25+", "Sex": "__missing__"})
+        self.assertTrue(np.isfinite(result["model_score"]))
+        self.assertEqual(result["answered_feature_count"], 1)
 
 
 class PredictionResponseTests(unittest.TestCase):

@@ -11,9 +11,9 @@ python -m venv .venv
 .venv\Scripts\python.exe server.py
 ```
 
-Open <http://localhost:8000>. FAQ and support information remain available when the optional prediction service is unavailable. The three saved files required for scoring are included under `prototype/model_package/model/`; the source job package and other training artifacts are excluded.
+Open <http://localhost:8000>. FAQ and support information remain available when the optional prediction service is unavailable. The three saved files required for scoring are included under `prototype/model_package/model/`; the source job package and other training artifacts are excluded. The saved model, preprocessor and calibrator come from job `job_1796722320_01f01304a60e3e41`; `package_provenance.json` records their hashes.
 
-Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model is ready. The model category and score are exploratory comparisons of recorded test-result patterns. They are not an HIV test result, a diagnosis, or a validated estimate of someone's current status or future chance of acquiring HIV. The service checks the model's positive-class and feature-order contracts before scoring and declines to score an unanswered Sex field that the saved model cannot represent faithfully.
+Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model is ready. The model category and score are exploratory comparisons of recorded test-result patterns. They are not an HIV test result, a diagnosis, or a validated estimate of someone's current status or future chance of acquiring HIV. The service checks the model's positive-class, artifact hashes and feature-order contracts before scoring. This job's preprocessor represents skipped Sex answers explicitly, so the app can score when Sex is unanswered but another model question is answered. The four score bands retain the user-specified cutoffs (`<0.0175`, `0.0175–<0.0292`, `0.0292–<0.0470`, `≥0.0470`); they are not clinical thresholds or exact quartiles for the new run.
 
 ## Curated HIV testing answers
 

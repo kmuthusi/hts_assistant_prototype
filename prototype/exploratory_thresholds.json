@@ -1,6 +1,6 @@
 {
   "status": "exploratory_not_clinically_validated",
-  "source": "cross-fitted validation probability quartiles",
+  "source": "fixed exploratory cutoffs specified for this prototype",
   "thresholds": {
     "T1": 0.0175,
     "T2": 0.0292,
