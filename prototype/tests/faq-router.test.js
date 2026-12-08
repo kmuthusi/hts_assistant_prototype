@@ -7,7 +7,18 @@
   }
 
   const cases = [
-    ["what is HIV?", "en", null],
+    ["what is HIV?", "en", "hiv_basics"],
+    ["tell me about HIV", "en", "hiv_basics"],
+    ["Please tell me about HIV", "en", "hiv_basics"],
+    ["Can you tell me about HIV?", "en", "hiv_basics"],
+    ["I want to know about HIV", "en", "hiv_basics"],
+    ["Explain HIV", "en", "hiv_basics"],
+    ["HIV", "en", "hiv_basics"],
+    ["tell me about HIV testing", "en", "hiv_testing_basics"],
+    ["tell me about HIV prevention", "en", "hiv_prevention"],
+    ["tell me about self testing", "en", "self_test"],
+    ["tell me about PEP", "en", "pep"],
+    ["tell me about PrEP", "en", "prep"],
     ["What is HIV testing?", "en", "hiv_testing_basics"],
     ["What is an HIV test?", "en", "hiv_testing_basics"],
     ["What's an HIV test?", "en", "hiv_testing_basics"],
@@ -89,6 +100,8 @@
     ["side effects of PrEP", "en", null],
     ["How much does PEP cost?", "en", null],
     ["Can HIV be cured?", "en", null],
+    ["tell me about HIV symptoms", "en", null],
+    ["tell me about HIV test results", "en", null],
     ["Do I have HIV?", "en", null],
     ["What is my personal chance of HIV?", "en", null],
     ["Can I take PrEP while pregnant?", "en", null],
@@ -109,12 +122,56 @@
     ["majibu tendaji", "sw", "reactive_test"],
     ["kipimo binafsi", "sw", "self_test"],
     ["kujipima VVU", "sw", "self_test"],
-    ["VVU ni nini?", "sw", null],
+    ["VVU ni nini?", "sw", "hiv_basics"],
+    ["Nieleze kuhusu VVU", "sw", "hiv_basics"],
     ["I had sex yesterday; should I test?", "en", null],
     ["", "en", null]
   ];
 
+  // One public-facing overview prompt per curated answer concept, in both languages.
+  const conceptPrompts = [
+    ["hiv_basics", "HIV", "VVU"],
+    ["hiv_testing_basics", "HIV testing", "upimaji wa VVU"],
+    ["hiv_prevention", "HIV prevention", "kinga ya VVU"],
+    ["testing_window", "HIV test timing", "lini kupima VVU"],
+    ["pep", "PEP", "PEP"],
+    ["prep", "PrEP", "PrEP"],
+    ["reactive_test", "reactive HIV test result", "majibu tendaji"],
+    ["inconclusive_test", "inconclusive HIV test result", "majibu yasiyo wazi"],
+    ["self_test", "HIV self testing", "kujipima VVU"],
+    ["voluntary_private", "HIV test privacy", "siri ya upimaji wa VVU"],
+    ["where_test", "where to get an HIV test", "wapi kupima VVU"],
+    ["testing_process", "HIV testing process", "upimaji hufanyikaje"],
+    ["negative_test", "negative HIV test result", "majibu hasi"],
+    ["positive_result_meaning", "positive HIV test result", "majibu chanya ya kipimo cha VVU"],
+    ["positive_test", "confirmed HIV-positive diagnosis", "kuthibitishwa kuwa na VVU"],
+    ["pregnancy_testing", "HIV testing in pregnancy", "upimaji wakati wa ujauzito"],
+    ["infant_testing", "baby HIV test", "kipimo cha mtoto"],
+    ["adolescent_testing", "teenager HIV testing", "kijana kupima"],
+    ["partner_testing", "partner HIV testing", "kupima mwenzi"],
+    ["routine_retesting", "routine HIV retesting", "kupima tena"],
+    ["prep_testing", "HIV tests while taking PrEP", "vipimo wakati wa PrEP"],
+    ["pep_testing", "HIV tests while taking PEP", "vipimo wakati wa PEP"]
+  ];
+
   function run() {
+    const covered = new Set(cases.map(([, , expected]) => expected).filter(Boolean));
+    const conceptIds = new Set(conceptPrompts.map(([id]) => id));
+    if (conceptIds.size !== global.HTS_FAQ.length ||
+        global.HTS_FAQ.some(entry => !conceptIds.has(entry.id))) {
+      throw new Error("Retrieval concept inventory does not match the curated FAQ");
+    }
+    for (const [id, english, swahili] of conceptPrompts) {
+      for (const [query, language] of [
+        [`tell me about ${english}`, "en"],
+        [`give me information about ${english}`, "en"],
+        [`Nieleze kuhusu ${swahili}`, "sw"],
+        [`Maelezo kuhusu ${swahili}`, "sw"]
+      ]) {
+        const actual = global.HTS_FAQ_ROUTER.findFaq(query, global.HTS_FAQ, language)?.id || null;
+        if (actual !== id) throw new Error(`${language}: ${query}: expected ${id}, got ${actual}`);
+      }
+    }
     for (const [query, language, expected] of cases) {
       const result = global.HTS_FAQ_ROUTER.findFaq(query, global.HTS_FAQ, language);
       const actual = result ? result.id : null;
@@ -123,12 +180,15 @@
       }
     }
     for (const entry of global.HTS_FAQ) {
+      if (!covered.has(entry.id)) throw new Error(`No retrieval case for ${entry.id}`);
       for (const language of ["en", "sw"]) {
         const result = global.HTS_FAQ_ROUTER.findFaq(entry.question[language], global.HTS_FAQ, language);
         if (result?.id !== entry.id) throw new Error(`Question did not route to ${entry.id} (${language})`);
       }
       for (const source of entry.sources || [entry.source]) {
-        if (!source.url.includes("#page=")) throw new Error(`Missing guideline page for ${entry.id}`);
+        if (!source.url.startsWith("https://") || !source.en || !source.sw) {
+          throw new Error(`Missing cited source for ${entry.id}`);
+        }
       }
       for (const alias of entry.keywords) {
         for (const language of ["en", "sw"]) {
@@ -137,7 +197,8 @@
         }
       }
     }
-    return cases.length + global.HTS_FAQ.reduce((count, entry) => count + 2 + entry.keywords.length * 2, 0);
+    return cases.length + conceptPrompts.length * 4 +
+      global.HTS_FAQ.reduce((count, entry) => count + 2 + entry.keywords.length * 2, 0);
   }
 
   global.runHtsFaqRouterTests = run;

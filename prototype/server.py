@@ -11,7 +11,7 @@ from model_service import ModelService
 ROOT = Path(__file__).parent
 service = ModelService(ROOT / "model_package")
 feedback = FeedbackAnalytics({
-    "hiv_testing_basics", "hiv_prevention", "testing_window", "pep", "prep", "reactive_test", "inconclusive_test",
+    "hiv_basics", "hiv_testing_basics", "hiv_prevention", "testing_window", "pep", "prep", "reactive_test", "inconclusive_test",
     "self_test", "voluntary_private", "where_test", "testing_process",
     "negative_test", "positive_result_meaning", "positive_test", "pregnancy_testing", "infant_testing",
     "adolescent_testing", "partner_testing", "routine_retesting",

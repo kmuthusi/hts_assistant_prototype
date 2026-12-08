@@ -1,4 +1,9 @@
 const HTS_GUIDELINE = "https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf";
+const WHO_HIV_SOURCE = {
+  en: "WHO HIV and AIDS fact sheet (2026)",
+  sw: "WHO: taarifa kuhusu VVU na UKIMWI (2026)",
+  url: "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+};
 function guideline(page) {
   return { en: `Kenya integrated HIV guidelines (2026), PDF p. ${page}`,
     sw: `Mwongozo jumuishi wa VVU wa Kenya (2026), ukurasa wa PDF ${page}`,
@@ -10,6 +15,18 @@ function faq(id, question, answer, keywords, related, page) {
     source: guideline(pages[0]), sources: pages.map(guideline) };
 }
 window.HTS_FAQ = [
+  {
+    id: "hiv_basics",
+    question: {en: "What is HIV?", sw: "VVU ni nini?"},
+    answer: {
+      en: "HIV is a virus that weakens the immune system. It can pass through blood, semen, vaginal fluids and breast milk, but not through hugs, handshakes or shared food. AIDS is the most advanced stage of HIV infection. An HIV test helps you learn your status, and treatment helps people living with HIV lead long, healthy lives.",
+      sw: "VVU ni virusi vinavyodhoofisha mfumo wa kinga ya mwili. Vinaweza kuenea kupitia damu, shahawa, majimaji ya uke na maziwa ya mama, lakini si kwa kukumbatiana, kupeana mikono au kushiriki chakula. UKIMWI ni hatua ya juu zaidi ya maambukizi ya VVU. Kipimo cha VVU hukusaidia kujua hali yako, na matibabu huwasaidia watu wenye VVU kuishi maisha marefu yenye afya."
+    },
+    keywords: ["HIV", "what does HIV mean", "HIV basics", "HIV overview", "tell me about HIV",
+      "VVU ni nini", "nieleze kuhusu VVU", "maelezo kuhusu VVU"],
+    related: ["hiv_testing_basics", "hiv_prevention", "where_test"],
+    source: WHO_HIV_SOURCE
+  },
   faq("hiv_testing_basics", {en:"What is HIV testing?",sw:"Upimaji wa VVU ni nini?"},
     {en:"HIV testing uses tests to find out whether you have HIV. In Kenya it is voluntary: a provider asks for your consent, explains your result, and connects you to prevention or care. You can get tested at a health facility or through community services.",sw:"Upimaji wa VVU hutumia vipimo kujua kama una VVU. Nchini Kenya upimaji ni wa hiari: mhudumu huomba ridhaa yako, hueleza majibu, na kukuunganisha na huduma za kinga au matibabu. Unaweza kupima katika kituo cha afya au kupitia huduma za jamii."},
     ["HIV testing", "HIV test", "what is an HIV test", "what's an HIV test", "why should I test for HIV", "why get an HIV test", "upimaji wa VVU", "kipimo cha VVU ni nini", "kwa nini nipime VVU"],
@@ -42,7 +59,7 @@ window.HTS_FAQ = [
       en: "PEP is medicine that may help prevent HIV after a possible exposure. If you think you may need it, contact a health professional as soon as possible; it needs to be started within 72 hours.",
       sw: "PEP ni dawa inayoweza kusaidia kuzuia VVU baada ya uwezekano wa kupata VVU. Ikiwa unafikiri unaweza kuihitaji, wasiliana na mhudumu wa afya haraka iwezekanavyo; inapaswa kuanzishwa ndani ya saa 72."
     },
-    keywords: ["post exposure prophylaxis", "after exposure", "recent exposure", "exposed within 72 hours", "i need pep after exposure", "should i take pep after exposure", "dawa ya pep", "baada ya kupata VVU", "ndani ya saa 72"],
+    keywords: ["pep", "post exposure prophylaxis", "after exposure", "recent exposure", "exposed within 72 hours", "i need pep after exposure", "should i take pep after exposure", "dawa ya pep", "baada ya kupata VVU", "ndani ya saa 72"],
     related: ["testing_window", "prep"],
     source: guideline(48)
   },
@@ -56,7 +73,7 @@ window.HTS_FAQ = [
       en: "PrEP is medicine that helps prevent HIV. A health professional can help you decide whether it may be right for you.",
       sw: "PrEP ni dawa inayosaidia kuzuia VVU. Mhudumu wa afya anaweza kukushauri kama inaweza kukufaa."
     },
-    keywords: ["pre exposure prophylaxis", "prevention medicine", "dawa ya kinga ya VVU"],
+    keywords: ["prep", "pre exposure prophylaxis", "prevention medicine", "dawa ya kinga ya VVU"],
     related: ["pep", "testing_window"],
     source: guideline(51)
   },

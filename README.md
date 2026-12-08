@@ -17,9 +17,19 @@ Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model i
 
 ## Curated HIV testing answers
 
-The FAQ summarizes the supplied *Kenya Integrated Guidelines on the Treatment and Prevention of HIV, STI and VH* (2026), especially HIV Testing Services on PDF pages 35–47, PEP on page 48, and PrEP on page 51. Every answer links to its source page in a [public copy of the guideline](https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf). The attached local PDF was the source used for review; it is not included in this repository.
+The testing and prevention FAQs summarize the supplied *Kenya Integrated Guidelines on the Treatment and Prevention of HIV, STI and VH* (2026), especially HIV Testing Services on PDF pages 35–47, PEP on page 48, and PrEP on page 51. The HIV basics answer summarizes the [WHO HIV and AIDS fact sheet](https://www.who.int/news-room/fact-sheets/detail/hiv-aids). Every answer links to its source. The attached local PDF was the source used for guideline review; it is not included in this repository.
 
-The FAQ covers basic HIV prevention, what HIV testing is, testing consent and privacy, where and how to test, test timing, negative/reactive/positive/inconclusive results, self-testing, testing in pregnancy and infancy, adolescent and partner testing, routine retesting, and testing while using PrEP or PEP. Search uses one shared topic vocabulary and a cached index of all reviewed questions and aliases. It returns a fixed answer only for a clear match; mixed or unsupported questions receive a fallback. It does not retrieve guideline passages or generate new answers. A finite FAQ cannot answer every possible personal or clinical question. Clinical and Kiswahili review are still required before public deployment.
+The supported answer concepts are:
+
+| Area | Curated answer IDs |
+| --- | --- |
+| HIV and prevention | `hiv_basics`, `hiv_prevention`, `pep`, `prep` |
+| Testing fundamentals | `hiv_testing_basics`, `testing_process`, `where_test`, `voluntary_private`, `self_test`, `testing_window`, `routine_retesting` |
+| Test results | `negative_test`, `reactive_test`, `inconclusive_test`, `positive_result_meaning`, `positive_test` |
+| People and relationships | `pregnancy_testing`, `infant_testing`, `adolescent_testing`, `partner_testing` |
+| Testing while using prevention medicine | `prep_testing`, `pep_testing` |
+
+Each ID maps to one fixed answer and its cited source. The shared router recognizes curated phrases and related wording; its test matrix includes every answer concept. Mixed, personal, or unsupported questions receive a fallback. The app does not retrieve guideline passages or generate new answers. No finite FAQ can cover every possible question. Clinical and Kiswahili review are still required before public deployment.
 
 FAQ searches stay in the browser. Optional feedback sends a FAQ ID and helpful/not-helpful vote; counts stay in server memory. Model answers are sent to the server for scoring and are not persisted by this app. An online host may keep separate request logs. Facility search results also require verification before public deployment.
 

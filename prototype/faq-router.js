@@ -9,7 +9,8 @@
     "ya", "wa", "kwa", "je", "kuhusu", "ninaweza", "ninawezaje", "yangu", "yake",
     "people", "person", "ways", "possible", "kept", "offered", "available", "using",
     "take", "much", "then", "next", "came", "back", "up", "la", "tukio",
-    "maambukizi", "myself", "kupata"
+    "maambukizi", "myself", "kupata", "tell", "information", "overview", "know",
+    "want", "like", "nieleze", "niambie", "habari", "maelezo", "tafadhali"
   ]);
   // One vocabulary is used for every curated answer and all its search phrases.
   const concept = {
@@ -35,7 +36,8 @@
     long: "timing", during: "during", while: "during", wakati: "during",
     after: "after", baada: "after", before: "before", kabla: "before",
     often: "frequency", frequently: "frequency", frequency: "frequency", ngapi: "frequency",
-    retest: "repeat", repeat: "repeat", again: "repeat", follow: "repeat", tena: "repeat",
+    retest: "repeat", retested: "repeat", retesting: "repeat", repeat: "repeat",
+    again: "repeat", follow: "repeat", tena: "repeat",
     happens: "process", happen: "process", process: "process", works: "process",
     work: "process", fanyikaje: "process", explain: "definition", meaning: "meaning",
     mean: "meaning", means: "meaning", maana: "meaning", yanamaanisha: "meaning",
@@ -133,6 +135,11 @@
     if (!normalized) return null;
     const { exact, documents, frequency } = getIndex(entries, language);
     if (exact.has(normalized)) return exact.get(normalized);
+    const overviewTopic = normalized.replace(
+      /^(?:please )?(?:(?:can|could) you )?(?:tell me about|explain|give me information about|give an overview of|i want to know about|i would like to know about|what is) /,
+      ""
+    ).replace(/^(?:tafadhali )?(?:nieleze kuhusu|niambie kuhusu|maelezo kuhusu|habari kuhusu) /, "");
+    if (overviewTopic !== normalized && exact.has(overviewTopic)) return exact.get(overviewTopic);
 
     const words = topicWords(query);
     if (!words.length) return null;
