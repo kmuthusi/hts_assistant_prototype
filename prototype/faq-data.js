@@ -5,13 +5,19 @@ function guideline(page) {
     url: `${HTS_GUIDELINE}#page=${page}` };
 }
 function faq(id, question, answer, keywords, related, page) {
-  return { id, question, answer, keywords, related, source: guideline(page) };
+  const pages = Array.isArray(page) ? page : [page];
+  return { id, question, answer, keywords, related,
+    source: guideline(pages[0]), sources: pages.map(guideline) };
 }
 window.HTS_FAQ = [
   faq("hiv_testing_basics", {en:"What is HIV testing?",sw:"Upimaji wa VVU ni nini?"},
     {en:"HIV testing uses tests to find out whether you have HIV. In Kenya it is voluntary: a provider asks for your consent, explains your result, and connects you to prevention or care. You can get tested at a health facility or through community services.",sw:"Upimaji wa VVU hutumia vipimo kujua kama una VVU. Nchini Kenya upimaji ni wa hiari: mhudumu huomba ridhaa yako, hueleza majibu, na kukuunganisha na huduma za kinga au matibabu. Unaweza kupima katika kituo cha afya au kupitia huduma za jamii."},
     ["HIV testing", "HIV test", "what is an HIV test", "what's an HIV test", "why should I test for HIV", "why get an HIV test", "upimaji wa VVU", "kipimo cha VVU ni nini", "kwa nini nipime VVU"],
     ["testing_process", "where_test", "self_test"], 35),
+  faq("hiv_prevention", {en:"How can I reduce my risk of HIV?",sw:"Ninawezaje kupunguza hatari ya kupata VVU?"},
+    {en:"Using condoms consistently and correctly and not sharing needles or syringes can reduce HIV exposure. If a possible exposure was within the past 72 hours, ask a health professional about PEP as soon as possible. If exposure risk continues, ask about PrEP. A provider can help you choose prevention options and testing that fit your situation.",sw:"Kutumia kondomu kwa usahihi kila mara na kutoshiriki sindano au vifaa vya kudungia kunaweza kupunguza uwezekano wa kupata VVU. Ikiwa huenda ulipata VVU ndani ya saa 72 zilizopita, muulize mhudumu wa afya haraka iwezekanavyo kuhusu PEP. Ikiwa hatari inaendelea, uliza kuhusu PrEP. Mhudumu anaweza kukusaidia kuchagua njia za kinga na upimaji zinazokufaa."},
+    ["how can I prevent HIV", "how do I prevent HIV", "prevent HIV", "HIV prevention", "how can I avoid HIV", "protect myself from HIV", "reduce HIV risk", "jinsi ya kujikinga na VVU", "kuzuia VVU", "kupunguza hatari ya VVU"],
+    ["prep", "pep", "testing_window"], [50, 48, 51]),
   {
     id: "testing_window",
     question: {

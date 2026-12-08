@@ -12,6 +12,9 @@
     ["What is an HIV test?", "en", "hiv_testing_basics"],
     ["What's an HIV test?", "en", "hiv_testing_basics"],
     ["Why should I test for HIV?", "en", "hiv_testing_basics"],
+    ["how can I prevent HIV?", "en", "hiv_prevention"],
+    ["How can I avoid HIV?", "en", "hiv_prevention"],
+    ["Jinsi ya kujikinga na VVU?", "sw", "hiv_prevention"],
     ["What is PEP?", "en", "pep"],
     ["I need PEP after exposure", "en", "pep"],
     ["I was exposed within 72 hours", "en", "pep"],
@@ -82,7 +85,9 @@
         const result = global.HTS_FAQ_ROUTER.findFaq(entry.question[language], global.HTS_FAQ, language);
         if (result?.id !== entry.id) throw new Error(`Question did not route to ${entry.id} (${language})`);
       }
-      if (!entry.source.url.includes("#page=")) throw new Error(`Missing guideline page for ${entry.id}`);
+      for (const source of entry.sources || [entry.source]) {
+        if (!source.url.includes("#page=")) throw new Error(`Missing guideline page for ${entry.id}`);
+      }
       for (const alias of entry.keywords) {
         for (const language of ["en", "sw"]) {
           const result = global.HTS_FAQ_ROUTER.findFaq(alias, global.HTS_FAQ, language);

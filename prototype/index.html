@@ -34,7 +34,7 @@
 
   <section id="faqView" class="view active card">
     <h2 data-i18n="faqTitle">Answers to common questions</h2>
-    <p class="section-intro" data-i18n="faqIntro">Ask about HIV testing, self-testing, PEP, PrEP, or what to do after a test result.</p>
+    <p class="section-intro" data-i18n="faqIntro">Ask about HIV prevention, testing, self-testing, PEP, PrEP, or what to do after a test result.</p>
     <form id="faqForm" class="composer">
       <label class="sr-only" for="faqQuery" data-i18n="faqPlaceholder">Type a question</label>
       <input id="faqQuery" type="search" autocomplete="off" data-i18n-placeholder="faqPlaceholder" placeholder="Type a question">
@@ -121,7 +121,7 @@ const translations = {
     heroTitle: "HIV testing, explained simply",
     heroText: "Explore short answers, an optional model score, and places to look for testing services.",
     navFaq: "Ask a question", navRisk: "Explore HIV risk factors", navFacilities: "Find services", navPrivacy: "Privacy",
-    faqTitle: "Answers to common questions", faqIntro: "Ask about HIV testing, self-testing, PEP, PrEP, or what to do after a test result.",
+    faqTitle: "Answers to common questions", faqIntro: "Ask about HIV prevention, testing, self-testing, PEP, PrEP, or what to do after a test result.",
     faqPlaceholder: "Type a question", searchButton: "Search", faqDraftNotice: "Answers summarize Kenya's 2026 guidance. Clinical and Kiswahili review are still needed.",
     greetingTitle: "What would you like to know?",
     greeting: "Type your HIV testing question above. Answers come from a curated summary of Kenya's 2026 guidance.",
@@ -178,7 +178,7 @@ const translations = {
     heroTitle: "Taarifa rahisi kuhusu upimaji wa VVU",
     heroText: "Soma majibu mafupi, chunguza alama ya hiari ya modeli, na tafuta maeneo ya huduma za upimaji.",
     navFaq: "Uliza swali", navRisk: "Chunguza hatari ya VVU", navFacilities: "Tafuta huduma", navPrivacy: "Faragha",
-    faqTitle: "Majibu kwa maswali ya kawaida", faqIntro: "Uliza kuhusu upimaji wa VVU, kujipima, PEP, PrEP, au hatua baada ya kupata majibu ya kipimo.",
+    faqTitle: "Majibu kwa maswali ya kawaida", faqIntro: "Uliza kuhusu kinga, upimaji wa VVU, kujipima, PEP, PrEP, au hatua baada ya kupata majibu ya kipimo.",
     faqPlaceholder: "Andika swali", searchButton: "Tafuta", faqDraftNotice: "Majibu yanafupisha mwongozo wa Kenya wa 2026. Mapitio ya kitabibu na Kiswahili bado yanahitajika.",
     greetingTitle: "Ungependa kujua nini?",
     greeting: "Andika swali lako kuhusu upimaji wa VVU hapo juu. Majibu yanatokana na muhtasari wa mwongozo wa Kenya wa 2026.",
@@ -324,9 +324,9 @@ function renderFaqAnswer(entry) {
   lastFaq = entry;
   lastFaqUnmatched = false;
   const answer = entry.answer[language];
-  const source = entry.source.url
-    ? `<a href="${escapeHTML(entry.source.url)}" target="_blank" rel="noopener">${escapeHTML(entry.source[language])}</a>`
-    : `<span>${escapeHTML(entry.source[language])}</span>`;
+  const source = (entry.sources || [entry.source]).map(item => item.url
+    ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener">${escapeHTML(item[language])}</a>`
+    : `<span>${escapeHTML(item[language])}</span>`).join(" · ");
   const related = entry.related.map(id => faqData.find(item => item.id === id)).filter(Boolean);
   const relatedHTML = related.length
     ? `<div class="related"><strong>${text("related")}:</strong>${related.map(item =>
