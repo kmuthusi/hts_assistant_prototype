@@ -71,19 +71,20 @@
         <label><span data-i18n="prepLabel">Are you taking PrEP, medicine to help prevent HIV?</span><select name="CurrentlyOnPrep"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         </div>
       </fieldset>
-      <fieldset class="question-group support-group">
-        <legend data-i18n="supportTitle">Do any of these situations apply to you?</legend>
-        <p class="muted" data-i18n="supportIntro">Choose Yes to see relevant next steps. These answers do not change the score group, and you can use them without a score.</p>
-        <div class="grid">
-        <label><span data-i18n="exposureLabel">Possible exposure in the past 72 hours</span><select name="recent_possible_exposure"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="reactiveLabel">My HIV test showed a possible positive result (reactive)</span><select name="reactive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="inconclusiveLabel">My HIV test result was unclear (inconclusive)</span><select name="inconclusive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        <label><span data-i18n="violenceLabel">Support after sexual or gender-based violence</span><select name="sexual_assault_or_gbv"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
-        </div>
-      </fieldset>
       <button type="submit" data-i18n="estimateButton">See my score group</button>
     </form>
     <section id="riskOutput" class="card" hidden aria-live="polite"></section>
+    <section id="supportCard" class="card support-card" aria-labelledby="supportTitle">
+      <h2 id="supportTitle" data-i18n="supportTitle">Get support and next steps</h2>
+      <p class="section-intro" data-i18n="supportIntro">Choose Yes to see next steps right away. You do not need a score, and these answers do not change it.</p>
+      <div class="grid">
+        <label><span data-i18n="exposureLabel">Possible exposure in the past 72 hours</span><select name="recent_possible_exposure"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="reactiveLabel">My HIV test showed a possible positive result (reactive)</span><select name="reactive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="inconclusiveLabel">My HIV test result was unclear (inconclusive)</span><select name="inconclusive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+        <label><span data-i18n="violenceLabel">I want support after sexual or gender-based violence</span><select name="sexual_assault_or_gbv"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
+      </div>
+      <div id="supportOutput" class="support-output" hidden aria-live="polite"></div>
+    </section>
   </section>
 
   <section id="facilityView" class="view card">
@@ -168,8 +169,8 @@ const translations = {
     activeLabel: "Currently sexually active?", condomLabel: "Has a condom broken or slipped?",
     stiLabel: "Do you have, or think you may have, a sexually transmitted infection (STI)?", prepLabel: "Are you taking PrEP, medicine to help prevent HIV?",
     preferNot: "Prefer not to say", preferNotSex: "Prefer not to say", female: "Female", male: "Male", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
-    supportTitle: "Do any of these situations apply to you?",
-    supportIntro: "Choose Yes to see relevant next steps. These answers do not change the score group, and you can use them without a score.",
+    supportTitle: "Get support and next steps",
+    supportIntro: "Choose Yes to see next steps right away. You do not need a score, and these answers do not change it.",
     exposureLabel: "I may have been exposed to HIV in the past 72 hours", reactiveLabel: "My HIV test showed a possible positive result (reactive)",
     inconclusiveLabel: "My HIV test result was unclear (inconclusive)", violenceLabel: "I want support after sexual or gender-based violence",
     skip: "Skip this question", estimateButton: "See my score group", preparing: "Finding your score group…",
@@ -179,9 +180,7 @@ const translations = {
     rangeBelow: "Below", rangeToBelow: "to below", rangeOrMore: "or more", scoreSelected: "Your group",
     scoreNotPercent: "This number is not a percentage chance of having HIV.", scoreRounding: "The number shown is rounded; the group uses the full score. These cutoffs have not been checked for health decisions.",
     lowPosition: "First of four score ranges", mediumPosition: "Second of four score ranges", highPosition: "Third of four score ranges", highestPosition: "Fourth of four score ranges",
-    riskNoAnswers: "Answer a question in the first two sections to see a score group, or choose a situation for helpful next steps.",
-    supportOnlyTitle: "Helpful next steps",
-    supportOnlyIntro: "You can get information about these topics without answering the model questions.",
+    riskNoAnswers: "Answer at least one score question above to see a score group. You can use the support questions below without a score.",
     resultDisclaimer: "This group is not an HIV test result. Testing is the way to learn your HIV status, whatever group appears here.",
     nextSteps: "Helpful next steps", action_recent_possible_exposure: "If you may have been exposed to HIV in the past 72 hours, contact a health professional as soon as possible. Ask about PEP, medicine that may prevent HIV after exposure.",
     action_reactive_hiv_test: "A possible positive result needs another test with a trained provider. One reactive test alone does not confirm HIV.",
@@ -240,8 +239,8 @@ const translations = {
     stiLabel: "Je, una au unadhani una maambukizi ya zinaa?", prepLabel: "Je, unatumia PrEP, dawa ya kusaidia kuzuia VVU?",
     preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema", female: "Mwanamke", male: "Mwanaume", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
     unknown: "Haijulikani", negative: "Hasi", positive: "Chanya",
-    supportTitle: "Je, kuna hali yoyote kati ya hizi inayokuhusu?",
-    supportIntro: "Chagua Ndiyo ili kuona hatua zinazoweza kusaidia. Majibu haya hayabadilishi kundi la alama, na unaweza kuyatumia bila alama.",
+    supportTitle: "Pata msaada na hatua zinazofuata",
+    supportIntro: "Chagua Ndiyo ili kuona hatua zinazoweza kusaidia mara moja. Huhitaji alama, na majibu haya hayabadilishi kundi la alama.",
     exposureLabel: "Huenda nilipata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Kipimo changu kilionyesha uwezekano wa kuwa na VVU (majibu tendaji)",
     inconclusiveLabel: "Majibu ya kipimo changu cha VVU hayakuwa wazi", violenceLabel: "Nahitaji msaada baada ya ukatili wa kingono au kijinsia",
     skip: "Ruka swali hili", estimateButton: "Ona kundi langu la alama", preparing: "Tunatafuta kundi lako la alama…",
@@ -251,9 +250,7 @@ const translations = {
     rangeBelow: "Chini ya", rangeToBelow: "hadi chini ya", rangeOrMore: "au zaidi", scoreSelected: "Kundi lako",
     scoreNotPercent: "Nambari hii si asilimia ya uwezekano wako wa kuwa na VVU.", scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kwa maamuzi ya afya.",
     lowPosition: "Kiwango cha kwanza kati ya vinne", mediumPosition: "Kiwango cha pili kati ya vinne", highPosition: "Kiwango cha tatu kati ya vinne", highestPosition: "Kiwango cha nne kati ya vinne",
-    riskNoAnswers: "Jibu swali katika sehemu mbili za kwanza ili kuona kundi la alama, au chagua hali inayokuhusu kuona hatua zinazoweza kusaidia.",
-    supportOnlyTitle: "Hatua zinazoweza kusaidia",
-    supportOnlyIntro: "Unaweza kupata taarifa kuhusu mada hizi bila kujibu maswali ya modeli.",
+    riskNoAnswers: "Jibu angalau swali moja kuhusu alama hapo juu ili kuona kundi la alama. Unaweza kutumia maswali ya msaada hapa chini bila alama.",
     resultDisclaimer: "Kundi hili si majibu ya kipimo cha VVU. Kipimo cha VVU ndicho njia ya kujua hali yako, bila kujali kundi linaloonyeshwa hapa.",
     nextSteps: "Hatua zinazoweza kusaidia", action_recent_possible_exposure: "Ikiwa huenda ulihatarishwa kupata VVU ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka. Uliza kuhusu PEP, dawa inayoweza kuzuia VVU baada ya tukio la hatari.",
     action_reactive_hiv_test: "Majibu yanayoonyesha uwezekano wa VVU yanahitaji kipimo kingine kwa mhudumu aliyefunzwa. Kipimo kimoja chenye majibu tendaji hakithibitishi VVU.",
@@ -292,9 +289,7 @@ let language = "en";
 let lastFaq = null;
 let lastFaqUnmatched = false;
 let lastModelResult = null;
-let lastSupportCodes = null;
-let lastRiskErrorCodes = null;
-let lastRiskErrorKey = "estimateError";
+let lastRiskErrorKey = null;
 let riskRequestId = 0;
 let modelUnavailable = false;
 let facilityDirectoryPromise = null;
@@ -323,8 +318,8 @@ function setLanguage(nextLanguage) {
   else if (lastFaqUnmatched) renderNoMatch();
   else renderGreeting();
   if (lastModelResult) renderRiskResult(lastModelResult);
-  else if (lastSupportCodes) renderSupportOnly(lastSupportCodes);
-  else if (lastRiskErrorCodes) renderEstimateUnavailable(lastRiskErrorCodes, lastRiskErrorKey);
+  else if (lastRiskErrorKey) renderRiskMessage(lastRiskErrorKey);
+  renderSupportActions();
   if (lastFacilityResult) renderFacilities(lastFacilityResult);
   renderModelStatus();
 }
@@ -443,6 +438,12 @@ document.getElementById("faqForm").addEventListener("submit", event => {
 
 const riskForm = document.getElementById("riskForm");
 const riskOutput = document.getElementById("riskOutput");
+const supportCard = document.getElementById("supportCard");
+const supportOutput = document.getElementById("supportOutput");
+const supportFields = [
+  "recent_possible_exposure", "reactive_hiv_test",
+  "inconclusive_hiv_test", "sexual_assault_or_gbv"
+];
 
 function renderRiskResult(result) {
   const bands = { Low: "low", Medium: "medium", High: "high", Highest: "highest" };
@@ -490,7 +491,6 @@ function renderRiskResult(result) {
     </section>
     <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
     <p>${text("resultDisclaimer")}</p>
-    ${supportActionsHTML(Array.isArray(result.safety_action_codes) ? result.safety_action_codes : [])}
   </div>`;
   riskOutput.hidden = false;
 }
@@ -504,25 +504,28 @@ function supportActionsHTML(codes) {
     : "";
 }
 
-function renderSupportOnly(codes) {
-  riskOutput.innerHTML = `<div class="result"><h2>${text("supportOnlyTitle")}</h2>
-    <p>${text("supportOnlyIntro")}</p>${supportActionsHTML(codes)}
-  </div>`;
-  riskOutput.hidden = false;
+function renderSupportActions() {
+  const codes = supportFields.filter(name =>
+    supportCard.querySelector(`select[name="${name}"]`).value === "Yes"
+  );
+  supportOutput.hidden = codes.length === 0;
+  supportOutput.innerHTML = codes.length
+    ? `<div class="result">${supportActionsHTML(codes)}</div>` : "";
 }
 
-function renderEstimateUnavailable(codes, errorKey = "estimateError") {
-  riskOutput.innerHTML = `<div class="result"><p class="error">${text(errorKey)}</p>
-    ${supportActionsHTML(codes)}</div>`;
+supportCard.addEventListener("change", renderSupportActions);
+
+function renderRiskMessage(key) {
+  riskOutput.innerHTML = key === "riskNoAnswers"
+    ? `<p>${text(key)}</p>`
+    : `<div class="result"><p class="error">${text(key)}</p></div>`;
   riskOutput.hidden = false;
 }
 
 riskForm.addEventListener("input", () => {
   riskRequestId += 1;
   lastModelResult = null;
-  lastSupportCodes = null;
-  lastRiskErrorCodes = null;
-  lastRiskErrorKey = "estimateError";
+  lastRiskErrorKey = null;
   riskOutput.hidden = true;
 });
 
@@ -543,30 +546,16 @@ riskForm.addEventListener("submit", async event => {
   const hasModelAnswer = modelFields.some(name =>
     payload[name] && payload[name] !== "__missing__"
   );
-  const safetyCodes = [
-    "recent_possible_exposure", "reactive_hiv_test",
-    "inconclusive_hiv_test", "sexual_assault_or_gbv"
-  ].filter(name => payload[name] === "Yes");
   const requestId = ++riskRequestId;
   if (!hasModelAnswer) {
     lastModelResult = null;
-    lastRiskErrorCodes = null;
-    if (safetyCodes.length) {
-      lastSupportCodes = safetyCodes;
-      renderSupportOnly(safetyCodes);
-    } else {
-      lastSupportCodes = null;
-      riskOutput.innerHTML = `<p>${text("riskNoAnswers")}</p>`;
-      riskOutput.hidden = false;
-    }
+    lastRiskErrorKey = "riskNoAnswers";
+    renderRiskMessage(lastRiskErrorKey);
     submitButton.disabled = false;
     submitButton.textContent = text("estimateButton");
     return;
   }
-  lastSupportCodes = null;
-  lastRiskErrorCodes = null;
-  lastRiskErrorKey = "estimateError";
-  riskOutput.innerHTML = `<p>${text("preparing")}</p>${supportActionsHTML(safetyCodes)}`;
+  lastRiskErrorKey = null;
   let errorKey = "estimateError";
   try {
     const response = await fetch("/api/v1/predict-risk", {
@@ -599,9 +588,8 @@ riskForm.addEventListener("submit", async event => {
     if (requestId !== riskRequestId) return;
     console.error("Score request failed:", error);
     lastModelResult = null;
-    lastRiskErrorCodes = safetyCodes;
     lastRiskErrorKey = errorKey;
-    renderEstimateUnavailable(safetyCodes, errorKey);
+    renderRiskMessage(errorKey);
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = text("estimateButton");

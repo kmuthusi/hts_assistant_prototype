@@ -34,7 +34,7 @@ The supported answer concepts are:
 
 Each ID maps to one fixed answer and its cited source. The shared router recognizes curated phrases and related wording; its test matrix includes every answer concept. Mixed, personal, or unsupported questions receive a fallback. The app does not retrieve guideline passages or generate new answers. No finite FAQ can cover every possible question. Clinical and Kiswahili review are still required before public deployment.
 
-FAQ searches stay in the browser. Optional feedback sends a FAQ ID and helpful/not-helpful vote; counts stay in server memory. Model answers are sent to the server for scoring and are not persisted by this app. An online host may keep separate request logs. Facility search results also require verification before public deployment.
+FAQ searches stay in the browser. Optional feedback sends a FAQ ID and helpful/not-helpful vote; counts stay in server memory. Model answers are sent to the server for scoring and are not persisted by this app. The separate support questions show next steps immediately in the browser, do not affect the score, and are not sent with model answers. An online host may keep separate request logs. Facility search results also require verification before public deployment.
 
 ## Facility search
 

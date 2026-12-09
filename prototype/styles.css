@@ -75,7 +75,8 @@ input::placeholder { color: #6b818c; }
 .question-group { min-width: 0; margin: 26px 0 0; padding: 26px; border: 1px solid #d9e7e8; border-radius: 18px; background: #fff; }
 .question-group legend { max-width: 100%; padding: 0 9px; color: #164b5a; font-weight: 780; font-size: 1.1rem; }
 .question-group .muted { margin: 0 0 18px; }
-.support-group { background: #f6faf9; }
+.support-card { background: #f6faf9; }
+.support-output { margin-top: 22px; }
 #riskForm > button { margin-top: 26px; }
 .result { background: #f0f8f7; border: 1px solid #c8e1df; border-left: 6px solid #0b7980; border-radius: 15px; padding: clamp(20px, 3vw, 30px); }
 .result h2 { margin-top: 0; }
