@@ -55,7 +55,7 @@
         <legend data-i18n="aboutYouTitle">About you and testing</legend>
         <div class="grid">
         <label><span data-i18n="ageLabel">Age group</span><select name="AgeCategory"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="&lt;15" data-i18n="under15">Under 15</option><option value="15-24">15–24</option><option value="25+">25+</option></select></label>
-        <label><span data-i18n="sexLabel">Sex (this tool has only female and male options)</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say</option><option value="F" data-i18n="female">Female</option><option value="M" data-i18n="male">Male</option></select></label>
+        <label><span data-i18n="sexLabel">Sex</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say</option><option value="F" data-i18n="female">Female</option><option value="M" data-i18n="male">Male</option></select></label>
         <label><span data-i18n="testedLabel">Have you ever tested for HIV?</span><select name="EverTestedForHiv"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="Yes" data-i18n="yes">Yes</option><option value="No" data-i18n="no">No</option></select></label>
         <label><span data-i18n="monthsLabel">Months since your last test</span><input name="MonthsSinceLastTest" type="number" min="0" step="1" data-i18n-placeholder="monthsPlaceholder" placeholder="Leave blank if unknown"></label>
         </div>
@@ -162,7 +162,7 @@ const translations = {
     riskPrivacy: "Answer only what you want to share. You can skip questions; the tool treats skipped answers as unknown. Answer at least one question in the first two sections to see a score group.",
     aboutYouTitle: "About you and testing", preventionTitle: "Relationships and prevention",
     modelUnavailableNotice: "The score tool is unavailable right now. You can still read the information below.",
-    ageLabel: "Age group", sexLabel: "Sex (this tool has only female and male options)", testedLabel: "Have you ever tested for HIV?",
+    ageLabel: "Age group", sexLabel: "Sex", testedLabel: "Have you ever tested for HIV?",
     monthsLabel: "Months since your last test", monthsPlaceholder: "Leave blank if unknown",
     partnerLabel: "Partner's HIV status, if known", newPartnerLabel: "New sexual partner?",
     activeLabel: "Currently sexually active?", condomLabel: "Has a condom broken or slipped?",
@@ -233,7 +233,7 @@ const translations = {
     riskPrivacy: "Jibu maswali unayotaka tu. Unaweza kuruka mengine; zana itachukulia majibu hayo kuwa hayajulikani. Jibu angalau swali moja katika sehemu mbili za kwanza ili kuona kundi la alama.",
     aboutYouTitle: "Kukuhusu na upimaji", preventionTitle: "Mahusiano na kinga",
     modelUnavailableNotice: "Zana ya alama haipatikani kwa sasa. Bado unaweza kusoma taarifa zilizo hapa chini.",
-    ageLabel: "Kikundi cha umri", sexLabel: "Jinsia (zana hii ina chaguo la mwanamke au mwanaume pekee)", testedLabel: "Je, umewahi kupima VVU?",
+    ageLabel: "Kikundi cha umri", sexLabel: "Jinsia", testedLabel: "Je, umewahi kupima VVU?",
     monthsLabel: "Miezi tangu ulipopima mara ya mwisho", monthsPlaceholder: "Acha wazi kama hujui",
     partnerLabel: "Hali ya VVU ya mwenzi, ikiwa inajulikana", newPartnerLabel: "Mwenzi mpya wa ngono?",
     activeLabel: "Je, unashiriki ngono kwa sasa?", condomLabel: "Je, kondomu imepasuka au kuteleza?",
