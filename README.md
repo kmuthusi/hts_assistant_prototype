@@ -1,8 +1,8 @@
 # HTS Navigator
 
-A bilingual prototype for HIV testing questions, an optional exploratory model category, and service searches. The app lives in [`prototype/`](prototype/).
+A bilingual prototype with three main tasks: ask HIV questions, explore risk factors and a model score group, and find services. The app lives in [`prototype/`](prototype/).
 
-The English and Kiswahili About tab explains the curated answers, score limits, service search, sources, and pilot status. Privacy remains a separate tab.
+The English and Kiswahili About page is linked from the header beside the language switcher and explains the curated answers, score limits, service search, sources, and pilot status. Privacy remains a main tab and is linked beside the score questions.
 
 ## Run
 
@@ -13,9 +13,9 @@ python -m venv .venv
 .venv\Scripts\python.exe server.py
 ```
 
-Open <http://localhost:8000>. FAQ and support information remain available when the optional prediction service is unavailable. The three saved files required for scoring are included under `prototype/model_package/model/`; the source job package and other training artifacts are excluded. The saved model, preprocessor and calibrator come from job `job_1796722320_01f01304a60e3e41`; `package_provenance.json` records their hashes.
+Open <http://localhost:8000>. FAQ and support information remain available when the prediction service is unavailable. The score form has two steps, with Back and Skip controls; skipping clears answers in that step. The three saved files required for scoring are included under `prototype/model_package/model/`; the source job package and other training artifacts are excluded. The saved model, preprocessor and calibrator come from job `job_1796722320_01f01304a60e3e41`; `package_provenance.json` records their hashes.
 
-Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model is ready. The model category and score are exploratory comparisons of recorded test-result patterns. They are not an HIV test result, a diagnosis, or a validated estimate of someone's current status or future chance of acquiring HIV. The service checks the model's positive-class, artifact hashes and feature-order contracts before scoring. This job's preprocessor represents skipped Sex answers explicitly, so the app can score when Sex is unanswered but another model question is answered. The four score bands retain the user-specified cutoffs (`<0.0175`, `0.0175–<0.0292`, `0.0292–<0.0470`, `≥0.0470`); they are not clinical thresholds or exact quartiles for the new run. The result shows the number as model points, its score group, and all four colour-coded ranges. It explicitly says the number is not a percentage chance of HIV. The API returns the actual cutoffs used for the display.
+Set `PORT` if 8000 is unavailable. `GET /api/health` reports whether the model is ready. The model category and score are exploratory comparisons of recorded test-result patterns. They are not an HIV test result, a diagnosis, or a validated estimate of someone's current status or future chance of acquiring HIV. The service checks the model's positive-class, artifact hashes and feature-order contracts before scoring. This job's preprocessor represents skipped Sex answers explicitly, so the app can score when Sex is unanswered but another model question is answered. The four score bands retain the user-specified cutoffs (`<0.0175`, `0.0175–<0.0292`, `0.0292–<0.0470`, `≥0.0470`); they are not clinical thresholds or exact quartiles for the new run. The result shows the number as model points, its score group, and all four colour-coded ranges. It explicitly says the number is not a percentage chance of HIV and gives the same guideline-based testing and prevention next steps in every group. The API returns the actual cutoffs used for the display.
 
 ## Curated HIV testing answers
 

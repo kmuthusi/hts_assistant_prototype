@@ -15,9 +15,12 @@
   <header class="card hero">
     <div class="topbar">
       <div class="brand"><img src="/icon.svg" alt="" width="36" height="36"><span>HTS Navigator</span></div>
-      <div class="language-picker" aria-label="Language">
-        <button type="button" class="active" data-language="en" aria-pressed="true">English</button>
-        <button type="button" data-language="sw" aria-pressed="false">Kiswahili</button>
+      <div class="header-actions">
+        <button type="button" class="header-about" data-view="aboutApp" data-i18n="aboutTitle" aria-pressed="false">About this app</button>
+        <div class="language-picker" aria-label="Language">
+          <button type="button" class="active" data-language="en" aria-pressed="true">English</button>
+          <button type="button" data-language="sw" aria-pressed="false">Kiswahili</button>
+        </div>
       </div>
     </div>
     <p class="eyebrow" data-i18n="heroEyebrow">Clear information · Your choice</p>
@@ -30,7 +33,6 @@
     <button type="button" class="tab" data-view="riskView" aria-pressed="false"><span class="tab-kicker">02</span><span data-i18n="navRisk">Explore your risk factors</span></button>
     <button type="button" class="tab" data-view="facilityView" aria-pressed="false"><span class="tab-kicker">03</span><span data-i18n="navFacilities">Find services</span></button>
     <button type="button" class="tab" data-view="privacyView" aria-pressed="false"><span class="tab-kicker">04</span><span data-i18n="navPrivacy">Privacy</span></button>
-    <button type="button" class="tab" data-view="aboutApp" aria-pressed="false"><span class="tab-kicker">05</span><span data-i18n="navAbout">About</span></button>
   </nav>
 
   <section id="faqView" class="view active card">
@@ -42,17 +44,21 @@
       <button type="submit" data-i18n="searchButton">Search</button>
     </form>
     <div id="chat" class="chat" aria-live="polite"></div>
-    <p class="muted" data-i18n="faqDraftNotice">These prepared answers draw on Kenya's HIV guidelines and WHO information. They are still being reviewed for this pilot.</p>
   </section>
 
   <section id="riskView" class="view">
     <form id="riskForm" class="card">
       <h2 data-i18n="riskTitle">Explore your HIV risk factors</h2>
-      <p class="notice form-lead" data-i18n="riskNotice">The score questions ask about you, past testing, relationships, and prevention. The optional group compares those answers with past HIV test records. It cannot tell whether you have HIV or your personal chance of getting it.</p>
+      <p class="notice form-lead" data-i18n="riskNotice">Explore questions about HIV testing, sexual health, and prevention. The model score compares your answers with past HIV test records; it cannot tell whether you have HIV or your chance of getting it.</p>
       <p id="modelStatus" class="notice" hidden aria-live="polite"></p>
-      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you want to share. You can skip questions; the tool treats skipped answers as unknown. Answer at least one question in the first two sections to see a score group.</p>
-      <fieldset class="question-group">
-        <legend data-i18n="aboutYouTitle">About you and testing</legend>
+      <p class="muted form-lead" data-i18n="riskPrivacy">Answer only what you want to share. You can skip any question. Answer at least one to see a score group.</p>
+      <button type="button" class="text-link" data-view="privacyView" data-i18n="privacyLink">How we use your answers</button>
+      <div class="score-progress">
+        <p id="scoreStepStatus" class="score-step-status" tabindex="-1" aria-live="polite">Step 1 of 2</p>
+        <div class="score-progress-track" aria-hidden="true"><span id="scoreProgressFill"></span></div>
+      </div>
+      <fieldset class="question-group" data-score-step="0">
+        <legend data-i18n="aboutYouTitle">You and HIV testing</legend>
         <div class="grid">
         <label><span data-i18n="ageLabel">Age group</span><select name="AgeCategory"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="&lt;15" data-i18n="under15">Under 15</option><option value="15-24">15–24</option><option value="25+">25+</option></select></label>
         <label><span data-i18n="sexLabel">Sex</span><select name="Sex"><option value="__missing__" selected data-i18n="preferNotSex">Prefer not to say</option><option value="F" data-i18n="female">Female</option><option value="M" data-i18n="male">Male</option></select></label>
@@ -60,8 +66,8 @@
         <label><span data-i18n="monthsLabel">Months since your last test</span><input name="MonthsSinceLastTest" type="number" min="0" step="1" data-i18n-placeholder="monthsPlaceholder" placeholder="Leave blank if unknown"></label>
         </div>
       </fieldset>
-      <fieldset class="question-group">
-        <legend data-i18n="preventionTitle">Relationships and prevention</legend>
+      <fieldset class="question-group" data-score-step="1" hidden>
+        <legend data-i18n="preventionTitle">Sexual health and HIV prevention</legend>
         <div class="grid">
         <label><span data-i18n="partnerLabel">Partner's HIV status, if known</span><select name="PartnerHIVStatus"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="Unknown" data-i18n="unknown">Unknown</option><option value="Negative" data-i18n="negative">Negative</option><option value="Positive" data-i18n="positive">Positive</option></select></label>
         <label><span data-i18n="newPartnerLabel">New sexual partner?</span><select name="NewPartner"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
@@ -71,12 +77,17 @@
         <label><span data-i18n="prepLabel">Are you taking PrEP, medicine to help prevent HIV?</span><select name="CurrentlyOnPrep"><option value="__missing__" selected data-i18n="preferNot">Prefer not to say</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         </div>
       </fieldset>
-      <button type="submit" data-i18n="estimateButton">See my score group</button>
+      <div class="score-step-controls">
+        <button id="scoreBack" type="button" class="secondary-button" data-i18n="scoreBack" hidden>Back</button>
+        <button id="scoreSkip" type="button" class="secondary-button" data-i18n="scoreSkip">Skip this step</button>
+        <button id="scoreContinue" type="button" class="primary-button" data-i18n="scoreContinue">Continue</button>
+        <button id="scoreSubmit" type="submit" class="primary-button" data-i18n="estimateButton" hidden>See my score group</button>
+      </div>
     </form>
     <section id="riskOutput" class="card" hidden aria-live="polite"></section>
     <section id="supportCard" class="card support-card" aria-labelledby="supportTitle">
       <h2 id="supportTitle" data-i18n="supportTitle">Get support and next steps</h2>
-      <p class="section-intro" data-i18n="supportIntro">Choose Yes to see next steps right away. You do not need a score, and these answers do not change it.</p>
+      <p class="section-intro" data-i18n="supportIntro">Choose Yes to see next steps. You do not need a score, and these answers do not change it.</p>
       <div class="grid">
         <label><span data-i18n="exposureLabel">Possible exposure in the past 72 hours</span><select name="recent_possible_exposure"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
         <label><span data-i18n="reactiveLabel">My HIV test showed a possible positive result (reactive)</span><select name="reactive_hiv_test"><option value="" selected data-i18n="skip">Skip this question</option><option value="No" data-i18n="no">No</option><option value="Yes" data-i18n="yes">Yes</option></select></label>
@@ -112,15 +123,15 @@
 
   <section id="aboutApp" class="view card about-card" aria-labelledby="aboutTitle">
     <h2 id="aboutTitle" data-i18n="aboutTitle">About this app</h2>
-    <p class="section-intro" data-i18n="aboutIntro">HTS Navigator is a pilot information tool for people in Kenya. It offers short answers about HIV, testing, prevention, treatment, and support.</p>
+    <p class="section-intro" data-i18n="aboutIntro">HTS Navigator is a pilot tool for people in Kenya. Ask the assistant about HIV testing, prevention, treatment, and support. You can also explore your risk factors and score group, or find HIV services by area or near you.</p>
     <div class="about-grid">
       <div>
         <h3 data-i18n="aboutAnswersTitle">How the answers work</h3>
         <p data-i18n="aboutAnswers">The app finds a prepared answer that matches your question. It cannot give advice about your personal situation. Each answer links to the information used to write it.</p>
       </div>
       <div>
-        <h3 data-i18n="aboutScoreTitle">About the optional score</h3>
-        <p data-i18n="aboutScore">The first set of questions can place your answers in one of four score groups. The later support questions show next steps but do not change the group. The tool cannot tell you the effect of one exposure or your chance of having or getting HIV. The groups have not been checked for use in health decisions.</p>
+        <h3 data-i18n="aboutScoreTitle">About the score group</h3>
+        <p data-i18n="aboutScore">The two score steps can place your answers in one of four groups. The separate support questions show next steps but do not change the group. The tool cannot tell you the effect of one exposure or your chance of having or getting HIV. The groups have not been checked for use in health decisions.</p>
       </div>
       <div>
         <h3 data-i18n="aboutServicesTitle">Finding services</h3>
@@ -131,7 +142,7 @@
         <p data-i18n="aboutCare">An HIV test is the way to learn your status. If you may have been exposed to HIV in the past 72 hours, ask a health professional promptly about PEP, medicine that may prevent HIV after exposure. A possible positive test result needs follow-up testing.</p>
       </div>
     </div>
-    <p class="about-sources"><span data-i18n="aboutSources">Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:</span> <a href="https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf" target="_blank" rel="noopener" data-i18n="aboutKenyaSource">Kenya guidelines</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoSource">WHO HIV fact sheet</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoQuestions">WHO questions and answers</a>.</p>
+    <p class="about-sources"><span data-i18n="aboutSources">Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:</span> <a href="https://nephak.or.ke/wp-content/uploads/2026/10/2026-Integrated-Guideline-on-the-Treatment-and-Prevention-of-HIV-STI-and-VH-1.pdf" target="_blank" rel="noopener" data-i18n="aboutKenyaSource">Kenya guidelines</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoSource">WHO HIV fact sheet</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/hiv-aids" target="_blank" rel="noopener" data-i18n="aboutWhoQuestions">WHO questions and answers</a>.</p>
     <p class="muted" data-i18n="aboutPilot">This app is being tested. Its health information, Kiswahili wording, score tool, and facility details still need review before wider use.</p>
   </section>
 
@@ -148,9 +159,9 @@ const translations = {
     heroEyebrow: "Clear information · Your choice",
     heroTitle: "HIV testing, explained simply",
     heroText: "Get clear answers about HIV, think through possible exposures, and find services near you.",
-    navFaq: "Ask a question", navRisk: "Explore your risk factors", navFacilities: "Find services", navPrivacy: "Privacy", navAbout: "About",
+    navFaq: "Ask a question", navRisk: "Explore your risk factors", navFacilities: "Find services", navPrivacy: "Privacy",
     faqTitle: "Answers to common questions", faqIntro: "Ask about HIV, testing, prevention, treatment, and living with HIV.",
-    faqPlaceholder: "Type a question", searchButton: "Search", faqDraftNotice: "These prepared answers draw on Kenya's HIV guidelines and WHO information. They are still being reviewed for this pilot.",
+    faqPlaceholder: "Type a question", searchButton: "Search",
     greetingTitle: "What would you like to know?",
     greeting: "Ask one question at a time about HIV, testing, prevention, treatment, or support.",
     noMatchTitle: "We don't have an answer for that question yet",
@@ -159,9 +170,13 @@ const translations = {
     helpful: "Helpful", notHelpful: "Not helpful", feedbackThanks: "Thanks for your feedback.",
     feedbackError: "Feedback could not be sent right now.",
     riskTitle: "Explore your HIV risk factors",
-    riskNotice: "The score questions ask about you, past testing, relationships, and prevention. The optional group compares those answers with past HIV test records. It cannot tell whether you have HIV or your personal chance of getting it. You can seek testing whatever it shows.",
-    riskPrivacy: "Answer only what you want to share. You can skip questions; the tool treats skipped answers as unknown. Answer at least one question in the first two sections to see a score group.",
-    aboutYouTitle: "About you and testing", preventionTitle: "Relationships and prevention",
+    riskNotice: "Explore questions about HIV testing, sexual health, and prevention. The model score compares your answers with past HIV test records; it cannot tell whether you have HIV or your chance of getting it.",
+    riskPrivacy: "Answer only what you want to share. You can skip any question. Answer at least one to see a score group.",
+    privacyLink: "How we use your answers",
+    aboutYouTitle: "You and HIV testing", preventionTitle: "Sexual health and HIV prevention",
+    scoreStepOne: "Step 1 of 2", scoreStepTwo: "Step 2 of 2",
+    scoreBack: "Back", scoreSkip: "Skip this step", scoreSkipToResult: "Skip and see score", scoreContinue: "Continue",
+    scoreClearSkip: "Clear answers and skip", scoreClearSkipToResult: "Clear answers and see score",
     modelUnavailableNotice: "The score tool is unavailable right now. You can still read the information below.",
     ageLabel: "Age group", sexLabel: "Sex", testedLabel: "Have you ever tested for HIV?",
     monthsLabel: "Months since your last test", monthsPlaceholder: "Leave blank if unknown",
@@ -170,18 +185,23 @@ const translations = {
     stiLabel: "Do you have, or think you may have, a sexually transmitted infection (STI)?", prepLabel: "Are you taking PrEP, medicine to help prevent HIV?",
     preferNot: "Prefer not to say", preferNotSex: "Prefer not to say", female: "Female", male: "Male", under15: "Under 15", yes: "Yes", no: "No", unknown: "Unknown", negative: "Negative", positive: "Positive",
     supportTitle: "Get support and next steps",
-    supportIntro: "Choose Yes to see next steps right away. You do not need a score, and these answers do not change it.",
+    supportIntro: "Choose Yes to see next steps. You do not need a score, and these answers do not change it.",
     exposureLabel: "I may have been exposed to HIV in the past 72 hours", reactiveLabel: "My HIV test showed a possible positive result (reactive)",
     inconclusiveLabel: "My HIV test result was unclear (inconclusive)", violenceLabel: "I want support after sexual or gender-based violence",
     skip: "Skip this question", estimateButton: "See my score group", preparing: "Finding your score group…",
-    resultTitle: "Your experimental model score", scoreScale: "model points", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
-    answeredCount: "Questions answered", groupExplanation: "A higher group means a higher model score for patterns in past HIV test records. It does not tell you your HIV status or personal chance of getting HIV.",
+    resultTitle: "Your score group and next steps", scoreScale: "model points", scoreGroup: "Score group", low: "Low", medium: "Medium", high: "High", highest: "Highest",
+    answeredCount: "Questions answered", groupExplanation: "In past test records, positive results were more common in higher score groups. People in every group tested positive.",
     scoreGuideTitle: "How to read your score", scoreGuideIntro: "These ranges show model-score points. The outlined group contains your score.",
     rangeBelow: "Below", rangeToBelow: "to below", rangeOrMore: "or more", scoreSelected: "Your group",
-    scoreNotPercent: "This number is not a percentage chance of having HIV.", scoreRounding: "The number shown is rounded; the group uses the full score. These cutoffs have not been checked for health decisions.",
+    scoreNotPercent: "This is a model score, not an HIV test result or a percentage chance of HIV.", scoreRounding: "The number shown is rounded; the group uses the full score. These ranges have not been checked for health decisions.",
     lowPosition: "First of four score ranges", mediumPosition: "Second of four score ranges", highPosition: "Third of four score ranges", highestPosition: "Fourth of four score ranges",
     riskNoAnswers: "Answer at least one score question above to see a score group. You can use the support questions below without a score.",
-    resultDisclaimer: "This group is not an HIV test result. Testing is the way to learn your HIV status, whatever group appears here.",
+    resultActionsTitle: "What you can do next", resultActionsIntro: "These steps apply whatever score group you see.",
+    resultActionTest: "An HIV test is the way to know your status.",
+    resultActionPep: "If you may have been exposed in the past 72 hours, contact a health professional promptly and ask about PEP.",
+    resultActionPrevention: "If exposure may continue, ask a health professional about condoms and whether PrEP is suitable for you.",
+    resultActionFollowup: "If a test result was reactive or unclear, ask a trained provider about follow-up testing.",
+    resultActionServices: "Find HIV services", resultActionSource: "Kenya's 2026 integrated HIV guidelines",
     nextSteps: "Helpful next steps", action_recent_possible_exposure: "If you may have been exposed to HIV in the past 72 hours, contact a health professional as soon as possible. Ask about PEP, medicine that may prevent HIV after exposure.",
     action_reactive_hiv_test: "A possible positive result needs another test with a trained provider. One reactive test alone does not confirm HIV.",
     action_inconclusive_hiv_test: "An unclear test result needs follow-up. A health professional can explain when and how to test again.",
@@ -203,9 +223,9 @@ const translations = {
     privacyFaq: "Questions you type stay on your device. If you rate an answer, the site sends the answer you rated and your Helpful or Not helpful choice. The totals are cleared when the server restarts.",
     privacyExternal: "Facility searches and your location, if you choose to share it, stay on your device. Your browser may ask for location permission. Opening a map link takes you to Google Maps, which has its own privacy policy. The service hosting this site may keep access logs.",
     aboutTitle: "About this app",
-    aboutIntro: "HTS Navigator is a pilot information tool for people in Kenya. It offers short answers about HIV, testing, prevention, treatment, and support.",
+    aboutIntro: "HTS Navigator is a pilot tool for people in Kenya. Ask the assistant about HIV testing, prevention, treatment, and support. You can also explore your risk factors and score group, or find HIV services by area or near you.",
     aboutAnswersTitle: "How answers are chosen", aboutAnswers: "The app finds a prepared answer that matches your question. It cannot give advice about your personal situation. Each answer links to the information used to write it.",
-    aboutScoreTitle: "About the optional score group", aboutScore: "The first set of questions can place your answers in one of four score groups. The later support questions show next steps but do not change the group. The tool cannot tell you the effect of one exposure or your chance of having or getting HIV. The groups have not been checked for use in health decisions.",
+    aboutScoreTitle: "About the score group", aboutScore: "The two score steps can place your answers in one of four groups. The separate support questions show next steps but do not change the group. The tool cannot tell you the effect of one exposure or your chance of having or getting HIV. The groups have not been checked for use in health decisions.",
     aboutServicesTitle: "Finding services", aboutServices: "Search the supplied facility list by name or area. You can also choose to show nearby facilities. Map links open Google Maps. Contact a facility before visiting to confirm its hours and services.",
     aboutCareTitle: "When to seek care", aboutCare: "An HIV test is the way to learn your status. If you may have been exposed to HIV in the past 72 hours, ask a health professional promptly about PEP, medicine that may prevent HIV after exposure. A possible positive test result needs follow-up testing.",
     aboutSources: "Answers draw on Kenya's 2026 HIV guidelines and WHO's HIV information:", aboutKenyaSource: "Kenya guidelines", aboutWhoSource: "WHO HIV fact sheet", aboutWhoQuestions: "WHO questions and answers",
@@ -217,9 +237,9 @@ const translations = {
     heroEyebrow: "Taarifa zilizo wazi · Chaguo lako",
     heroTitle: "Taarifa rahisi kuhusu upimaji wa VVU",
     heroText: "Pata majibu kuhusu VVU, fikiria matukio yanayoweza kuleta maambukizi, na tafuta huduma zilizo karibu.",
-    navFaq: "Uliza swali", navRisk: "Chunguza mambo ya hatari", navFacilities: "Tafuta huduma", navPrivacy: "Faragha", navAbout: "Kuhusu",
+    navFaq: "Uliza swali", navRisk: "Chunguza mambo ya hatari", navFacilities: "Tafuta huduma", navPrivacy: "Faragha",
     faqTitle: "Majibu kwa maswali ya kawaida", faqIntro: "Uliza kuhusu VVU, upimaji, kinga, matibabu, na maisha na VVU.",
-    faqPlaceholder: "Andika swali", searchButton: "Tafuta", faqDraftNotice: "Majibu haya yaliyotayarishwa yanatokana na mwongozo wa Kenya na taarifa za WHO. Bado yanapitiwa kwa majaribio haya.",
+    faqPlaceholder: "Andika swali", searchButton: "Tafuta",
     greetingTitle: "Ungependa kujua nini?",
     greeting: "Uliza swali moja kwa wakati kuhusu VVU, upimaji, kinga, matibabu, au msaada.",
     noMatchTitle: "Bado hatuna jibu la swali hilo",
@@ -228,9 +248,13 @@ const translations = {
     helpful: "Limesaidia", notHelpful: "Halijasaidia", feedbackThanks: "Asante kwa maoni yako.",
     feedbackError: "Maoni hayakuweza kutumwa kwa sasa.",
     riskTitle: "Chunguza mambo yanayohusiana na hatari ya VVU",
-    riskNotice: "Maswali ya alama yanahusu wewe, vipimo vya awali, mahusiano, na kinga. Kundi la hiari linalinganisha majibu hayo na rekodi za zamani za vipimo vya VVU. Haliwezi kukuambia kama una VVU au uwezekano wako binafsi wa kuvipata. Unaweza kupima bila kujali kundi linaloonyeshwa.",
-    riskPrivacy: "Jibu maswali unayotaka tu. Unaweza kuruka mengine; zana itachukulia majibu hayo kuwa hayajulikani. Jibu angalau swali moja katika sehemu mbili za kwanza ili kuona kundi la alama.",
-    aboutYouTitle: "Kukuhusu na upimaji", preventionTitle: "Mahusiano na kinga",
+    riskNotice: "Chunguza maswali kuhusu upimaji wa VVU, afya ya ngono na kinga. Alama ya modeli inalinganisha majibu yako na rekodi za zamani za vipimo vya VVU; haiwezi kukuambia kama una VVU au uwezekano wako wa kuvipata.",
+    riskPrivacy: "Jibu maswali unayotaka tu. Unaweza kuruka swali lolote. Jibu angalau swali moja ili kuona kundi la alama.",
+    privacyLink: "Jinsi tunavyotumia majibu yako",
+    aboutYouTitle: "Kukuhusu na upimaji wa VVU", preventionTitle: "Afya ya ngono na kinga dhidi ya VVU",
+    scoreStepOne: "Hatua ya 1 kati ya 2", scoreStepTwo: "Hatua ya 2 kati ya 2",
+    scoreBack: "Rudi", scoreSkip: "Ruka hatua hii", scoreSkipToResult: "Ruka na uone alama", scoreContinue: "Endelea",
+    scoreClearSkip: "Futa majibu na uruke", scoreClearSkipToResult: "Futa majibu na uone alama",
     modelUnavailableNotice: "Zana ya alama haipatikani kwa sasa. Bado unaweza kusoma taarifa zilizo hapa chini.",
     ageLabel: "Kikundi cha umri", sexLabel: "Jinsia", testedLabel: "Je, umewahi kupima VVU?",
     monthsLabel: "Miezi tangu ulipopima mara ya mwisho", monthsPlaceholder: "Acha wazi kama hujui",
@@ -240,18 +264,23 @@ const translations = {
     preferNot: "Ningependa kutosema", preferNotSex: "Ningependa kutosema", female: "Mwanamke", male: "Mwanaume", under15: "Chini ya miaka 15", yes: "Ndiyo", no: "Hapana",
     unknown: "Haijulikani", negative: "Hasi", positive: "Chanya",
     supportTitle: "Pata msaada na hatua zinazofuata",
-    supportIntro: "Chagua Ndiyo ili kuona hatua zinazoweza kusaidia mara moja. Huhitaji alama, na majibu haya hayabadilishi kundi la alama.",
+    supportIntro: "Chagua Ndiyo ili kuona hatua zinazoweza kusaidia. Huhitaji alama, na majibu haya hayabadilishi kundi la alama.",
     exposureLabel: "Huenda nilipata VVU ndani ya saa 72 zilizopita", reactiveLabel: "Kipimo changu kilionyesha uwezekano wa kuwa na VVU (majibu tendaji)",
     inconclusiveLabel: "Majibu ya kipimo changu cha VVU hayakuwa wazi", violenceLabel: "Nahitaji msaada baada ya ukatili wa kingono au kijinsia",
     skip: "Ruka swali hili", estimateButton: "Ona kundi langu la alama", preparing: "Tunatafuta kundi lako la alama…",
-    resultTitle: "Alama yako ya modeli ya majaribio", scoreScale: "alama za modeli", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
-    answeredCount: "Maswali yaliyojibiwa", groupExplanation: "Kundi la juu linamaanisha alama ya juu ya modeli kwa mifumo ya rekodi za zamani za vipimo vya VVU. Halikuambii hali yako ya VVU au uwezekano wako binafsi wa kuvipata.",
+    resultTitle: "Kundi lako la alama na hatua zinazofuata", scoreScale: "alama za modeli", scoreGroup: "Kundi la alama", low: "Chini", medium: "Wastani", high: "Juu", highest: "Juu zaidi",
+    answeredCount: "Maswali yaliyojibiwa", groupExplanation: "Katika rekodi za zamani za vipimo, majibu chanya yalikuwa mengi zaidi katika makundi ya alama za juu. Watu katika kila kundi walipata majibu chanya.",
     scoreGuideTitle: "Jinsi ya kuelewa alama yako", scoreGuideIntro: "Viwango hivi vinaonyesha alama za modeli. Kundi lenye mpaka mnene lina alama yako.",
     rangeBelow: "Chini ya", rangeToBelow: "hadi chini ya", rangeOrMore: "au zaidi", scoreSelected: "Kundi lako",
-    scoreNotPercent: "Nambari hii si asilimia ya uwezekano wako wa kuwa na VVU.", scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kwa maamuzi ya afya.",
+    scoreNotPercent: "Hii ni alama ya modeli, si majibu ya kipimo cha VVU wala asilimia ya uwezekano wako wa kuwa na VVU.", scoreRounding: "Nambari inayoonyeshwa imefupishwa; kundi hutumia alama kamili. Viwango hivi havijathibitishwa kwa maamuzi ya afya.",
     lowPosition: "Kiwango cha kwanza kati ya vinne", mediumPosition: "Kiwango cha pili kati ya vinne", highPosition: "Kiwango cha tatu kati ya vinne", highestPosition: "Kiwango cha nne kati ya vinne",
     riskNoAnswers: "Jibu angalau swali moja kuhusu alama hapo juu ili kuona kundi la alama. Unaweza kutumia maswali ya msaada hapa chini bila alama.",
-    resultDisclaimer: "Kundi hili si majibu ya kipimo cha VVU. Kipimo cha VVU ndicho njia ya kujua hali yako, bila kujali kundi linaloonyeshwa hapa.",
+    resultActionsTitle: "Hatua unazoweza kuchukua", resultActionsIntro: "Hatua hizi zinafaa bila kujali kundi lako la alama.",
+    resultActionTest: "Kipimo cha VVU ndicho njia ya kujua hali yako.",
+    resultActionPep: "Ikiwa huenda ulihatarishwa kupata VVU ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka na uulize kuhusu PEP.",
+    resultActionPrevention: "Ikiwa unaweza kuwa katika hali ya kupata VVU tena, muulize mhudumu wa afya kuhusu kondomu na kama PrEP inakufaa.",
+    resultActionFollowup: "Ikiwa majibu ya kipimo yalionyesha uwezekano wa VVU au hayakuwa wazi, muulize mhudumu aliyefunzwa kuhusu kipimo cha ufuatiliaji.",
+    resultActionServices: "Tafuta huduma za VVU", resultActionSource: "Mwongozo jumuishi wa VVU wa Kenya wa 2026",
     nextSteps: "Hatua zinazoweza kusaidia", action_recent_possible_exposure: "Ikiwa huenda ulihatarishwa kupata VVU ndani ya saa 72 zilizopita, wasiliana na mhudumu wa afya haraka. Uliza kuhusu PEP, dawa inayoweza kuzuia VVU baada ya tukio la hatari.",
     action_reactive_hiv_test: "Majibu yanayoonyesha uwezekano wa VVU yanahitaji kipimo kingine kwa mhudumu aliyefunzwa. Kipimo kimoja chenye majibu tendaji hakithibitishi VVU.",
     action_inconclusive_hiv_test: "Majibu yasiyo wazi yanahitaji ufuatiliaji. Mhudumu wa afya anaweza kueleza lini na jinsi ya kupima tena.",
@@ -273,9 +302,9 @@ const translations = {
     privacyFaq: "Maswali unayoandika hubaki kwenye kifaa chako. Ukitathmini jibu, tovuti hutuma jibu ulilotathmini na chaguo lako la Limesaidia au Halijasaidia. Jumla za maoni hufutwa seva inapoanzishwa upya.",
     privacyExternal: "Utafutaji wa vituo na eneo lako, ukichagua kulitoa, hubaki kwenye kifaa chako. Kivinjari kinaweza kuomba ruhusa ya eneo. Ukifungua kiungo cha ramani, unaenda Google Maps yenye sera yake ya faragha. Huduma inayohifadhi tovuti hii inaweza kuweka kumbukumbu za matumizi.",
     aboutTitle: "Kuhusu programu hii",
-    aboutIntro: "HTS Navigator ni programu ya majaribio ya kutoa taarifa kwa watu nchini Kenya. Inatoa majibu mafupi kuhusu VVU, upimaji, kinga, matibabu na usaidizi.",
+    aboutIntro: "HTS Navigator ni programu ya majaribio kwa watu nchini Kenya. Uliza msaidizi kuhusu upimaji wa VVU, kinga, matibabu na msaada. Unaweza pia kuchunguza mambo yanayohusiana na hatari ya VVU na kundi la alama, au kutafuta huduma za VVU kwa eneo au zilizo karibu nawe.",
     aboutAnswersTitle: "Jinsi majibu yanavyochaguliwa", aboutAnswers: "Programu hupata jibu lililotayarishwa linalolingana na swali lako. Haiwezi kutoa ushauri kuhusu hali yako binafsi. Kila jibu lina kiungo cha taarifa zilizotumika kuliandika.",
-    aboutScoreTitle: "Kuhusu kundi la alama la hiari", aboutScore: "Maswali ya kwanza yanaweza kuweka majibu yako katika kundi moja kati ya manne. Maswali ya baadaye ya msaada yanaonyesha hatua zinazoweza kusaidia lakini hayabadilishi kundi. Zana haiwezi kukuambia athari ya tukio moja au uwezekano wako wa kuwa na VVU au kuvipata. Makundi haya hayajathibitishwa kwa maamuzi ya afya.",
+    aboutScoreTitle: "Kuhusu kundi la alama", aboutScore: "Hatua mbili za alama zinaweza kuweka majibu yako katika kundi moja kati ya manne. Maswali tofauti ya msaada yanaonyesha hatua zinazoweza kusaidia lakini hayabadilishi kundi. Zana haiwezi kukuambia athari ya tukio moja au uwezekano wako wa kuwa na VVU au kuvipata. Makundi haya hayajathibitishwa kwa maamuzi ya afya.",
     aboutServicesTitle: "Kutafuta huduma", aboutServices: "Tafuta kwenye orodha ya vituo kwa jina au eneo. Unaweza pia kuona vituo vilivyo karibu. Viungo vya ramani hufungua Google Maps. Wasiliana na kituo kuthibitisha saa na huduma kabla ya kwenda.",
     aboutCareTitle: "Wakati wa kutafuta huduma", aboutCare: "Kipimo cha VVU ndicho njia ya kujua hali yako. Ikiwa huenda ulihatarishwa kupata VVU ndani ya saa 72 zilizopita, muulize mhudumu wa afya haraka kuhusu PEP, dawa inayoweza kuzuia VVU baada ya tukio la hatari. Majibu ya kipimo yanayoonyesha uwezekano wa VVU yanahitaji ufuatiliaji.",
     aboutSources: "Majibu yanatokana na mwongozo wa VVU wa Kenya wa 2026 na taarifa za WHO kuhusu VVU:", aboutKenyaSource: "Mwongozo wa Kenya", aboutWhoSource: "Taarifa ya WHO kuhusu VVU", aboutWhoQuestions: "Maswali na majibu ya WHO",
@@ -319,6 +348,7 @@ function setLanguage(nextLanguage) {
   else renderGreeting();
   if (lastModelResult) renderRiskResult(lastModelResult);
   else if (lastRiskErrorKey) renderRiskMessage(lastRiskErrorKey);
+  renderScoreStep(false);
   renderSupportActions();
   if (lastFacilityResult) renderFacilities(lastFacilityResult);
   renderModelStatus();
@@ -345,18 +375,20 @@ document.querySelectorAll("[data-language]").forEach(button => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
-document.querySelectorAll("[data-view]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
-    const selectedView = document.getElementById(button.dataset.view);
-    selectedView.classList.add("active");
-    document.querySelectorAll(".tab").forEach(tab => {
-      const active = tab === button;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-pressed", String(active));
-    });
-    selectedView.scrollIntoView({ behavior: "smooth", block: "start" });
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-view]");
+  if (!button) return;
+  const selectedView = document.getElementById(button.dataset.view);
+  if (!selectedView) return;
+  document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+  selectedView.classList.add("active");
+  document.querySelectorAll(".tab").forEach(tab => {
+    const active = tab === button;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-pressed", String(active));
   });
+  document.querySelector(".header-about").setAttribute("aria-pressed", String(selectedView.id === "aboutApp"));
+  selectedView.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 function renderGreeting() {
@@ -438,6 +470,14 @@ document.getElementById("faqForm").addEventListener("submit", event => {
 
 const riskForm = document.getElementById("riskForm");
 const riskOutput = document.getElementById("riskOutput");
+const scoreSteps = [...riskForm.querySelectorAll("[data-score-step]")];
+const scoreStepStatus = document.getElementById("scoreStepStatus");
+const scoreProgressFill = document.getElementById("scoreProgressFill");
+const scoreBack = document.getElementById("scoreBack");
+const scoreSkip = document.getElementById("scoreSkip");
+const scoreContinue = document.getElementById("scoreContinue");
+const scoreSubmit = document.getElementById("scoreSubmit");
+let scoreStepIndex = 0;
 const supportCard = document.getElementById("supportCard");
 const supportOutput = document.getElementById("supportOutput");
 const supportFields = [
@@ -483,6 +523,14 @@ function renderRiskResult(result) {
     <p><strong>${text("scoreGroup")}: ${band}</strong> — ${text(`${bands[scoreBand]}Position`)}</p>
     <p>${text("scoreNotPercent")}</p>
     <p>${text("groupExplanation")}</p>
+    <section class="result-actions" aria-labelledby="resultActionsTitle">
+      <h3 id="resultActionsTitle">${text("resultActionsTitle")}</h3>
+      <p>${text("resultActionsIntro")}</p>
+      <ul>${["resultActionTest", "resultActionPep", "resultActionPrevention", "resultActionFollowup"]
+        .map(key => `<li>${text(key)}</li>`).join("")}</ul>
+      <button type="button" class="primary-button" data-view="facilityView">${text("resultActionServices")}</button>
+      <p class="muted result-source"><a href="${escapeHTML(window.HTS_GUIDELINE_URL)}" target="_blank" rel="noopener">${text("resultActionSource")}</a></p>
+    </section>
     <section class="score-guide" aria-labelledby="scoreGuideTitle">
       <h3 id="scoreGuideTitle">${text("scoreGuideTitle")}</h3>
       <p>${text("scoreGuideIntro")}</p>
@@ -490,7 +538,6 @@ function renderRiskResult(result) {
       <p class="muted">${text("scoreRounding")}</p>
     </section>
     <p class="muted">${text("answeredCount")}: ${escapeHTML(result.answered_feature_count)} / ${escapeHTML(result.feature_count)}</p>
-    <p>${text("resultDisclaimer")}</p>
   </div>`;
   riskOutput.hidden = false;
 }
@@ -522,16 +569,70 @@ function renderRiskMessage(key) {
   riskOutput.hidden = false;
 }
 
-riskForm.addEventListener("input", () => {
+function renderScoreStep(moveFocus = true) {
+  scoreSteps.forEach((step, index) => { step.hidden = index !== scoreStepIndex; });
+  scoreStepStatus.textContent = text(scoreStepIndex === 0 ? "scoreStepOne" : "scoreStepTwo");
+  scoreProgressFill.style.width = scoreStepIndex === 0 ? "50%" : "100%";
+  scoreBack.hidden = scoreStepIndex === 0;
+  scoreContinue.hidden = scoreStepIndex !== 0;
+  scoreSubmit.hidden = scoreStepIndex !== 1;
+  updateScoreSkipLabel();
+  if (moveFocus) {
+    scoreStepStatus.focus({ preventScroll: true });
+    scoreStepStatus.scrollIntoView({ block: "start" });
+  }
+}
+
+function updateScoreSkipLabel() {
+  const hasAnswers = [...scoreSteps[scoreStepIndex].querySelectorAll("select, input")]
+    .some(control => control.value && control.value !== "__missing__");
+  scoreSkip.dataset.i18n = scoreStepIndex === 0
+    ? (hasAnswers ? "scoreClearSkip" : "scoreSkip")
+    : (hasAnswers ? "scoreClearSkipToResult" : "scoreSkipToResult");
+  scoreSkip.textContent = text(scoreSkip.dataset.i18n);
+}
+
+function invalidateRiskResult() {
   riskRequestId += 1;
   lastModelResult = null;
   lastRiskErrorKey = null;
   riskOutput.hidden = true;
+  scoreSubmit.disabled = false;
+  scoreSubmit.textContent = text("estimateButton");
+  updateScoreSkipLabel();
+}
+
+riskForm.addEventListener("input", invalidateRiskResult);
+scoreBack.addEventListener("click", () => {
+  invalidateRiskResult();
+  scoreStepIndex = 0;
+  renderScoreStep();
+});
+scoreContinue.addEventListener("click", () => {
+  if (!riskForm.elements.MonthsSinceLastTest.reportValidity()) return;
+  scoreStepIndex = 1;
+  renderScoreStep();
+});
+scoreSkip.addEventListener("click", () => {
+  scoreSteps[scoreStepIndex].querySelectorAll("select").forEach(select => { select.selectedIndex = 0; });
+  scoreSteps[scoreStepIndex].querySelectorAll("input").forEach(input => { input.value = ""; });
+  invalidateRiskResult();
+  if (scoreStepIndex === 0) {
+    scoreStepIndex = 1;
+    renderScoreStep();
+  } else {
+    riskForm.requestSubmit(scoreSubmit);
+  }
 });
 
 riskForm.addEventListener("submit", async event => {
   event.preventDefault();
-  const submitButton = riskForm.querySelector('button[type="submit"]');
+  if (scoreStepIndex === 0) {
+    scoreStepIndex = 1;
+    renderScoreStep();
+    return;
+  }
+  const submitButton = scoreSubmit;
   submitButton.disabled = true;
   submitButton.textContent = text("preparing");
   riskOutput.innerHTML = `<p>${text("preparing")}</p>`;
@@ -591,8 +692,10 @@ riskForm.addEventListener("submit", async event => {
     lastRiskErrorKey = errorKey;
     renderRiskMessage(errorKey);
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = text("estimateButton");
+    if (requestId === riskRequestId) {
+      submitButton.disabled = false;
+      submitButton.textContent = text("estimateButton");
+    }
   }
 });
 

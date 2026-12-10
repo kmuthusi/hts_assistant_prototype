@@ -1,4 +1,5 @@
-const HTS_GUIDELINE = "https://www.prescribingcompanion.com/media/2112/kenya-integrated-guidelines-on-the-treatment-and-p_260430_164333.pdf";
+const HTS_GUIDELINE = "https://nephak.or.ke/wp-content/uploads/2026/10/2026-Integrated-Guideline-on-the-Treatment-and-Prevention-of-HIV-STI-and-VH-1.pdf";
+window.HTS_GUIDELINE_URL = HTS_GUIDELINE;
 const WHO_HIV_SOURCE = {
   en: "WHO HIV and AIDS fact sheet (2026)",
   sw: "WHO: taarifa kuhusu VVU na UKIMWI (2026)",
